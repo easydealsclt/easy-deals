@@ -1774,7 +1774,9 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
 </div>
 <div class="stage15-quick-filter"><strong>Quick Filter:</strong>
 <button type="button" data-home-category="">All</button><button type="button" data-home-category="House">⌂ House</button><button type="button" data-home-category="Flat">▦ Flat</button><button type="button" data-home-category="Villa">⌂ Villa</button><button type="button" data-home-category="Land">▰ Land</button><button type="button" data-home-category="Commercial">▥ Commercial</button>
-</div></div></div></section>
+</div>
+<p id="homeSearchStatus" class="stage15-no-results" role="status" aria-live="polite" hidden></p>
+</div></div></section>
 
 <section class="homepage-available-properties" id="homeAvailableProperties">
 <div class="property-listings">
@@ -3134,7 +3136,8 @@ async function loadPropertyListings() {
   }
 
   if (!data || data.length === 0) {
-    container.textContent = "ഇപ്പോൾ പരസ്യങ്ങളൊന്നുമില്ല.";
+    container.innerHTML = "";
+    applyCombinedPropertyFilters();
     return;
   }
 
@@ -3251,6 +3254,7 @@ async function loadPropertyListings() {
     card.appendChild(body);
     container.appendChild(card);
   });
+  applyCombinedPropertyFilters();
 }
 
 
@@ -3274,30 +3278,6 @@ favouritesToggle?.addEventListener("click", async () => {
 const searchBox = document.getElementById("propertySearch");
 const categoryFilter = document.getElementById("categoryFilter");
 const districtFilter = document.getElementById("districtFilter");
-const districtAliases = {
-  Thiruvananthapuram:["thiruvananthapuram","തിരുവനന്തപുരം","trivandrum"], Kollam:["kollam","കൊല്ലം"],
-  Pathanamthitta:["pathanamthitta","പത്തനംതിട്ട"], Alappuzha:["alappuzha","ആലപ്പുഴ","alleppey"],
-  Kottayam:["kottayam","കോട്ടയം"], Idukki:["idukki","ഇടുക്കി"], Ernakulam:["ernakulam","എറണാകുളം","kochi","കൊച്ചി"],
-  Thrissur:["thrissur","തൃശ്ശൂർ","തൃശൂര്"], Palakkad:["palakkad","പാലക്കാട്"], Malappuram:["malappuram","മലപ്പുറം"],
-  Kozhikode:["kozhikode","കോഴിക്കോട്","calicut"], Wayanad:["wayanad","വയനാട്"], Kannur:["kannur","കണ്ണൂർ","കണ്ണൂര്"], Kasaragod:["kasaragod","കാസർഗോഡ്","കാസര്‍ഗോഡ്"]
-};
-function applyPropertyFilters() {
-  const term = (searchBox.value || "").toLowerCase().trim();
-  const category = (categoryFilter.value || "").toLowerCase();
-  const district = districtFilter.value;
-  const aliases = district ? districtAliases[district] || [district.toLowerCase()] : [];
-  document.querySelectorAll("#propertyListings .listing").forEach(card => {
-    const text = card.textContent.toLowerCase();
-    const matchesTerm = !term || text.includes(term);
-    const matchesCategory = !category || card.dataset.category === category;
-    const matchesDistrict = !district || aliases.some(alias => card.dataset.location.includes(alias) || text.includes(alias));
-    card.style.display = matchesTerm && matchesCategory && matchesDistrict ? "" : "none";
-  });
-}
-[searchBox,categoryFilter,districtFilter].forEach(control => control.addEventListener("input",applyPropertyFilters));
-[categoryFilter,districtFilter].forEach(control => control.addEventListener("change",applyPropertyFilters));
-
-// Stage 15 homepage search: separate from the existing Buy-page filters.
 const homeCategoryFilter = document.getElementById("homeCategoryFilter");
 const homeDistrictFilter = document.getElementById("homeDistrictFilter");
 const homeLocationFilter = document.getElementById("homeLocationFilter");
@@ -3305,6 +3285,8 @@ const homeMinPriceFilter = document.getElementById("homeMinPriceFilter");
 const homeMaxPriceFilter = document.getElementById("homeMaxPriceFilter");
 const homeSizeFilter = document.getElementById("homeSizeFilter");
 const homeSearchButton = document.getElementById("homePropertySearchButton");
+const homeSearchStatus = document.getElementById("homeSearchStatus");
+const homeAvailableProperties = document.getElementById("homeAvailableProperties");
 
 function stage15Amount(value) {
   const raw = String(value || "").toLowerCase().replace(/,/g, "");
@@ -3318,31 +3300,78 @@ function stage15Cent(value) {
   const m = String(value || "").toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:cent|സെന്റ്)/i);
   return m ? Number(m[1]) : null;
 }
-function applyHomePropertyFilters() {
-  const category = (homeCategoryFilter?.value || "").toLowerCase();
-  const district = (homeDistrictFilter?.value || "").toLowerCase();
-  const location = (homeLocationFilter?.value || "").trim().toLowerCase();
+function stage15Normalize(value) {
+  return String(value || "").toLocaleLowerCase().normalize("NFC").replace(/[\u200b-\u200d\ufeff]/g, "").trim();
+}
+
+const stage15CategoryAliases = {
+  land: ["land", "plot", "സ്ഥലം", "പ്ലോട്ട്", "ഭൂമി"],
+  house: ["house", "home", "വീട്"],
+  flat: ["flat", "apartment", "ഫ്ലാറ്റ്", "അപ്പാർട്ട്മെന്റ്"],
+  villa: ["villa", "വില്ല"],
+  commercial: ["commercial", "കമേഴ്സ്യൽ", "വാണിജ്യ"]
+};
+const stage15DistrictAliases = {
+  thiruvananthapuram:["thiruvananthapuram","trivandrum","തിരുവനന്തപുരം"],
+  kollam:["kollam","കൊല്ലം"],
+  pathanamthitta:["pathanamthitta","പത്തനംതിട്ട"],
+  alappuzha:["alappuzha","alleppey","ആലപ്പുഴ"],
+  kottayam:["kottayam","കോട്ടയം"],
+  idukki:["idukki","ഇടുക്കി"],
+  ernakulam:["ernakulam","kochi","കൊച്ചി","എറണാകുളം"],
+  thrissur:["thrissur","തൃശ്ശൂർ","തൃശൂര്"],
+  palakkad:["palakkad","പാലക്കാട്"],
+  malappuram:["malappuram","മലപ്പുറം"],
+  kozhikode:["kozhikode","calicut","കോഴിക്കോട്"],
+  wayanad:["wayanad","വയനാട്"],
+  kannur:["kannur","കണ്ണൂർ","കണ്ണൂര്"],
+  kasaragod:["kasaragod","kasargod","കാസർഗോഡ്","കാസര്‍ഗോഡ്"]
+};
+
+function stage15CategoryMatches(card, selectedCategory) {
+  if (!selectedCategory) return true;
+  const key = stage15Normalize(selectedCategory);
+  const aliases = stage15CategoryAliases[key] || [key];
+  const categoryText = stage15Normalize(card.dataset.category || "");
+  const fullText = stage15Normalize(card.textContent || "");
+  return aliases.some(alias => categoryText === stage15Normalize(alias) || fullText.includes(stage15Normalize(alias)));
+}
+function stage15DistrictMatches(card, selectedDistrict) {
+  if (!selectedDistrict) return true;
+  const key = stage15Normalize(selectedDistrict);
+  const aliases = stage15DistrictAliases[key] || [key];
+  const searchableText = stage15Normalize((card.dataset.location || "") + " " + (card.textContent || ""));
+  return aliases.some(alias => searchableText.includes(stage15Normalize(alias)));
+}
+
+// The top search panel and the filters above the listing grid are two views
+// of the same search. Keep their paired controls synchronized so one filter
+// handler can never undo the result of the other handler.
+function stage15SyncPair(source, target) {
+  if (source && target && source !== target) target.value = source.value;
+}
+function applyCombinedPropertyFilters() {
+  const category = homeCategoryFilter?.value || categoryFilter?.value || "";
+  const district = homeDistrictFilter?.value || districtFilter?.value || "";
+  const location = stage15Normalize(homeLocationFilter?.value || searchBox?.value || "");
+  const term = stage15Normalize(searchBox?.value || homeLocationFilter?.value || "");
   const min = homeMinPriceFilter?.value ? Number(homeMinPriceFilter.value) : null;
   const max = homeMaxPriceFilter?.value ? Number(homeMaxPriceFilter.value) : null;
   const size = homeSizeFilter?.value || "";
-  const aliases = {
-    thiruvananthapuram:["thiruvananthapuram","trivandrum","തിരുവനന്തപുരം"], kollam:["kollam","കൊല്ലം"],
-    pathanamthitta:["pathanamthitta","പത്തനംതിട്ട"], alappuzha:["alappuzha","alleppey","ആലപ്പുഴ"],
-    kottayam:["kottayam","കോട്ടയം"], idukki:["idukki","ഇടുക്കി"], ernakulam:["ernakulam","കൊച്ചി","എറണാകുളം"],
-    thrissur:["thrissur","തൃശ്ശൂർ"], palakkad:["palakkad","പാലക്കാട്"], malappuram:["malappuram","മലപ്പുറം"],
-    kozhikode:["kozhikode","calicut","കോഴിക്കോട്"], wayanad:["wayanad","വയനാട്"],
-    kannur:["kannur","കണ്ണൂർ"], kasaragod:["kasaragod","കാസർഗോഡ്"]
-  };
-  document.querySelectorAll("#propertyListings .listing").forEach(card => {
-    const text = (card.textContent || "").toLowerCase();
-    const cat = (card.dataset.category || "").toLowerCase();
-    const loc = (card.dataset.location || "").toLowerCase();
-    const categoryOK = !category || cat === category || text.includes(category);
-    const districtOK = !district || (aliases[district] || [district]).some(a => loc.includes(a) || text.includes(a));
-    const locationOK = !location || loc.includes(location) || text.includes(location);
+  const cards = [...document.querySelectorAll("#propertyListings .listing")];
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const fullText = stage15Normalize(card.textContent || "");
+    const locationText = stage15Normalize(card.dataset.location || "");
+    const categoryOK = stage15CategoryMatches(card, category);
+    const districtOK = stage15DistrictMatches(card, district);
+    const locationOK = !location || locationText.includes(location) || fullText.includes(location);
+    const termOK = !term || fullText.includes(term) || locationText.includes(term);
     const price = stage15Amount(card.querySelector(".premium-listing-price")?.textContent || "");
-    const priceOK = (min === null || (price !== null && price >= min)) && (max === null || (price !== null && price <= max));
-    const area = stage15Cent(card.querySelector(".premium-listing-facts")?.textContent || text);
+    const priceOK = (min === null || (price !== null && price >= min)) &&
+                    (max === null || (price !== null && price <= max));
+    const area = stage15Cent(card.querySelector(".premium-listing-facts")?.textContent || fullText);
     let sizeOK = !size;
     if (size && area !== null) {
       if (size === "3") sizeOK = area <= 3;
@@ -3351,42 +3380,60 @@ function applyHomePropertyFilters() {
       else if (size === "10-20") sizeOK = area >= 10 && area <= 20;
       else if (size === "20+") sizeOK = area >= 20;
     }
-    card.style.display = categoryOK && districtOK && locationOK && priceOK && sizeOK ? "" : "none";
+    const matches = categoryOK && districtOK && locationOK && termOK && priceOK && sizeOK;
+    card.style.display = matches ? "" : "none";
+    if (matches) visibleCount++;
   });
-  const visible = [...document.querySelectorAll("#propertyListings .listing")].some(card => card.style.display !== "none");
-  let empty = document.getElementById("stage15NoResults");
-  if (!visible && !empty) {
-    empty = document.createElement("p");
-    empty.id = "stage15NoResults";
-    empty.className = "stage15-no-results";
-    empty.textContent = "No properties found. Please change your search filters.";
-    document.getElementById("propertyListings")?.appendChild(empty);
-  } else if (visible && empty) empty.remove();
-}
-[homeCategoryFilter,homeDistrictFilter,homeMinPriceFilter,homeMaxPriceFilter,homeSizeFilter].forEach(el => el?.addEventListener("change",applyHomePropertyFilters));
-homeLocationFilter?.addEventListener("input",applyHomePropertyFilters);
-document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventListener("click", () => {
-  const selectedCategory = (btn.dataset.homeCategory || "").trim();
 
-  // "All" is a full reset: clear every homepage search field so no
-  // previous district, location, price, or size value can restrict results.
-  if (!selectedCategory) {
-    [homeCategoryFilter, homeDistrictFilter, homeLocationFilter,
-     homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter]
-      .forEach(field => {
-        if (field) field.value = "";
-      });
-  } else if (homeCategoryFilter) {
-    // A specific quick filter changes only the property type.
-    homeCategoryFilter.value = selectedCategory;
+  // Empty results belong immediately below the search controls, never after
+  // the public cards. Hide the public-list section until matching cards exist.
+  const hasResults = visibleCount > 0;
+  if (homeSearchStatus) {
+    homeSearchStatus.hidden = hasResults;
+    homeSearchStatus.textContent = hasResults ? "" : "No properties found. Please change your search filters.";
   }
+  if (homeAvailableProperties) homeAvailableProperties.style.display = hasResults ? "" : "none";
+}
 
-  applyHomePropertyFilters();
-}));
-homeSearchButton?.addEventListener("click", () => {
-  applyHomePropertyFilters();
-  document.querySelector(".property-listings")?.scrollIntoView({behavior:"smooth",block:"start"});
+function stage15HandleFilterChange(source, paired) {
+  stage15SyncPair(source, paired);
+  applyCombinedPropertyFilters();
+}
+
+[categoryFilter, homeCategoryFilter].forEach((el, index) => {
+  if (!el) return;
+  const paired = index === 0 ? homeCategoryFilter : categoryFilter;
+  el.addEventListener("change", () => stage15HandleFilterChange(el, paired));
 });
+[districtFilter, homeDistrictFilter].forEach((el, index) => {
+  if (!el) return;
+  const paired = index === 0 ? homeDistrictFilter : districtFilter;
+  el.addEventListener("change", () => stage15HandleFilterChange(el, paired));
+});
+[searchBox, homeLocationFilter].forEach((el, index) => {
+  if (!el) return;
+  const paired = index === 0 ? homeLocationFilter : searchBox;
+  el.addEventListener("input", () => stage15HandleFilterChange(el, paired));
+  el.addEventListener("change", () => stage15HandleFilterChange(el, paired));
+});
+[homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter].forEach(el => {
+  el?.addEventListener("change", applyCombinedPropertyFilters);
+});
+
+document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventListener("click", () => {
+  const selectedCategory = btn.dataset.homeCategory || "";
+  if (!selectedCategory) {
+    [homeCategoryFilter, categoryFilter, homeDistrictFilter, districtFilter,
+     homeLocationFilter, searchBox, homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter]
+      .forEach(field => { if (field) field.value = ""; });
+  } else {
+    if (homeCategoryFilter) homeCategoryFilter.value = selectedCategory;
+    if (categoryFilter) categoryFilter.value = selectedCategory;
+  }
+  applyCombinedPropertyFilters();
+}));
+
+homeSearchButton?.addEventListener("click", applyCombinedPropertyFilters);
 
 async function loadMyListings() {
   const container = document.getElementById("myListingsContainer");
