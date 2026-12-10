@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Easy Deals Kerala | Buy &amp; Sell Properties, Houses, Flats &amp; Land</title>
   <meta name="description" content="Easy Deals is a Kerala property marketplace to buy and sell houses, flats, villas, land and commercial properties. Browse listings and post your property.">
   <link rel="canonical" href="https://easydealsonline.in/">
@@ -391,30 +391,6 @@
       filter: brightness(.94);
     }
 
-    /* Language button: ordinary button hover and press feedback. */
-    #languageToggle {
-      transition: transform .22s ease, background-color .22s ease, color .22s ease,
-                  box-shadow .22s ease, filter .22s ease;
-      transform-origin: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-    #languageToggle:hover,
-    #languageToggle:focus-visible {
-      transform: translateY(-2px) scale(1.055);
-      background: #f5a623;
-      color: #102b45;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, .18);
-      outline: none;
-    }
-    #languageToggle:active {
-      transform: scale(.95);
-      filter: brightness(.94);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #installAppBtn, #languageToggle { transition: none; }
-    }
-
-
     /* Logout button: subtle hover and press feedback; sign-out action remains unchanged. */
     #edLogout {
       transition: transform .2s ease, background-color .2s ease, color .2s ease,
@@ -717,13 +693,13 @@
 
 
     /* Stage 10: compact and consistent control sizing */
-button:not(#installAppBtn), .btn, nav a, #languageToggle {
+button:not(#installAppBtn), .btn, nav a {
       padding: 8px 13px;
     }
     button:not(#installAppBtn) { min-height: 34px; }
 
 @media(max-width:540px) {
-    button:not(#installAppBtn), .btn, nav a, #languageToggle {
+    button:not(#installAppBtn), .btn, nav a {
         padding: 7px 10px;
         font-size: 12px;
       }
@@ -996,7 +972,7 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
 }
 .premium-listing-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
   margin-top: auto;
 }
@@ -1027,8 +1003,9 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
 .homepage-available-properties .premium-report-button {
   display: block;
   width: 100%;
-  min-height: 39px;
-  margin: 10px 0 0;
+  min-width: 0;
+  min-height: 43px;
+  margin: 0;
   border: 1px solid #ef4444;
   border-radius: 10px;
   background: #fff7f7;
@@ -1289,7 +1266,6 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
     justify-self: center;
     width: min(100%, 180px);
   }
-  header .nav > nav > button#languageToggle { grid-area: language; }
 
   /* The compact header needs a smaller anchor offset on phones. */
   html { scroll-padding-top: 112px; }
@@ -1359,7 +1335,6 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   }
   header .nav > nav > a:nth-child(5) { grid-area: mine; }
   header .nav > nav > a:nth-child(6) { grid-area: login; }
-  header .nav > nav > button#languageToggle { grid-area: language; }
 
   header .nav > nav > button#installAppBtn.visible {
     display: flex;
@@ -1441,11 +1416,156 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
  .premium-listing-location{margin:0 0 6px!important;font-size:12px!important;line-height:1.3!important}
  .premium-listing-price{margin:0 0 6px!important;font-size:17px!important;line-height:1.2!important}
  .premium-listing-facts{display:flex;gap:4px 8px!important;padding:5px 0!important;margin:0!important;font-size:11px!important}
- .premium-listing-actions{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px!important;margin-top:0!important}
- .premium-listing-actions button{min-height:44px!important;padding:8px 5px!important;font-size:12px!important}
- .homepage-available-properties .premium-report-button{grid-column:1 / -1;grid-row:3;min-height:42px!important;margin:0!important;padding:8px!important;font-size:12px!important}
+ .premium-listing-actions{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;margin-top:0!important}
+ .premium-listing-actions button{min-width:0!important;min-height:42px!important;padding:7px 4px!important;font-size:11px!important;white-space:normal!important}
+ .homepage-available-properties .premium-report-button{grid-column:auto;grid-row:auto;min-height:42px!important;margin:0!important;padding:7px 4px!important;font-size:10px!important}
  .premium-favourite-button{width:42px;height:42px;top:7px;right:7px}
 }
+
+/* Easy Deals mobile compact picker: custom UI for the three Sale location/type fields.
+   The original select elements remain the source of truth for validation and saving. */
+.ed-picker-native {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  min-height:1px !important;
+  padding:0 !important;
+  margin:0 !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  overflow:hidden !important;
+}
+.ed-picker-trigger {
+  display:flex !important;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:42px;
+  padding:8px 12px !important;
+  border:1px solid #d5deea !important;
+  border-radius:8px !important;
+  background:#fff !important;
+  color:#172536 !important;
+  font:inherit;
+  font-size:14px !important;
+  line-height:1.3;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.ed-picker-trigger:focus-visible {
+  outline:2px solid #9ac8ee;
+  border-color:#1769aa !important;
+}
+.ed-picker-trigger .ed-picker-value {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ed-picker-trigger .ed-picker-chevron {
+  flex:0 0 auto;
+  color:#536b82;
+  font-size:13px;
+}
+.ed-picker-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(7,20,35,.58);
+}
+.ed-picker-backdrop.ed-picker-open { display:flex; }
+.ed-picker-dialog {
+  width:min(440px, 100%);
+  max-height:min(72dvh, 620px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid #dce5ef;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 16px 48px rgba(0,0,0,.28);
+}
+.ed-picker-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border-bottom:1px solid #e5ebf2;
+  color:#102b46;
+  font-size:16px;
+  font-weight:800;
+}
+.ed-picker-close {
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  min-height:34px !important;
+  padding:0 !important;
+  border:0;
+  border-radius:50%;
+  background:#edf3f8;
+  color:#102b46;
+  font-size:21px !important;
+  line-height:1;
+}
+.ed-picker-search {
+  display:block;
+  width:calc(100% - 24px) !important;
+  min-height:38px !important;
+  margin:10px 12px 6px !important;
+  padding:8px 10px !important;
+  border:1px solid #d5deea !important;
+  border-radius:8px !important;
+  font-size:14px !important;
+}
+.ed-picker-options {
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 8px 9px;
+}
+.ed-picker-option {
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:42px !important;
+  margin:2px 0;
+  padding:8px 11px !important;
+  border:0;
+  border-radius:8px;
+  background:#fff;
+  color:#172536;
+  font-size:14px !important;
+  line-height:1.3;
+  text-align:left;
+  cursor:pointer;
+}
+.ed-picker-option:active,
+.ed-picker-option.ed-picker-selected {
+  background:#eaf3fb;
+  color:#07558d;
+  font-weight:700;
+}
+.ed-picker-empty {
+  padding:14px 10px;
+  color:#657487;
+  font-size:13px;
+  text-align:center;
+}
+@media(max-width:540px) {
+  .ed-picker-trigger { min-height:40px; padding:7px 10px !important; font-size:13px !important; }
+  .ed-picker-dialog { width:min(420px, 100%); max-height:68dvh; border-radius:14px; }
+  .ed-picker-heading { padding:10px 12px; font-size:15px; }
+  .ed-picker-option { min-height:40px !important; padding:7px 10px !important; font-size:13px !important; }
+}
+
 </style>
 
 <style>
@@ -1632,7 +1752,7 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   }
   .homepage-available-properties .premium-listing-media {
     grid-column: 1 !important;
-    grid-row: 1 / span 3 !important;
+    grid-row: 1 !important;
     width: 100% !important;
     height: auto !important;
     min-height: 225px !important;
@@ -1672,10 +1792,10 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
     font-size: 11px !important;
   }
   .homepage-available-properties .premium-listing-actions {
-    grid-column: 2 !important;
+    grid-column: 1 / -1 !important;
     grid-row: 2 !important;
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 6px !important;
     margin: 0 !important;
     align-self: end !important;
@@ -1690,16 +1810,17 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
     white-space: normal !important;
   }
   .homepage-available-properties .premium-report-button {
-    grid-column: 2 !important;
-    grid-row: 3 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
     width: 100% !important;
-    min-height: 40px !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
     margin: 0 !important;
-    padding: 6px 5px !important;
+    padding: 6px 4px !important;
     border-radius: 9px !important;
     font-size: 10px !important;
-    line-height: 1.2 !important;
-    align-self: start !important;
+    line-height: 1.15 !important;
+    align-self: stretch !important;
   }
   .homepage-available-properties .premium-favourite-button {
     width: 40px !important;
@@ -1724,8 +1845,283 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   .homepage-available-properties .premium-listing-actions button {
     font-size: 10px !important;
     min-height: 42px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
   }
   .homepage-available-properties .premium-report-button { font-size: 9px !important; }
+}
+
+/* Ensure filtered-out cards stay hidden even when the mobile card layout uses display:grid !important. */
+.homepage-available-properties .premium-listing-card[hidden] {
+  display: none !important;
+}
+</style>
+
+
+<style id="easy-deals-collapsible-home-search">
+#propertySearchSection .home-search-toggle{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  border:1px solid #cfe0f5;border-radius:16px;padding:14px 16px;
+  background:linear-gradient(135deg,#f7fbff,#eaf3ff);color:#101d55;
+  cursor:pointer;box-shadow:0 3px 12px rgba(15,45,95,.08);
+}
+#propertySearchSection .home-search-toggle-icon{font-size:30px;line-height:1;color:#1674d5;flex:0 0 auto}
+#propertySearchSection .home-search-toggle-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+#propertySearchSection .home-search-toggle-copy strong{font-size:clamp(19px,2.2vw,25px);font-weight:900;line-height:1.25}
+#propertySearchSection .home-search-toggle-copy small{font-size:13px;color:#657487;line-height:1.35}
+#propertySearchSection .home-search-toggle-chevron{font-size:27px;font-weight:800;line-height:1;transition:transform .2s}
+#propertySearchSection .home-search-toggle[aria-expanded="true"] .home-search-toggle-chevron{transform:rotate(180deg)}
+#propertySearchSection .home-search-filter-content[hidden]{display:none!important}
+#propertySearchSection .home-search-filter-content:not([hidden]){padding-top:17px}
+#propertySearchSection .stage15-quick-filter{margin-top:17px}
+@media(max-width:640px){
+  #propertySearchSection{padding-top:14px!important}
+  #propertySearchSection .top-search-panel{padding:13px 12px!important}
+  #propertySearchSection .home-search-toggle{padding:13px 12px;gap:10px;border-radius:13px}
+  #propertySearchSection .home-search-toggle-icon{font-size:26px}
+  #propertySearchSection .home-search-toggle-copy strong{font-size:19px}
+  #propertySearchSection .home-search-toggle-copy small{font-size:12px}
+  #propertySearchSection .stage15-quick-filter{margin-top:12px!important;padding-top:10px!important}
+}
+</style>
+
+
+<style id="easy-deals-compact-overlap-search-and-area-units">
+  /* Compact hero with the search panel visually connected to the blue banner. */
+  .hero { padding: 34px 0 76px !important; }
+  .hero .wrap { padding-top: 0 !important; padding-bottom: 0 !important; }
+  .hero .hero-tagline { margin: 0 !important; max-width: 900px; line-height: 1.4; }
+  #propertySearchSection { position: relative; z-index: 5; margin-top: -48px; padding: 0 0 26px !important; background: transparent !important; }
+  #propertySearchSection .top-search-panel { padding: 13px 18px 11px !important; border-radius: 18px; }
+  #propertySearchSection .home-search-toggle { padding: 11px 14px; }
+  #propertySearchSection .home-search-filter-content:not([hidden]) { padding-top: 12px; }
+  #propertySearchSection .stage15-search-grid { gap: 10px; }
+  #propertySearchSection .stage15-field { gap: 5px; }
+  #propertySearchSection .stage15-field select,
+  #propertySearchSection .stage15-field input { height: 42px; min-height: 42px; }
+  #propertySearchSection .stage15-quick-filter { margin-top: 12px; padding-top: 10px; }
+  @media (max-width: 640px) {
+    .hero { padding: 22px 0 58px !important; }
+    .hero .hero-tagline { font-size: 15px !important; line-height: 1.4 !important; margin: 0 !important; }
+    #propertySearchSection { margin-top: -34px; padding: 0 0 20px !important; }
+    #propertySearchSection .top-search-panel { padding: 10px 11px 10px !important; }
+    #propertySearchSection .home-search-toggle { padding: 10px 10px; }
+    #propertySearchSection .stage15-search-grid { gap: 8px !important; }
+  }
+</style>
+
+
+<style id="easy-deals-search-button-and-collapse-fix">
+/* Keep the full Search Properties label inside the button on desktop and mobile. */
+#propertySearchSection #homePropertySearchButton {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1 / -1 !important;
+  justify-self: start !important;
+  width: auto !important;
+  min-width: 205px !important;
+  max-width: 100% !important;
+  min-height: 42px !important;
+  padding: 9px 16px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  flex: none !important;
+}
+@media (max-width: 640px) {
+  #propertySearchSection #homePropertySearchButton {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+}
+</style>
+
+
+<style id="easy-deals-final-mobile-navigation-and-card-refinement">
+/* Final approved Easy Deals navigation: two equal rows, four controls per row. */
+@media (max-width: 640px) {
+  header .nav {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:9px !important;
+    min-height:0 !important;
+    padding:10px 0 12px !important;
+  }
+  header .nav > .brand {
+    align-self:flex-start !important;
+    margin:0 0 1px 2px !important;
+    font-size:24px !important;
+    line-height:1.15 !important;
+    letter-spacing:.6px !important;
+  }
+  header .nav > nav {
+    display:grid !important;
+    width:100% !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    grid-template-areas:
+      "home sell buy contact"
+      "mine login chats install" !important;
+    gap:7px !important;
+    align-items:stretch !important;
+    margin:0 !important;
+  }
+  header .nav > nav > a,
+  header .nav > nav > button {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:48px !important;
+    margin:0 !important;
+    padding:7px 4px !important;
+    border:1px solid #d9e4ed !important;
+    border-radius:15px !important;
+    background:#fff !important;
+    color:#102b46 !important;
+    box-shadow:0 2px 5px rgba(0,0,0,.08) !important;
+    font-size:12px !important;
+    font-weight:800 !important;
+    line-height:1.18 !important;
+    text-align:center !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    text-decoration:none !important;
+    transform:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease !important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  header .nav > nav > a:nth-child(1) { grid-area:home !important; }
+  header .nav > nav > a:nth-child(2) { grid-area:sell !important; }
+  header .nav > nav > a:nth-child(3) { grid-area:buy !important; }
+  header .nav > nav > a:nth-child(4) { grid-area:contact !important; }
+  header .nav > nav > a:nth-child(5) { grid-area:mine !important; }
+  header .nav > nav > a:nth-child(6) { grid-area:login !important; }
+  header .nav > nav > button#edOpenChats { grid-area:chats !important; }
+  header .nav > nav > button#installAppBtn.visible {
+    grid-area:install !important;
+    display:flex !important;
+    width:100% !important;
+    min-height:48px !important;
+    margin:0 !important;
+    padding:7px 4px !important;
+    background:#fff !important;
+    color:#126f65 !important;
+    border:1px solid #c8e5df !important;
+    box-shadow:0 2px 5px rgba(0,0,0,.08) !important;
+  }
+  #installAppBtn::before {
+    content:"⬇";
+    display:inline-block;
+    margin-right:4px;
+    color:#e32636;
+    font-size:17px;
+    font-weight:900;
+    line-height:1;
+  }
+  header .nav > nav > a.is-active,
+  header .nav > nav > button.is-active {
+    background:linear-gradient(135deg,#159c91,#087d75) !important;
+    color:#fff !important;
+    border-color:#36c3b5 !important;
+    box-shadow:0 4px 12px rgba(13,139,128,.24) !important;
+  }
+  header .nav > nav > a.login-nav {
+    border-radius:15px !important;
+    padding:7px 4px !important;
+    animation:none !important;
+  }
+  header .nav > nav > a:hover,
+  header .nav > nav > button:hover {
+    background:#fff !important;
+    color:#102b46 !important;
+    border-color:#d9e4ed !important;
+    transform:none !important;
+  }
+  header .nav > nav > a.is-active:hover,
+  header .nav > nav > button.is-active:hover,
+  header .nav > nav > a.login-nav.is-active:hover {
+    background:linear-gradient(135deg,#159c91,#087d75) !important;
+    color:#fff !important;
+    border-color:#36c3b5 !important;
+  }
+  header .nav > nav > a:active,
+  header .nav > nav > button:active { transform:scale(.97) !important; }
+  header .nav > nav > button#edOpenChats[hidden] { display:none !important; }
+  html { scroll-padding-top:150px !important; }
+  #home,#sell,#buy,#contact,#myListings,#account,#adminPanel { scroll-margin-top:150px !important; }
+
+  /* Compact listing card: shorter photo, less empty space, action row on the right. */
+  .homepage-available-properties .premium-listing-card {
+    display:grid !important;
+    grid-template-columns:minmax(108px,36%) minmax(0,1fr) !important;
+    grid-template-rows:1fr auto !important;
+    column-gap:9px !important;
+    row-gap:5px !important;
+    align-items:stretch !important;
+  }
+  .homepage-available-properties .premium-listing-media {
+    grid-column:1 !important;
+    grid-row:1 / span 2 !important;
+    height:auto !important;
+    min-height:188px !important;
+    align-self:stretch !important;
+  }
+  .homepage-available-properties .premium-listing-info {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    min-width:0 !important;
+    padding:1px 0 0 !important;
+  }
+  .homepage-available-properties .premium-listing-actions {
+    grid-column:2 !important;
+    grid-row:2 !important;
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:5px !important;
+    margin:0 0 1px !important;
+    align-self:end !important;
+  }
+  .homepage-available-properties .premium-listing-actions button {
+    min-width:0 !important;
+    min-height:39px !important;
+    padding:5px 2px !important;
+    border-radius:9px !important;
+    font-size:9.5px !important;
+    line-height:1.1 !important;
+    white-space:normal !important;
+    box-shadow:0 2px 5px rgba(0,0,0,.13) !important;
+  }
+  .homepage-available-properties .premium-whatsapp-button {
+    background:linear-gradient(135deg,#15966b,#08724f) !important;
+    color:#fff !important;
+  }
+  .homepage-available-properties .premium-details-button {
+    background:linear-gradient(135deg,#287eae,#185c89) !important;
+    color:#fff !important;
+  }
+  .homepage-available-properties .premium-report-button {
+    background:linear-gradient(135deg,#d97979,#bd4545) !important;
+    border:1px solid #b83d3d !important;
+    color:#fff !important;
+  }
+}
+@media (max-width:370px) {
+  header .nav > nav { gap:5px !important; }
+  header .nav > nav > a, header .nav > nav > button { font-size:10.5px !important; }
+  .homepage-available-properties .premium-listing-card { grid-template-columns:minmax(100px,35%) minmax(0,1fr) !important; }
+  .homepage-available-properties .premium-listing-actions { gap:3px !important; }
+  .homepage-available-properties .premium-listing-actions button { font-size:8.5px !important; }
 }
 </style>
 
@@ -1735,15 +2131,16 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   <div class="wrap nav">
     <a class="brand" href="#home">EASY <span>DEALS</span></a>
     <nav aria-label="Main navigation">
-     <a href="#home">ഹോം</a>
-<a href="#sell">വിൽക്കാം</a>
-<a href="#buy">വാങ്ങാം</a>
-<a href="#contact">ബന്ധപ്പെടുക</a>
+     <a href="#home">Home</a>
+<a href="#sell">Sell</a>
+<a href="#buy">Buy</a>
+<a href="#contact">Contact</a>
 
-<a href="#myListings">എന്റെ പരസ്യങ്ങൾ</a>
+<a href="#myListings">My Listings</a>
       <a href="#account" class="login-nav">Login / Register</a>
+      <button type="button" id="edOpenChats" hidden aria-expanded="false" aria-controls="edChatListPanel">My Chats <span id="edNotificationBadge" hidden>0</span></button>
       <button type="button" id="installAppBtn">Install App</button>
-      <button type="button" id="languageToggle" class="language-toggle" aria-label="Switch language">English</button>
+      <div id="edChatListPanel" class="ed-chat-nav-panel" hidden></div>
     </nav>
   </div>
 </header>
@@ -1751,26 +2148,30 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
 <main>
   <section class="hero" id="home">
 <div class="wrap">
-      <p class="hero-tagline">നിങ്ങളുടെ പ്രോപ്പർട്ടി വിൽക്കാനും ഇഷ്ടമുള്ള പ്രോപ്പർട്ടി വാങ്ങാനും ഒരിടം.</p>
-      <div class="actions"><a class="btn primary" href="#sell">വിൽക്കാൻ പരസ്യം നൽകാം</a><a class="btn secondary" href="#buy">വാങ്ങാൻ പരസ്യം നൽകുക</a></div>
+      <p class="hero-tagline">Your One-Stop Destination to Sell Your Property and Find Your Dream Property.</p>
     </div>
   </section>
 
 <section class="top-search-section stage15-search" id="propertySearchSection" data-no-translate="true" aria-label="Search Properties">
 <div class="wrap"><div class="top-search-panel">
-<h2 class="top-search-title">⌕ Search Properties</h2>
+<button type="button" id="toggleHomeSearch" class="home-search-toggle" aria-expanded="false" aria-controls="homeSearchFilterContent">
+  <span class="home-search-toggle-icon" aria-hidden="true">⌕</span>
+  <span class="home-search-toggle-copy"><strong>Search Properties</strong><small>Find your perfect property</small></span>
+  <span class="home-search-toggle-chevron" aria-hidden="true">⌄</span>
+</button>
+<div id="homeSearchFilterContent" class="home-search-filter-content" hidden>
 <div class="stage15-search-grid">
 <label class="stage15-field">Property Type<select id="homeCategoryFilter" aria-label="Property Type">
 <option value="">All Types</option><option value="House">House</option><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="Land">Land</option><option value="Commercial">Commercial</option></select></label>
-<label class="stage15-field">District<select id="homeDistrictFilter" aria-label="District">
-<option value="">All Kerala</option>
-<option value="Thiruvananthapuram">Thiruvananthapuram</option><option value="Kollam">Kollam</option><option value="Pathanamthitta">Pathanamthitta</option><option value="Alappuzha">Alappuzha</option><option value="Kottayam">Kottayam</option><option value="Idukki">Idukki</option><option value="Ernakulam">Ernakulam</option><option value="Thrissur">Thrissur</option><option value="Palakkad">Palakkad</option><option value="Malappuram">Malappuram</option><option value="Kozhikode">Kozhikode</option><option value="Wayanad">Wayanad</option><option value="Kannur">Kannur</option><option value="Kasaragod">Kasaragod</option></select></label>
+<label class="stage15-field">State / UT<select id="homeStateFilter" aria-label="State or Union Territory"><option value="">All India</option></select></label>
+<label class="stage15-field">District<select id="homeDistrictFilter" aria-label="District"><option value="">All Districts</option></select></label>
 <label class="stage15-field">Location / Area<input id="homeLocationFilter" type="search" list="homeLocationSuggestions" placeholder="Type location (e.g. Mavoor)" autocomplete="off" aria-label="Location or Area">
 <datalist id="homeLocationSuggestions"><option value="Mavoor"></option><option value="Cheruppa"></option><option value="Perumanna"></option><option value="Pantheerankavu"></option><option value="Chathamangalam"></option><option value="Manassery"></option></datalist></label>
 <label class="stage15-field">Minimum Price<select id="homeMinPriceFilter" aria-label="Minimum Price"><option value="">Any Min</option><option value="500000">₹5 lakh</option><option value="1000000">₹10 lakh</option><option value="2000000">₹20 lakh</option><option value="3000000">₹30 lakh</option><option value="5000000">₹50 lakh</option><option value="10000000">₹1 crore</option></select></label>
 <label class="stage15-field">Maximum Price<select id="homeMaxPriceFilter" aria-label="Maximum Price"><option value="">Any Max</option><option value="1000000">₹10 lakh</option><option value="2000000">₹20 lakh</option><option value="3000000">₹30 lakh</option><option value="5000000">₹50 lakh</option><option value="10000000">₹1 crore</option><option value="20000000">₹2 crore</option></select></label>
-<label class="stage15-field">Size (Area)<select id="homeSizeFilter" aria-label="Size or Area"><option value="">Any Size</option><option value="3">Up to 3 Cent</option><option value="3-5">3–5 Cent</option><option value="5-10">5–10 Cent</option><option value="10-20">10–20 Cent</option><option value="20+">20 Cent & Above</option></select></label>
-<button type="button" id="homePropertySearchButton" class="top-search-button" aria-label="Search">⌕ Search</button>
+<label class="stage15-field">Size (Area)<select id="homeSizeFilter" aria-label="Size or Area"><option value="">Any Size</option></select></label>
+<button type="button" id="homePropertySearchButton" class="top-search-button" aria-label="Search">⌕ Search Properties</button>
+</div>
 </div>
 <div class="stage15-quick-filter"><strong>Quick Filter:</strong>
 <button type="button" data-home-category="">All</button><button type="button" data-home-category="House">⌂ House</button><button type="button" data-home-category="Flat">▦ Flat</button><button type="button" data-home-category="Villa">⌂ Villa</button><button type="button" data-home-category="Land">▰ Land</button><button type="button" data-home-category="Commercial">▥ Commercial</button>
@@ -1787,10 +2188,8 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   <select id="categoryFilter" aria-label="Property type filter">
     <option value="">എല്ലാ വിഭാഗങ്ങളും</option><option value="Land">സ്ഥലം / പ്ലോട്ട്</option><option value="House">വീട്</option><option value="Flat">ഫ്ലാറ്റ്</option><option value="Villa">വില്ല</option><option value="Commercial">കമേഴ്സ്യൽ</option>
   </select>
-  <select id="districtFilter" aria-label="District filter">
-    <option value="">കേരളം മുഴുവൻ</option>
-    <option value="Thiruvananthapuram">തിരുവനന്തപുരം</option><option value="Kollam">കൊല്ലം</option><option value="Pathanamthitta">പത്തനംതിട്ട</option><option value="Alappuzha">ആലപ്പുഴ</option><option value="Kottayam">കോട്ടയം</option><option value="Idukki">ഇടുക്കി</option><option value="Ernakulam">എറണാകുളം</option><option value="Thrissur">തൃശ്ശൂർ</option><option value="Palakkad">പാലക്കാട്</option><option value="Malappuram">മലപ്പുറം</option><option value="Kozhikode">കോഴിക്കോട്</option><option value="Wayanad">വയനാട്</option><option value="Kannur">കണ്ണൂർ</option><option value="Kasaragod">കാസർഗോഡ്</option>
-  </select>
+  <select id="stateFilter" aria-label="State or Union Territory filter"><option value="">All India</option></select>
+  <select id="districtFilter" aria-label="District filter"><option value="">All Districts</option></select>
 </div>
 
   <div id="propertyListings">
@@ -1808,22 +2207,23 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
         <form id="sellForm">
           <div class="forms">
             <div>
-              <label for="seller">പേര് *</label><input id="seller" required placeholder="നിങ്ങളുടെ പേര്">
-              <label for="phone">ഫോൺ നമ്പർ *</label><input id="phone" required type="tel" placeholder="മൊബൈൽ നമ്പർ">
-              <label for="type">പ്രോപ്പർട്ടി തരം *</label><select id="type" required><option value="">തിരഞ്ഞെടുക്കുക</option><option>സ്ഥലം / പ്ലോട്ട്</option><option>വീട്</option><option>ഫ്ലാറ്റ്</option><option>വില്ല</option><option>കമേഴ്സ്യൽ കെട്ടിടം</option></select>
-              <label for="location">സ്ഥലം / ജില്ല *</label><input id="location" required placeholder="ഉദാ: കോഴിക്കോട്, ബാലുശ്ശേരി / District, Town">
+              <div class="form-field"><label for="seller">Seller Name *</label><input id="seller" required placeholder="Enter seller name"></div>
+              <div class="form-field"><label for="phone">Phone Number *</label><input id="phone" required type="tel" placeholder="Enter phone number"></div>
+              <div class="form-field"><label for="type">Property Type *</label><select id="type" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
+              <div class="form-field"><label for="sellCountry">Country *</label><select id="sellCountry" required><option value="India" selected>India</option></select></div>
+              <div class="form-field"><label for="sellState">State / Union Territory *</label><select id="sellState" required><option value="">Loading states…</option></select></div>
+              <div class="form-field"><label for="sellDistrict">District *</label><select id="sellDistrict" required disabled><option value="">Select state first</option></select></div>
+              <div class="form-field"><label for="location">Place / Location *</label><input id="location" required placeholder="Enter town, area or locality"></div>
             </div>
             <div>
-              <label for="area">വിസ്തീർണം</label><input id="area" placeholder="ഉദാ: 10 സെന്റ് / 1500 sq.ft">
-              <label for="price">പ്രതീക്ഷിക്കുന്ന വില</label><input id="price" placeholder="ഉദാ: ₹25 ലക്ഷം">
-              <label for="photos">ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക</label><input id="photos" type="file" accept="image/*" multiple>
-              <div class="preview" id="photoPreview"></div>
-              
+              <div class="form-field"><label for="area">Area / Size</label><input id="area" placeholder="e.g. 10 Cent / 1500 sq.ft"></div>
+              <div class="form-field"><label for="price">Expected Price</label><input id="price" placeholder="e.g. ₹25 lakh"></div>
+              <div class="form-field"><label for="photos">Property Photos (up to 4)</label><input id="photos" type="file" accept="image/*" multiple><div class="preview" id="photoPreview"></div></div>
             </div>
           </div>
-          <label for="details">കൂടുതൽ വിവരങ്ങൾ</label><textarea id="details" placeholder="റോഡ് സൗകര്യം, വെള്ളം, രേഖകൾ തുടങ്ങിയ വിവരങ്ങൾ"></textarea>
+          <div class="form-field form-field-full"><label for="details">More Information (any language)</label><textarea id="details" placeholder="Enter property details in Malayalam, Tamil, Hindi, English or any language"></textarea></div>
          <div id="sellFormStatus" role="status" aria-live="polite" style="padding:10px;margin:10px 0;color:#102b46;font-weight:bold;"></div>
-          <p><button class="btn blue" type="submit">വിൽപ്പന വിവരങ്ങൾ അയക്കുക</button></p>
+          <p><button class="btn blue" type="submit">Submit Property</button></p>
         </form>
       </div>
     </div>
@@ -1837,18 +2237,21 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
         <form id="buyForm">
           <div class="forms">
             <div>
-              <label for="buyer">പേര് *</label><input id="buyer" required placeholder="നിങ്ങളുടെ പേര്">
-              <label for="buyerPhone">ഫോൺ നമ്പർ *</label><input id="buyerPhone" required type="tel" placeholder="മൊബൈൽ നമ്പർ">
-              <label for="needType">എന്താണ് വാങ്ങേണ്ടത്? *</label><select id="needType" required><option value="">തിരഞ്ഞെടുക്കുക</option><option>സ്ഥലം / പ്ലോട്ട്</option><option>വീട്</option><option>ഫ്ലാറ്റ്</option><option>വില്ല</option><option>കമേഴ്സ്യൽ കെട്ടിടം</option></select>
+              <div class="form-field"><label for="buyer">Buyer Name *</label><input id="buyer" required placeholder="Enter your name"></div>
+              <div class="form-field"><label for="buyerPhone">Phone Number *</label><input id="buyerPhone" required type="tel" placeholder="Enter phone number"></div>
+              <div class="form-field"><label for="needType">Property Type Needed *</label><select id="needType" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
             </div>
             <div>
-              <label for="needLocation">വാങ്ങാൻ ഉദ്ദേശിക്കുന്ന ഏരിയ *</label><input id="needLocation" required placeholder="പ്രദേശം / ജില്ല / District">
-              <label for="budget">ബജറ്റ്</label><input id="budget" placeholder="ഉദാ: ₹20 - 30 ലക്ഷം">
-              <label for="needArea">ആവശ്യമായ വിസ്തീർണം</label><input id="needArea" placeholder="ഉദാ: 5 മുതൽ 10 സെന്റ് വരെ">
+              <div class="form-field"><label for="buyCountry">Country *</label><select id="buyCountry" required><option value="India" selected>India</option></select></div>
+              <div class="form-field"><label for="buyState">State / Union Territory *</label><select id="buyState" required><option value="">Loading states…</option></select></div>
+              <div class="form-field"><label for="buyDistrict">District *</label><select id="buyDistrict" required disabled><option value="">Select state first</option></select></div>
+              <div class="form-field"><label for="needLocation">Place / Location *</label><input id="needLocation" required placeholder="Enter town, area or locality"></div>
+              <div class="form-field"><label for="budget">Budget</label><input id="budget" placeholder="e.g. ₹20–30 lakh"></div>
+              <div class="form-field"><label for="needArea">Required Area / Size</label><input id="needArea" placeholder="e.g. 5–10 Cent"></div>
             </div>
           </div>
-          <label for="needDetails">മറ്റ് ആവശ്യങ്ങൾ</label><textarea id="needDetails" placeholder="റോഡ്, സ്കൂൾ, ആശുപത്രി എന്നിവയുടെ സമീപം വേണമോ?"></textarea>
-          <p><button class="btn blue" type="submit">വാങ്ങൽ ആവശ്യം അയക്കുക</button></p>
+          <div class="form-field form-field-full"><label for="needDetails">Other Requirements</label><textarea id="needDetails" placeholder="Describe your requirements in any language"></textarea></div>
+          <p><button class="btn blue" type="submit">Submit Requirement</button></p>
         </form>
       </div>
       
@@ -1901,7 +2304,7 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="year"></span> EASY DEALS. All rights reserved. | വാങ്ങുന്നവരെയും വിൽക്കുന്നവരെയും ബന്ധിപ്പിക്കുന്നു.</div></footer>
+<footer><div class="wrap">© <span id="year"></span> EASY DEALS. All rights reserved. | Connecting property buyers and sellers.<p style="font-size:11px;opacity:.8;margin:6px 0 0">Location directory data: Ministry of Panchayati Raj — Local Government Directory (LGD), Government Open Data License–India (GODL-India), via <a href="https://india-lgd-index-api.vercel.app/" target="_blank" rel="noopener noreferrer">India LGD Index</a>.</p></div></footer>
 
 <script>
   // WhatsApp നമ്പർ രാജ്യകോഡോടെ നൽകണം. ഇന്ത്യയാണെങ്കിൽ ഉദാ: 919876543210
@@ -1909,8 +2312,9 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
   const WHATSAPP_NUMBER = "917289985855";
 
   document.getElementById("year").textContent = new Date().getFullYear();
-  // Malayalam / English interface switch. Translate interface labels only;
-  // user-entered property names, descriptions, locations and contact details stay as entered.
+  // English-only interface: translate only known interface labels and messages.
+  // User-entered property titles, locations, descriptions and contact details are
+  // deliberately excluded and are always displayed exactly as submitted.
   const uiTranslations = {
     "നിങ്ങളുടെ പ്രോപ്പർട്ടി വിൽക്കാനും ഇഷ്ടമുള്ള പ്രോപ്പർട്ടി വാങ്ങാനും ഒരിടം.":"Your One-Stop Destination to Sell Your Property and Find Your Dream Property.",
     "വിൽക്കാൻ പരസ്യം നൽകാം":"Post Your Property for Sale",
@@ -1969,8 +2373,12 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
 
     "സ്ഥലം":"Land",
 
+    "♥ എന്റെ Favourite പരസ്യങ്ങൾ":"♥ My Favourite Listings",
+    "♥ എല്ലാ പരസ്യങ്ങളും കാണുക":"♥ Show All Listings",
+    "Reported Listings / റിപ്പോർട്ട് ചെയ്ത പരസ്യങ്ങൾ":"Reported Listings",
+    "വിൽക്കാനോ വാങ്ങാനോ കൂടുതൽ വിവരങ്ങൾ അറിയാനോ ഞങ്ങളുമായി ബന്ധപ്പെടുക.":"Contact us to sell, buy, or learn more.",
+    "നിങ്ങളുടെ വിവരങ്ങൾ സ്വകാര്യമായി കൈകാര്യം ചെയ്യും.":"Your information will be handled privately.",
   };
-  const uiMalayalam = Object.fromEntries(Object.entries(uiTranslations).map(([ml,en])=>[en,ml]));
   const uiPrefixes = {
     "വിഭാഗം: ":"Category: ", "സ്ഥലം: ":"Location: ", "വില: ":"Price: ", "വിസ്തീർണം: ":"Area: ",
     "വിൽപ്പനക്കാരൻ: ":"Seller: ", "ഫോൺ: ":"Phone: ", "കാരണം: ":"Reason: ", "Report Status: ":"Report Status: ",
@@ -1978,67 +2386,125 @@ button:not(#installAppBtn), .btn, nav a, #languageToggle {
     "ഉടമയുടെ ഫോൺ വിവരങ്ങൾ ലഭിച്ചില്ല: ":"Could not load owner phone details: ", "ഉടമയുടെ കോൺടാക്റ്റ് വിവരങ്ങൾ ലഭിച്ചില്ല: ":"Could not load owner contact details: ",
     "Admin പരസ്യങ്ങൾ ലഭിച്ചില്ല: ":"Could not load admin listings: ", "Report status അപ്ഡേറ്റ് ചെയ്തു.":"Report status updated."
   };
-  let currentInterfaceLanguage = "ml";
-  function translateTextNode(node, language) {
-    if (!node || !node.nodeValue) return;
-    if (node.parentElement?.closest?.("[data-no-translate]")) return;
+  function translateEnglishTextNode(node) {
+    if (!node || !node.nodeValue || !node.parentElement) return;
+    if (node.parentElement.closest('[data-no-translate], .premium-listing-title, .premium-listing-location, .property-details-description, #propertyDetailsTitle, #propertyEnquirySummary, [data-user-content]')) return;
     const value = node.nodeValue;
     const trimmed = value.trim();
-    const map = language === "en" ? uiTranslations : uiMalayalam;
-    if (map[trimmed]) { node.nodeValue = value.replace(trimmed, map[trimmed]); return; }
-    // Translate only known interface prefixes in mixed status/metadata strings.
-    const prefixes = language === "en" ? uiPrefixes : Object.fromEntries(Object.entries(uiPrefixes).map(([ml,en])=>[en,ml]));
-    for (const [from,to] of Object.entries(prefixes)) {
-      if (trimmed.startsWith(from)) { node.nodeValue = value.replace(from,to); return; }
+    if (uiTranslations[trimmed]) {
+      node.nodeValue = value.replace(trimmed, uiTranslations[trimmed]);
+      return;
+    }
+    for (const [from, to] of Object.entries(uiPrefixes)) {
+      if (trimmed.startsWith(from)) {
+        node.nodeValue = value.replace(from, to);
+        return;
+      }
     }
   }
-  function translateElement(element, language) {
-    if (!element) return;
-    if (element.closest?.("[data-no-translate]")) return;
+  function translateEnglishElement(element) {
+    if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
+    if (element.closest?.('[data-no-translate], .premium-listing-title, .premium-listing-location, .property-details-description, #propertyDetailsTitle, #propertyEnquirySummary, [data-user-content]')) return;
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    let node; while ((node = walker.nextNode())) translateTextNode(node, language);
-    const map = language === "en" ? uiTranslations : uiMalayalam;
-    const attrs = ["placeholder", "aria-label", "title", "label"];
-    element.querySelectorAll?.("input,textarea,select,button,a").forEach(el => attrs.forEach(attr => {
-      if (el.hasAttribute(attr)) { const value = el.getAttribute(attr); if (map[value]) el.setAttribute(attr, map[value]); }
-    }));
-    if (element.matches?.("input,textarea,select,button,a")) attrs.forEach(attr => {
-      if (element.hasAttribute(attr)) { const value = element.getAttribute(attr); if (map[value]) element.setAttribute(attr, map[value]); }
-    });
+    let node;
+    while ((node = walker.nextNode())) translateEnglishTextNode(node);
+    const translateAttributes = el => {
+      if (el.closest?.('[data-no-translate], [data-user-content]')) return;
+      for (const attr of ['placeholder', 'aria-label', 'title']) {
+        const value = el.getAttribute(attr);
+        if (value && uiTranslations[value]) el.setAttribute(attr, uiTranslations[value]);
+      }
+    };
+    element.querySelectorAll?.('input, textarea, select, button, a').forEach(translateAttributes);
+    if (element.matches?.('input, textarea, select, button, a')) translateAttributes(element);
   }
-  function setInterfaceLanguage(language) {
-    currentInterfaceLanguage = language === "en" ? "en" : "ml";
-    translateElement(document.body, currentInterfaceLanguage);
-    document.documentElement.lang = currentInterfaceLanguage;
-    const toggle = document.getElementById("languageToggle");
-    if (toggle) toggle.textContent = currentInterfaceLanguage === "en" ? "മലയാളം" : "English";
-    try { localStorage.setItem("easyDealsLanguage", currentInterfaceLanguage); } catch (error) {}
-  }
-  document.getElementById("languageToggle").addEventListener("click", () => {
-    setInterfaceLanguage(currentInterfaceLanguage === "ml" ? "en" : "ml");
-  });
-  // Translate newly rendered interface sections without watching text-node edits.
-  // Observing characterData here can repeatedly react to our own translations and
-  // create unnecessary work while large listing/admin panels are being rendered.
-  const languageObserver = new MutationObserver(records => {
+  document.documentElement.lang = 'en';
+  translateEnglishElement(document.body);
+  // Newly created interface messages are kept in English. User-provided listing
+  // content is protected by the exclusions above and is never auto-translated.
+  const englishUiObserver = new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node.nodeType === Node.TEXT_NODE) {
-          translateTextNode(node, currentInterfaceLanguage);
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-          translateElement(node, currentInterfaceLanguage);
-        }
+        if (node.nodeType === Node.TEXT_NODE) translateEnglishTextNode(node);
+        else if (node.nodeType === Node.ELEMENT_NODE) translateEnglishElement(node);
       }
     }
   });
-  languageObserver.observe(document.body, { childList:true, subtree:true });
-  let savedLanguage = "ml";
-  try { savedLanguage = localStorage.getItem("easyDealsLanguage") || "ml"; }
-  catch (error) { savedLanguage = "ml"; }
-  if (savedLanguage === "en" || savedLanguage === "ml") setInterfaceLanguage(savedLanguage);
+  englishUiObserver.observe(document.body, { childList: true, subtree: true });
 
-  const waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hello EASY DEALS, കൂടുതൽ വിവരങ്ങൾ അറിയണം.");
+  const waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hello EASY DEALS, I would like to know more.");
   document.getElementById("contactWhatsApp").href = waLink;
+
+  // India location directory: LGD-derived public data (36 States/UTs, current districts).
+  const EASY_DEALS_LGD_API = "https://india-lgd-index-api.vercel.app/v1";
+  let easyDealsStates = [];
+  let easyDealsDistricts = [];
+  const easyDealsLocationFields = {
+    sellState: document.getElementById("sellState"), sellDistrict: document.getElementById("sellDistrict"),
+    buyState: document.getElementById("buyState"), buyDistrict: document.getElementById("buyDistrict"),
+    homeStateFilter: document.getElementById("homeStateFilter"), homeDistrictFilter: document.getElementById("homeDistrictFilter"),
+    stateFilter: document.getElementById("stateFilter"), districtFilter: document.getElementById("districtFilter")
+  };
+  function easyDealsFillSelect(select, rows, placeholder, selectedValue) {
+    if (!select) return;
+    select.innerHTML = "";
+    const first = document.createElement("option"); first.value = ""; first.textContent = placeholder; select.appendChild(first);
+    rows.forEach(row => { const option = document.createElement("option"); option.value = row.value; option.textContent = row.label; select.appendChild(option); });
+    if (selectedValue && [...select.options].some(o => o.value === selectedValue)) select.value = selectedValue;
+  }
+  function easyDealsDistrictOptions(stateCode) {
+    return easyDealsDistricts.filter(d => !stateCode || String(d.state_code) === String(stateCode))
+      .sort((a,b) => a.name.localeCompare(b.name)).map(d => ({value:d.code,label:d.name}));
+  }
+  function easyDealsSetDistricts(stateSelect, districtSelect, selectedDistrict) {
+    const stateCode = stateSelect?.value || "";
+    easyDealsFillSelect(districtSelect, easyDealsDistrictOptions(stateCode), stateCode ? "Select district" : "Select state first", selectedDistrict);
+    if (districtSelect) districtSelect.disabled = !stateCode;
+  }
+  function easyDealsSyncSearchState(source, target) {
+    if (source && target && source !== target) target.value = source.value;
+  }
+  async function easyDealsLoadIndiaLocations() {
+    const stateResponse = await fetch(EASY_DEALS_LGD_API + "/states", {headers:{Accept:"application/json"}});
+    if (!stateResponse.ok) throw new Error("State directory unavailable (" + stateResponse.status + ")");
+    const stateJson = await stateResponse.json();
+    if (!stateJson.success || !Array.isArray(stateJson.data)) throw new Error("Invalid state directory response");
+    const districtResponse = await fetch(EASY_DEALS_LGD_API + "/districts", {headers:{Accept:"application/json"}});
+    if (!districtResponse.ok) throw new Error("District directory unavailable (" + districtResponse.status + ")");
+    const districtJson = await districtResponse.json();
+    if (!districtJson.success || !Array.isArray(districtJson.data)) throw new Error("Invalid district directory response");
+    easyDealsStates = stateJson.data;
+    easyDealsDistricts = districtJson.data;
+    const stateRows = easyDealsStates.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>({value:x.code,label:x.name}));
+    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState,easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter]
+      .forEach(el=>easyDealsFillSelect(el,stateRows,el?.id.includes("Filter")?"All India":"Select state / UT"));
+    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach((el)=>{
+      if (el) { const kerala=easyDealsStates.find(x=>x.name.toLowerCase()==="kerala"); if (kerala) el.value=kerala.code; }
+    });
+    easyDealsSetDistricts(easyDealsLocationFields.sellState,easyDealsLocationFields.sellDistrict);
+    easyDealsSetDistricts(easyDealsLocationFields.buyState,easyDealsLocationFields.buyDistrict);
+    // Default to Kerala in the forms; search remains All India.
+    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach(el=>el?.dispatchEvent(new Event("change")));
+    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach(el=>el?.addEventListener("change",()=>easyDealsSetDistricts(el,el.id==="sellState"?easyDealsLocationFields.sellDistrict:easyDealsLocationFields.buyDistrict)));
+    const statePairs=[[easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter],[easyDealsLocationFields.stateFilter,easyDealsLocationFields.homeStateFilter]];
+    statePairs.forEach(([source,target])=>source?.addEventListener("change",()=>{
+      easyDealsSyncSearchState(source,target);
+      const districtTarget=source.id==="homeStateFilter"?easyDealsLocationFields.homeDistrictFilter:easyDealsLocationFields.districtFilter;
+      const pairedDistrict=source.id==="homeStateFilter"?easyDealsLocationFields.districtFilter:easyDealsLocationFields.homeDistrictFilter;
+      easyDealsSetDistricts(source,districtTarget); easyDealsSetDistricts(target,pairedDistrict);
+      if (pairedDistrict) pairedDistrict.value="";
+      window.applyCombinedPropertyFilters?.();
+    }));
+    const initialState = easyDealsStates.find(x=>x.name.toLowerCase()==="kerala");
+    if (initialState) {
+      [easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter].forEach(el=>{if(el)el.value="";});
+    }
+  }
+  easyDealsLoadIndiaLocations().catch(error=>{
+    console.error("Easy Deals location directory:",error);
+    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState,easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter]
+      .forEach(el=>{if(el){el.innerHTML='<option value="">Location list unavailable — refresh to retry</option>'; }});
+  });
 
   const photoInput = document.getElementById("photos");
   let selectedFiles = [];
@@ -2224,6 +2690,12 @@ statusBox.textContent = "പരസ്യം സമർപ്പിക്കുന
     const phone = document.getElementById("phone").value.trim();
     const rawType = document.getElementById("type").value.trim();
     const location = document.getElementById("location").value.trim();
+    const country = document.getElementById("sellCountry").value;
+    const stateSelect = document.getElementById("sellState");
+    const districtSelect = document.getElementById("sellDistrict");
+    const state = stateSelect.selectedOptions[0]?.textContent || "";
+    const district = districtSelect.selectedOptions[0]?.textContent || "";
+    if (!stateSelect.value || !districtSelect.value) throw new Error("Please select State and District.");
     const area = document.getElementById("area").value.trim();
     const priceText = document.getElementById("price").value.trim();
     const details = document.getElementById("details").value.trim();
@@ -2305,6 +2777,9 @@ const propertyData = {
   category: category,
   description: details,
   location: location,
+  country: country,
+  state: state,
+  district: district,
   price: price,
   area: area || null
 };
@@ -2354,6 +2829,12 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
    statusBox.textContent = "✅ പരസ്യം വിജയകരമായി ചേർത്തു!";
 
     this.reset();
+    document.getElementById("sellCountry").value = "India";
+    const defaultKerala = easyDealsStates.find(x => x.name.toLowerCase() === "kerala");
+    if (defaultKerala) {
+      document.getElementById("sellState").value = defaultKerala.code;
+      easyDealsSetDistricts(document.getElementById("sellState"), document.getElementById("sellDistrict"));
+    }
     editingPropertyId = null;
     existingImageUrls = [];
     selectedFiles = [];
@@ -2378,6 +2859,11 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
     const buyerPhone = document.getElementById("buyerPhone").value.trim();
     const needType = document.getElementById("needType").value.trim();
     const needLocation = document.getElementById("needLocation").value.trim();
+    const country = document.getElementById("buyCountry").value;
+    const buyStateSelect = document.getElementById("buyState");
+    const buyDistrictSelect = document.getElementById("buyDistrict");
+    const state = buyStateSelect.selectedOptions[0]?.textContent || "";
+    const district = buyDistrictSelect.selectedOptions[0]?.textContent || "";
     const budget = document.getElementById("budget").value.trim();
     const needArea = document.getElementById("needArea").value.trim();
     const needDetails = document.getElementById("needDetails").value.trim();
@@ -2398,6 +2884,7 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
     statusBox.textContent = "നിങ്ങളുടെ ആവശ്യം സുരക്ഷിതമായി സേവ് ചെയ്യുന്നു...";
 
     try {
+      if (!buyStateSelect.value || !buyDistrictSelect.value) throw new Error("Please select State and District.");
       if (!window.db) throw new Error("Database connection ലഭ്യമല്ല. പേജ് refresh ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.");
 
       // Generate the lead ID in the browser so the public form does not
@@ -2415,6 +2902,9 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
           buyer_phone: buyerPhone,
           need_type: needType,
           need_location: needLocation,
+          country: country,
+          state: state,
+          district: district,
           budget: budget || null,
           need_area: needArea || null,
           need_details: needDetails || null,
@@ -2429,7 +2919,10 @@ Lead ID: ${leadId}
 പേര്: ${buyerName}
 ഫോൺ: ${buyerPhone}
 വേണ്ടത്: ${needType}
-സ്ഥലം: ${needLocation}
+Country: ${country}
+State: ${state}
+District: ${district}
+Place: ${needLocation}
 ബജറ്റ്: ${budget || "നൽകിയിട്ടില്ല"}
 വിസ്തീർണം: ${needArea || "നൽകിയിട്ടില്ല"}
 മറ്റ് ആവശ്യങ്ങൾ: ${needDetails || "ഇല്ല"}
@@ -2517,10 +3010,56 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
     <div id="edAccountStatus" role="status" aria-live="polite" style="padding:10px;margin-top:15px;color:#102b46;"></div>
     <div id="edLoggedIn" hidden>
       <p id="edUserEmail"></p>
+      <div id="edAccountMessages" aria-live="polite"></div>
       <button id="edLogout" type="button" style="background:#b83232;color:white;padding:10px 18px;border:0;border-radius:7px;cursor:pointer;">Logout</button>
     </div>
   </div>
 </section>
+
+<style id="easy-deals-chat-styles">
+.nav{position:relative}
+.nav nav #edOpenChats{display:inline-flex;align-items:center;justify-content:center;position:relative;padding:7px 13px;border:1px solid #ffffff55;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nav nav #edOpenChats:hover,.nav nav #edOpenChats:focus-visible{background:#ffffff1c;border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.nav nav #edOpenChats[hidden]{display:none!important}
+#edNotificationBadge{position:absolute;top:-7px;right:-7px;display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#d92d3a;color:#fff;font-size:11px;font-weight:800;line-height:1;box-shadow:0 1px 4px #0004}
+#edNotificationBadge[hidden]{display:none!important}
+#edChatListPanel{position:fixed;inset:0;z-index:10060;background:#f4f7fb;overflow-y:auto;overscroll-behavior:contain;padding:0 0 28px;box-shadow:0 12px 38px #0003}
+#edChatListPanel[hidden]{display:none!important}
+.ed-chat-list-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px max(4%,calc((100% - 920px)/2));background:#102b46;color:#fff;box-shadow:0 3px 12px #0002}
+.ed-chat-list-head h2{margin:0;font-size:20px;line-height:1.25}
+.ed-chat-list-head p{margin:3px 0 0;color:#d5e4f0;font-size:12px}
+.ed-chat-list-close{flex:0 0 auto;border:1px solid #ffffff66;border-radius:8px;background:#fff;color:#102b46;padding:8px 13px;font-weight:800;cursor:pointer}
+.ed-chat-list-content{width:min(920px,94%);margin:18px auto}
+.ed-chat-list-row{display:flex;align-items:center;gap:13px;width:100%;padding:12px;margin:0 0 10px;border:1px solid #e0e8ef;border-radius:13px;background:#fff;text-align:left;box-shadow:0 3px 12px #102b4609;transition:border-color .18s,box-shadow .18s}
+.ed-chat-list-row:hover{border-color:#159c91;box-shadow:0 6px 18px #102b4615}
+.ed-chat-list-open{display:flex;align-items:center;gap:13px;min-width:0;flex:1;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit}
+.ed-chat-list-delete{flex:0 0 auto;align-self:flex-end;margin-left:8px;border:0;border-radius:7px;background:#d92d3a;color:#fff;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.ed-chat-list-delete:disabled{opacity:.55;cursor:wait}
+.ed-chat-list-photo{width:72px;height:68px;flex:0 0 72px;border-radius:9px;object-fit:cover;background:#e8eef3}
+.ed-chat-list-main{min-width:0;flex:1}
+.ed-chat-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ed-chat-list-person{font-size:14px;font-weight:800;color:#123b50;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-chat-list-time{flex:0 0 auto;color:#718096;font-size:11px}
+.ed-chat-list-property{margin:3px 0 1px;color:#263849;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-chat-list-location{color:#718096;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-chat-list-preview{margin-top:5px;color:#586879;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-chat-unread{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:6px;background:#d92d3a;color:white;border-radius:20px;padding:0 6px;font-size:11px;font-weight:800}
+.ed-chat-list-empty{padding:28px 18px;text-align:center;background:#fff;border:1px dashed #cbd8e3;border-radius:13px;color:#607184}
+@media(max-width:540px){.ed-chat-list-head{padding:13px 4%}.ed-chat-list-head h2{font-size:18px}.ed-chat-list-content{width:94%;margin:12px auto}.ed-chat-list-row{gap:10px;padding:10px}.ed-chat-list-photo{width:62px;height:62px;flex-basis:62px}.ed-chat-list-time{font-size:10px}}
+#easyDealsChatModal{display:none;position:fixed;inset:0;z-index:10080;background:rgba(8,22,38,.72);padding:12px;align-items:center;justify-content:center}
+#easyDealsChatDialog{width:min(560px,100%);height:min(620px,82dvh);max-height:82dvh;background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px #0005}
+#easyDealsChatHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;background:#102b46;color:#fff}
+#easyDealsChatHeader button{border:0;border-radius:7px;padding:5px 10px;font-size:20px;cursor:pointer}
+#easyDealsChatMessages{flex:1;overflow:auto;padding:14px;background:#f2f5f9;display:flex;flex-direction:column;gap:8px}
+.ed-chat-bubble{max-width:82%;padding:9px 12px;border-radius:12px;background:#fff;align-self:flex-start;overflow-wrap:anywhere;box-shadow:0 1px 2px #0001}
+.ed-chat-bubble.mine{align-self:flex-end;background:#d9f4df}.ed-chat-time{display:block;color:#68788a;font-size:10px;margin-top:4px;text-align:right}
+.ed-chat-delete{display:block;margin:6px 0 0 auto;padding:3px 8px;border:0;border-radius:6px;background:#fff0f0;color:#a32626;font-size:11px;font-weight:700;cursor:pointer}
+#easyDealsChatForm{display:flex;gap:7px;padding:10px;border-top:1px solid #e1e7ef;background:#fff}
+#easyDealsChatInput{flex:1;min-width:0;resize:none;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit}
+#easyDealsChatForm button{border:0;border-radius:9px;background:#1769aa;color:white;padding:0 16px;font-weight:700}
+.ed-chat-action{min-height:36px;border:0;border-radius:8px;background:#087c55;color:white;padding:8px 13px;font-weight:700;cursor:pointer}
+@media(max-width:540px){#easyDealsChatDialog{height:82dvh;max-height:82dvh}#easyDealsChatMessages{padding:10px}.ed-chat-bubble{max-width:90%}.nav nav #edOpenChats{padding:6px 10px;font-size:12px}}
+</style>
 
 <!-- SUPABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2693,10 +3232,16 @@ window.showMessage = showMessage;
     if (user) {
       hideAllAccountForms();
       loggedIn.hidden = false;
-      userEmail.textContent = "Login ചെയ്തിരിക്കുന്നത്: " + user.email;
+      userEmail.textContent = "";
+      userEmail.hidden = true;
+      document.getElementById("edOpenChats").hidden = false;
     } else {
       loggedIn.hidden = true;
       userEmail.textContent = "";
+      userEmail.hidden = true;
+      document.getElementById("edOpenChats").hidden = true;
+      document.getElementById("edChatListPanel").hidden = true;
+      document.getElementById("edOpenChats").setAttribute("aria-expanded", "false");
       showSignupView();
     }
   }
@@ -2804,7 +3349,7 @@ window.showMessage = showMessage;
     passwordToggle.setAttribute("aria-pressed", "false");
     passwordToggle.title = "Show password";
 
-    showMessage("Login വിജയിച്ചു!");
+    showMessage("");
     updateAccount(data.user);
     closeAccountPanel();
   });
@@ -2820,9 +3365,9 @@ window.showMessage = showMessage;
     }
 
     updateAccount(null);
-    showMessage("നിങ്ങൾ വിജയകരമായി Logout ചെയ്തു.");
+    showMessage("");
 
-    // Briefly show the successful logout message, then close the full account modal.
+    // Close the account modal after signing out.
     window.setTimeout(() => {
       closeAccountPanel();
       this.disabled = false;
@@ -2867,6 +3412,247 @@ window.showMessage = showMessage;
     refreshAdminPanel();
   });
   
+// EASY DEALS PRIVATE BUYER-SELLER CHAT + IN-APP NOTIFICATIONS
+(function(){
+  let activeConversationId = null;
+  let activeChatChannel = null;
+  let notificationChannel = null;
+  let chatBusy = false;
+  const byId = id => document.getElementById(id);
+  const accountMessage = message => { const el=byId('edAccountMessages'); if(el) el.textContent=message||''; };
+  const currentUser = async () => {
+    const {data,error}=await db.auth.getUser();
+    if(error) throw error;
+    return data.user||null;
+  };
+  function ensureChatModal(){
+    let modal=byId('easyDealsChatModal'); if(modal) return modal;
+    modal=document.createElement('div'); modal.id='easyDealsChatModal'; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+    modal.innerHTML=`<div id="easyDealsChatDialog"><div id="easyDealsChatHeader"><strong id="easyDealsChatTitle">Private Chat</strong><button type="button" id="easyDealsChatClose" aria-label="Close chat">×</button></div><div id="easyDealsChatMessages" aria-live="polite"></div><form id="easyDealsChatForm"><textarea id="easyDealsChatInput" rows="2" maxlength="2000" placeholder="Type your message..." required></textarea><button type="submit" id="easyDealsChatSend">Send</button></form></div>`;
+    document.body.appendChild(modal);
+    byId('easyDealsChatClose').addEventListener('click',closeEasyDealsChat);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeEasyDealsChat();});
+    byId('easyDealsChatForm').addEventListener('submit',sendEasyDealsChatMessage);
+    return modal;
+  }
+  function closeEasyDealsChat(){
+    const modal=byId('easyDealsChatModal'); if(modal) modal.style.display='none';
+    activeConversationId=null;
+    if(activeChatChannel){db.removeChannel(activeChatChannel);activeChatChannel=null;}
+    document.body.style.overflow='';
+  }
+  function formatChatTime(value){try{return new Date(value).toLocaleString([], {dateStyle:'short',timeStyle:'short'});}catch(_){return '';}}
+  function appendChatMessage(row,userId){
+    const wrap=byId('easyDealsChatMessages'); if(!wrap) return;
+    const mine=row.sender_id===userId;
+    const bubble=document.createElement('div'); bubble.className='ed-chat-bubble'+(mine?' mine':'');
+    const text=document.createElement('div'); text.textContent=row.message||'';
+    const time=document.createElement('span'); time.className='ed-chat-time'; time.textContent=formatChatTime(row.created_at);
+    bubble.append(text,time);
+    if(mine){
+      const remove=document.createElement('button'); remove.type='button'; remove.className='ed-chat-delete'; remove.textContent='Delete';
+      remove.addEventListener('click',()=>deleteOwnChatMessage(row.id,remove));
+      bubble.appendChild(remove);
+    }
+    wrap.appendChild(bubble);
+  }
+  async function deleteOwnChatMessage(messageId,button){
+    if(!activeConversationId||!messageId||button.disabled)return;
+    const user=await currentUser(); if(!user)return;
+    button.disabled=true;
+    try{
+      const {data,error}=await db.from('messages').delete()
+        .eq('id',messageId).eq('conversation_id',activeConversationId).eq('sender_id',user.id)
+        .select('id');
+      if(error)throw error;
+      if(!data||data.length===0)throw new Error('Message could not be deleted. Please check the chat delete permission in Supabase.');
+      await loadEasyDealsChatMessages(activeConversationId);
+    }catch(error){
+      alert('Could not delete this message. Please check the chat delete permission in Supabase.');
+      button.disabled=false;
+    }
+  }
+  async function loadEasyDealsChatMessages(conversationId){
+    const user=await currentUser(); if(!user) return;
+    const {data,error}=await db.from('messages').select('id,conversation_id,sender_id,message,created_at').eq('conversation_id',conversationId).order('created_at',{ascending:true}).limit(300);
+    if(error) throw error;
+    const wrap=byId('easyDealsChatMessages'); wrap.innerHTML='';
+    (data||[]).forEach(row=>appendChatMessage(row,user.id));
+    wrap.scrollTop=wrap.scrollHeight;
+  }
+  async function refreshEasyDealsNotifications(){
+    const user=await currentUser(); if(!user){byId('edNotificationBadge').hidden=true;return;}
+    const {data,error}=await db.from('notifications').select('conversation_id,unread_count,last_message_preview,updated_at').eq('recipient_id',user.id).order('updated_at',{ascending:false}).limit(50);
+    if(error){console.warn('Notifications could not be loaded:',error.message);return;}
+    const rows=data||[]; const total=rows.reduce((sum,row)=>sum+(Number(row.unread_count)||0),0);
+    const badge=byId('edNotificationBadge'); badge.textContent=total>99?'99+':String(total); badge.hidden=total===0;
+  }
+  function ensureChatListPanel(){
+    const panel=byId('edChatListPanel');
+    if(panel && panel.parentElement!==document.body) document.body.appendChild(panel);
+    if(panel && !panel.dataset.initialized){
+      panel.dataset.initialized='true';
+      panel.innerHTML='<div class="ed-chat-list-head"><div><h2>My Chats</h2><p>Your private property conversations</p></div><button type="button" class="ed-chat-list-close" id="edChatListClose">Close</button></div><div class="ed-chat-list-content" id="edChatListContent"><div class="ed-chat-list-empty">Loading chats...</div></div>';
+      byId('edChatListClose')?.addEventListener('click',closeEasyDealsChatList);
+      panel.addEventListener('click',event=>{if(event.target===panel)closeEasyDealsChatList();});
+    }
+    return panel;
+  }
+  function closeEasyDealsChatList(){
+    const panel=byId('edChatListPanel'); if(panel) panel.hidden=true;
+    byId('edOpenChats')?.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  function chatListDate(value){
+    if(!value)return '';
+    const date=new Date(value); if(Number.isNaN(date.getTime()))return '';
+    const today=new Date();
+    return date.toDateString()===today.toDateString()?date.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):date.toLocaleDateString([],{day:'numeric',month:'short'});
+  }
+  async function loadEasyDealsChatList(){
+    const user=await currentUser(); if(!user) return;
+    const panel=ensureChatListPanel();
+    const content=byId('edChatListContent');
+    content.innerHTML='<div class="ed-chat-list-empty">Loading your conversations...</div>';
+    const {data,error}=await db.from('conversations').select('id,property_id,buyer_id,seller_id,last_message_at').or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`).order('last_message_at',{ascending:false,nullsFirst:false}).limit(50);
+    if(error){content.textContent='Could not load chats: '+error.message;return;}
+    const {data:hiddenRows,error:hiddenError}=await db.from('ed_hidden_conversations').select('conversation_id').eq('user_id',user.id);
+    if(hiddenError){content.textContent='Chat list setup is incomplete. Please run the Easy Deals chat-hide SQL setup in Supabase, then refresh.';console.warn('Hidden chat list could not be loaded:',hiddenError.message);return;}
+    const hiddenIds=new Set((hiddenRows||[]).map(row=>String(row.conversation_id)));
+    const visibleConversations=(data||[]).filter(convo=>!hiddenIds.has(String(convo.id)));
+    if(!visibleConversations.length){content.innerHTML='<div class="ed-chat-list-empty">No chats yet.<br>Open a property and tap Chat to contact the seller.</div>';return;}
+    const {data:noticeRows}=await db.from('notifications').select('conversation_id,unread_count').eq('recipient_id',user.id);
+    const unreadByConversation=new Map((noticeRows||[]).map(row=>[String(row.conversation_id),Number(row.unread_count)||0]));
+    const records=await Promise.all(visibleConversations.map(async convo=>{
+      const [propertyResult,messageResult]=await Promise.all([
+        db.from('properties').select('title,location,image_urls').eq('id',convo.property_id).maybeSingle(),
+        db.from('messages').select('message,created_at,sender_id').eq('conversation_id',convo.id).order('created_at',{ascending:false}).limit(1).maybeSingle()
+      ]);
+      return {convo,property:propertyResult.data||null,lastMessage:messageResult.data||null};
+    }));
+    content.innerHTML='';
+    records.forEach(({convo,property,lastMessage})=>{
+      const row=document.createElement('div');row.className='ed-chat-list-row';
+      const urls=Array.isArray(property?.image_urls)?property.image_urls:(property?.image_urls?[property.image_urls]:[]);
+      const photo=document.createElement('img');photo.className='ed-chat-list-photo';photo.alt='';photo.loading='lazy';
+      if(urls[0]) photo.src=urls[0]; else {photo.src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="72" height="68" viewBox="0 0 72 68"%3E%3Crect width="72" height="68" rx="9" fill="%23e8eef3"/%3E%3Cpath d="M15 48 29 32l9 10 7-8 13 14" fill="none" stroke="%2390a4b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E';}
+      const main=document.createElement('span');main.className='ed-chat-list-main';
+      const top=document.createElement('span');top.className='ed-chat-list-top';
+      const title=document.createElement('span');title.className='ed-chat-list-property';title.textContent=property?.title||'Property conversation';
+      const time=document.createElement('span');time.className='ed-chat-list-time';time.textContent=chatListDate(lastMessage?.created_at||convo.last_message_at);
+      top.append(title,time);
+      const preview=document.createElement('span');preview.className='ed-chat-list-preview';
+      preview.textContent=lastMessage?(lastMessage.sender_id===user.id?'You: ':'')+String(lastMessage.message||'').replace(/\s+/g,' ').slice(0,110):'No messages yet';
+      const unread=unreadByConversation.get(String(convo.id))||0;
+      if(unread){const badge=document.createElement('span');badge.className='ed-chat-unread';badge.textContent=unread>99?'99+':String(unread);preview.appendChild(badge);}
+      main.append(top,preview);
+      const openButton=document.createElement('button');openButton.type='button';openButton.className='ed-chat-list-open';openButton.append(photo,main);
+      openButton.addEventListener('click',()=>openEasyDealsConversation(convo.id));
+      const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='ed-chat-list-delete';deleteButton.textContent='DELETE';deleteButton.setAttribute('aria-label','Delete this conversation from your chat list');
+      deleteButton.addEventListener('click',event=>{event.stopPropagation();hideEasyDealsConversation(convo.id,deleteButton);});
+      row.append(openButton,deleteButton);content.appendChild(row);
+    });
+  }
+  async function hideEasyDealsConversation(conversationId,button){
+    const user=await currentUser();if(!user||!conversationId||button.disabled)return;
+    if(!confirm('Delete this conversation from your chat list? It will only be removed from your account. The other participant will keep their chat and messages.'))return;
+    button.disabled=true;
+    try{
+      const {error}=await db.from('ed_hidden_conversations').upsert({conversation_id:conversationId,user_id:user.id},{onConflict:'conversation_id,user_id'});
+      if(error)throw error;
+      if(activeConversationId===conversationId)closeEasyDealsChat();
+      await loadEasyDealsChatList();
+    }catch(error){
+      console.error('Could not hide conversation:',error);
+      alert('Could not delete this chat from your list. Please check the Supabase chat-hide setup and try again.');
+      button.disabled=false;
+    }
+  }
+  async function openEasyDealsConversation(conversationId){
+    const user=await currentUser(); if(!user){accountMessage('Please log in to use private chat.');return;}
+    const {data:convo,error}=await db.from('conversations').select('id,property_id,buyer_id,seller_id').eq('id',conversationId).maybeSingle();
+    if(error||!convo){accountMessage('This conversation is unavailable.');return;}
+    if(convo.buyer_id!==user.id&&convo.seller_id!==user.id){accountMessage('You are not a participant in this chat.');return;}
+    const {data:property}=await db.from('properties').select('title').eq('id',convo.property_id).maybeSingle();
+    closeEasyDealsChatList();
+    activeConversationId=conversationId; ensureChatModal();
+    byId('easyDealsChatTitle').textContent='Chat · '+(property?.title||'Property');
+    byId('easyDealsChatModal').style.display='flex';document.body.style.overflow='hidden';
+    try{
+      await loadEasyDealsChatMessages(conversationId);
+      const {error:readError}=await db.rpc('mark_chat_notification_read',{p_conversation_id:conversationId});
+      if(readError) console.warn('Could not mark notification read:',readError.message);
+      await refreshEasyDealsNotifications();
+    }catch(error){byId('easyDealsChatMessages').textContent='Could not load messages: '+error.message;}
+    if(activeChatChannel) db.removeChannel(activeChatChannel);
+    activeChatChannel=db.channel('ed-chat-'+conversationId)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversationId},async payload=>{
+        if(payload.new?.sender_id!==user.id){await loadEasyDealsChatMessages(conversationId);await db.rpc('mark_chat_notification_read',{p_conversation_id:conversationId});await refreshEasyDealsNotifications();}
+      })
+      .on('postgres_changes',{event:'DELETE',schema:'public',table:'messages'},async()=>{
+        if(activeConversationId===conversationId) await loadEasyDealsChatMessages(conversationId);
+      }).subscribe();
+  }
+  async function openEasyDealsChatForProperty(property){
+    if(chatBusy)return;chatBusy=true;
+    try{
+      const user=await currentUser();
+      if(!user){byId('account')?.classList.add('account-modal-open');byId('edLoginView')?.removeAttribute('hidden');byId('edSignupView')?.setAttribute('hidden','');accountMessage('Please log in to chat with the seller.');return;}
+      const sellerId=property.owner_id;
+      if(!sellerId){alert('Seller account details are unavailable for this listing. Please contact Easy Deals support.');return;}
+      if(sellerId===user.id){alert('You cannot start a chat with yourself.');return;}
+      let {data:convo,error}=await db.from('conversations').select('id').eq('property_id',property.id).eq('buyer_id',user.id).eq('seller_id',sellerId).maybeSingle();
+      if(error)throw error;
+      if(!convo){
+        const created=await db.from('conversations').insert({property_id:property.id,buyer_id:user.id,seller_id:sellerId}).select('id').single();
+        if(created.error)throw created.error;convo=created.data;
+      }
+      await openEasyDealsConversation(convo.id);
+    }catch(error){alert('Chat തുറക്കാനായില്ല: '+(error.message||'Please try again.'));}
+    finally{chatBusy=false;}
+  }
+  async function sendEasyDealsChatMessage(event){
+    event.preventDefault(); if(!activeConversationId)return;
+    const user=await currentUser();if(!user)return;
+    const input=byId('easyDealsChatInput');const message=input.value.trim();if(!message)return;
+    const button=byId('easyDealsChatSend');button.disabled=true;
+    try{
+      const {error}=await db.from('messages').insert({conversation_id:activeConversationId,sender_id:user.id,message});
+      if(error)throw error;
+      input.value='';await loadEasyDealsChatMessages(activeConversationId);await refreshEasyDealsNotifications();
+    }catch(error){alert('Message അയക്കാനായില്ല: '+error.message);}
+    finally{button.disabled=false;input.focus();}
+  }
+  ensureChatListPanel();
+  byId('edOpenChats')?.addEventListener('click',async()=>{
+    const button=byId('edOpenChats');
+    const panel=ensureChatListPanel();
+    panel.hidden=false;
+    button.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+    await loadEasyDealsChatList();
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&byId('edChatListPanel')&&!byId('edChatListPanel').hidden)closeEasyDealsChatList();});
+  async function setupNotificationRealtime(user){
+    if(notificationChannel){db.removeChannel(notificationChannel);notificationChannel=null;}
+    if(!user)return;
+    notificationChannel=db.channel('ed-notifications-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'notifications',filter:'recipient_id=eq.'+user.id},refreshEasyDealsNotifications).subscribe();
+    await refreshEasyDealsNotifications();
+  }
+  db.auth.getUser().then(({data})=>setupNotificationRealtime(data.user||null));
+  db.auth.onAuthStateChange((_event,session)=>{
+    setupNotificationRealtime(session?.user||null);
+    if(!session?.user){
+      closeEasyDealsChat();
+      byId('edChatListPanel').innerHTML='';
+      byId('edChatListPanel').hidden=true;
+      byId('edOpenChats').setAttribute('aria-expanded','false');
+      byId('edNotificationBadge').hidden=true;
+    }
+  });
+  window.openEasyDealsChatForProperty=openEasyDealsChatForProperty;
+})();
+
 // EASY DEALS - Load property advertisements
 // EASY DEALS - Load property advertisements
 // Short enquiry form for a specific property. The general Buy form remains unchanged.
@@ -3061,10 +3847,10 @@ function openPropertyDetails(property) {
   const enquiry = document.createElement("button");
   enquiry.type = "button";
   enquiry.className = "property-details-whatsapp";
-  enquiry.textContent = "WhatsApp വഴി ബന്ധപ്പെടുക";
+  enquiry.textContent = "Chat with Seller";
   enquiry.addEventListener("click", () => {
     closePropertyDetails();
-    openPropertyEnquiry(property);
+    window.openEasyDealsChatForProperty(property);
   });
   content.appendChild(enquiry);
 
@@ -3127,7 +3913,7 @@ async function loadPropertyListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,category,description,location,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -3149,7 +3935,8 @@ async function loadPropertyListings() {
     const card = document.createElement("article");
     card.className = "listing premium-listing-card";
     card.dataset.category = String(item.category || "").toLowerCase();
-    card.dataset.location = String(item.location || "").toLowerCase();
+    card.dataset.area = String(item.area || "");
+    card.dataset.location = String([item.country,item.state,item.district,item.location].filter(Boolean).join(" ")).toLowerCase();
 
     const imageUrls = Array.isArray(item.image_urls)
       ? item.image_urls.filter(Boolean)
@@ -3200,7 +3987,7 @@ async function loadPropertyListings() {
 
     const location = document.createElement("p");
     location.className = "premium-listing-location";
-    location.textContent = "📍 " + (item.location || "സ്ഥലം നൽകിയിട്ടില്ല");
+    location.textContent = "📍 " + [item.district,item.state,item.location].filter(Boolean).join(", ") + (item.location || item.district ? "" : "Location not provided");
     info.appendChild(location);
 
     const price = document.createElement("p");
@@ -3231,9 +4018,9 @@ async function loadPropertyListings() {
     const contactButton = document.createElement("button");
     contactButton.type = "button";
     contactButton.className = "premium-whatsapp-button";
-    contactButton.textContent = "WhatsApp";
-    contactButton.setAttribute("aria-label", "Easy Deals വഴി ഈ പ്രോപ്പർട്ടിയെക്കുറിച്ച് ബന്ധപ്പെടുക");
-    contactButton.addEventListener("click", () => openPropertyEnquiry(item));
+    contactButton.innerHTML = '<span aria-hidden="true" style="display:inline-block;margin-right:5px;font-size:15px;vertical-align:-1px">💬</span>Chat';
+    contactButton.setAttribute("aria-label", "Chat privately with the seller about this property");
+    contactButton.addEventListener("click", () => window.openEasyDealsChatForProperty(item));
 
     const detailsButton = document.createElement("button");
     detailsButton.type = "button";
@@ -3242,14 +4029,16 @@ async function loadPropertyListings() {
     detailsButton.addEventListener("click", () => openPropertyDetails(item));
 
     actions.append(contactButton, detailsButton);
-    body.appendChild(actions);
 
     const reportButton = document.createElement("button");
     reportButton.type = "button";
     reportButton.className = "report-listing-btn premium-report-button";
-    reportButton.textContent = "⚠ Report Ad / റിപ്പോർട്ട് ചെയ്യുക";
+    reportButton.textContent = "⚠ Report Ad";
+    reportButton.setAttribute("aria-label", "Report this advertisement");
     reportButton.addEventListener("click", () => reportProperty(item));
-    body.appendChild(reportButton);
+    actions.appendChild(reportButton);
+
+    body.appendChild(actions);
 
     card.appendChild(body);
     container.appendChild(card);
@@ -3278,6 +4067,8 @@ favouritesToggle?.addEventListener("click", async () => {
 const searchBox = document.getElementById("propertySearch");
 const categoryFilter = document.getElementById("categoryFilter");
 const districtFilter = document.getElementById("districtFilter");
+const homeStateFilter = document.getElementById("homeStateFilter");
+const stateFilter = document.getElementById("stateFilter");
 const homeCategoryFilter = document.getElementById("homeCategoryFilter");
 const homeDistrictFilter = document.getElementById("homeDistrictFilter");
 const homeLocationFilter = document.getElementById("homeLocationFilter");
@@ -3285,7 +4076,44 @@ const homeMinPriceFilter = document.getElementById("homeMinPriceFilter");
 const homeMaxPriceFilter = document.getElementById("homeMaxPriceFilter");
 const homeSizeFilter = document.getElementById("homeSizeFilter");
 const homeSearchButton = document.getElementById("homePropertySearchButton");
+const homeSearchToggle = document.getElementById("toggleHomeSearch");
+const homeSearchFilterContent = document.getElementById("homeSearchFilterContent");
 const homeSearchStatus = document.getElementById("homeSearchStatus");
+
+function stage15SelectedAreaUnit() {
+  const selectedState = homeStateFilter?.selectedOptions?.[0]?.textContent?.trim().toLowerCase() || "";
+  const selectedCategory = stage15Normalize(homeCategoryFilter?.value || categoryFilter?.value || "");
+  // Cent is shown only for Land searches within Kerala. All other searches use Sq Ft.
+  return selectedCategory === "land" && selectedState === "kerala" ? "cent" : "sqft";
+}
+function stage15RefreshSizeOptions() {
+  if (!homeSizeFilter) return;
+  const unit = stage15SelectedAreaUnit();
+  const previousValue = homeSizeFilter.value;
+  const options = unit === "cent"
+    ? [
+        ["", "Any Size"], ["cent:0:3", "Up to 3 Cent"], ["cent:3:5", "3–5 Cent"],
+        ["cent:5:10", "5–10 Cent"], ["cent:10:20", "10–20 Cent"], ["cent:20:inf", "20 Cent & Above"]
+      ]
+    : [
+        ["", "Any Size"], ["sqft:0:1000", "Up to 1,000 Sq Ft"], ["sqft:1000:2000", "1,000–2,000 Sq Ft"],
+        ["sqft:2000:5000", "2,000–5,000 Sq Ft"], ["sqft:5000:10000", "5,000–10,000 Sq Ft"],
+        ["sqft:10000:inf", "10,000 Sq Ft & Above"]
+      ];
+  homeSizeFilter.replaceChildren(...options.map(([value, label]) => {
+    const option = document.createElement("option"); option.value = value; option.textContent = label; return option;
+  }));
+  homeSizeFilter.value = options.some(([value]) => value === previousValue) ? previousValue : "";
+}
+stage15RefreshSizeOptions();
+homeStateFilter?.addEventListener("change", () => { stage15RefreshSizeOptions(); applyCombinedPropertyFilters(); });
+homeCategoryFilter?.addEventListener("change", () => { stage15RefreshSizeOptions(); applyCombinedPropertyFilters(); });
+categoryFilter?.addEventListener("change", () => { stage15RefreshSizeOptions(); applyCombinedPropertyFilters(); });
+homeSearchToggle?.addEventListener("click", () => {
+  const willOpen = homeSearchToggle.getAttribute("aria-expanded") !== "true";
+  homeSearchToggle.setAttribute("aria-expanded", String(willOpen));
+  if (homeSearchFilterContent) homeSearchFilterContent.hidden = !willOpen;
+});
 const homeAvailableProperties = document.getElementById("homeAvailableProperties");
 
 function stage15Amount(value) {
@@ -3296,9 +4124,17 @@ function stage15Amount(value) {
   return ["crore","cr","കോടി"].includes(unit) ? n*10000000 :
     ["lakh","lac","ലക്ഷം"].includes(unit) ? n*100000 : n;
 }
-function stage15Cent(value) {
-  const m = String(value || "").toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:cent|സെന്റ്)/i);
-  return m ? Number(m[1]) : null;
+function stage15Area(value, preferredUnit) {
+  const raw = String(value || "").toLowerCase();
+  const centMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:cent|cents|സെന്റ്)/i);
+  const sqftMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:sq\.?\s*ft|sqft|square\s*feet|square\s*foot)/i);
+  if (preferredUnit === "cent" && centMatch) return { value: Number(centMatch[1]), unit: "cent" };
+  if (preferredUnit === "sqft" && sqftMatch) return { value: Number(sqftMatch[1]), unit: "sqft" };
+  if (centMatch) return { value: Number(centMatch[1]), unit: "cent" };
+  if (sqftMatch) return { value: Number(sqftMatch[1]), unit: "sqft" };
+  // Support older listings whose area field contains only a number.
+  if (/^\s*\d+(?:\.\d+)?\s*$/.test(raw)) return { value: Number(raw), unit: preferredUnit };
+  return null;
 }
 function stage15Normalize(value) {
   return String(value || "").toLocaleLowerCase().normalize("NFC").replace(/[\u200b-\u200d\ufeff]/g, "").trim();
@@ -3352,7 +4188,8 @@ function stage15SyncPair(source, target) {
 }
 function applyCombinedPropertyFilters() {
   const category = homeCategoryFilter?.value || categoryFilter?.value || "";
-  const district = homeDistrictFilter?.value || districtFilter?.value || "";
+  const district = homeDistrictFilter?.selectedOptions[0]?.textContent && homeDistrictFilter.value ? homeDistrictFilter.selectedOptions[0].textContent : (districtFilter?.selectedOptions[0]?.textContent && districtFilter.value ? districtFilter.selectedOptions[0].textContent : "");
+  const state = homeStateFilter?.selectedOptions[0]?.textContent && homeStateFilter.value ? homeStateFilter.selectedOptions[0].textContent : (stateFilter?.selectedOptions[0]?.textContent && stateFilter.value ? stateFilter.selectedOptions[0].textContent : "");
   const location = stage15Normalize(homeLocationFilter?.value || searchBox?.value || "");
   const term = stage15Normalize(searchBox?.value || homeLocationFilter?.value || "");
   const min = homeMinPriceFilter?.value ? Number(homeMinPriceFilter.value) : null;
@@ -3365,23 +4202,24 @@ function applyCombinedPropertyFilters() {
     const fullText = stage15Normalize(card.textContent || "");
     const locationText = stage15Normalize(card.dataset.location || "");
     const categoryOK = stage15CategoryMatches(card, category);
-    const districtOK = stage15DistrictMatches(card, district);
+    const districtOK = !district || locationText.includes(stage15Normalize(district)) || fullText.includes(stage15Normalize(district));
+    const stateOK = !state || locationText.includes(stage15Normalize(state)) || fullText.includes(stage15Normalize(state));
     const locationOK = !location || locationText.includes(location) || fullText.includes(location);
     const termOK = !term || fullText.includes(term) || locationText.includes(term);
     const price = stage15Amount(card.querySelector(".premium-listing-price")?.textContent || "");
     const priceOK = (min === null || (price !== null && price >= min)) &&
                     (max === null || (price !== null && price <= max));
-    const area = stage15Cent(card.querySelector(".premium-listing-facts")?.textContent || fullText);
+    const selectedAreaUnit = stage15SelectedAreaUnit();
+    const area = stage15Area(card.dataset.area || card.querySelector(".premium-listing-facts")?.textContent || fullText, selectedAreaUnit);
     let sizeOK = !size;
-    if (size && area !== null) {
-      if (size === "3") sizeOK = area <= 3;
-      else if (size === "3-5") sizeOK = area >= 3 && area <= 5;
-      else if (size === "5-10") sizeOK = area >= 5 && area <= 10;
-      else if (size === "10-20") sizeOK = area >= 10 && area <= 20;
-      else if (size === "20+") sizeOK = area >= 20;
+    const sizeParts = size.match(/^(cent|sqft):([0-9.]+):(inf|[0-9.]+)$/);
+    if (size && area && sizeParts && area.unit === sizeParts[1]) {
+      const minArea = Number(sizeParts[2]);
+      const maxArea = sizeParts[3] === "inf" ? Infinity : Number(sizeParts[3]);
+      sizeOK = area.value >= minArea && (maxArea === Infinity ? true : area.value <= maxArea);
     }
-    const matches = categoryOK && districtOK && locationOK && termOK && priceOK && sizeOK;
-    card.style.display = matches ? "" : "none";
+    const matches = categoryOK && districtOK && stateOK && locationOK && termOK && priceOK && sizeOK;
+    card.hidden = !matches;
     if (matches) visibleCount++;
   });
 
@@ -3423,7 +4261,7 @@ function stage15HandleFilterChange(source, paired) {
 document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventListener("click", () => {
   const selectedCategory = btn.dataset.homeCategory || "";
   if (!selectedCategory) {
-    [homeCategoryFilter, categoryFilter, homeDistrictFilter, districtFilter,
+    [homeCategoryFilter, categoryFilter, homeDistrictFilter, districtFilter, homeStateFilter, stateFilter,
      homeLocationFilter, searchBox, homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter]
       .forEach(field => { if (field) field.value = ""; });
   } else {
@@ -3433,7 +4271,14 @@ document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventLis
   applyCombinedPropertyFilters();
 }));
 
-homeSearchButton?.addEventListener("click", applyCombinedPropertyFilters);
+homeSearchButton?.addEventListener("click", () => {
+  applyCombinedPropertyFilters();
+  // Collapse the filter panel after applying the selected search criteria.
+  if (homeSearchToggle && homeSearchFilterContent) {
+    homeSearchToggle.setAttribute("aria-expanded", "false");
+    homeSearchFilterContent.hidden = true;
+  }
+});
 
 async function loadMyListings() {
   const container = document.getElementById("myListingsContainer");
@@ -3448,7 +4293,7 @@ async function loadMyListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,seller,category,description,location,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -3558,24 +4403,24 @@ editBtn.onclick = () => {
   document.getElementById("seller").value = savedSellerName;
   document.getElementById("phone").value = item.phone || "";
   document.getElementById("location").value = item.location || "";
+  document.getElementById("sellCountry").value = item.country || "India";
+  const editState = easyDealsStates.find(x => x.name === item.state);
+  const selectedEditState = editState || easyDealsStates.find(x => x.name.toLowerCase() === "kerala");
+  if (selectedEditState) {
+    document.getElementById("sellState").value = selectedEditState.code;
+    easyDealsSetDistricts(document.getElementById("sellState"), document.getElementById("sellDistrict"));
+    const editDistrict = easyDealsDistricts.find(x => String(x.state_code) === String(selectedEditState.code) && x.name.toLowerCase() === String(item.district || "").toLowerCase());
+    if (editDistrict) document.getElementById("sellDistrict").value = editDistrict.code;
+  }
   document.getElementById("area").value = item.area || "";
   document.getElementById("price").value = item.price || "";
   document.getElementById("details").value = item.description || "";
 
   const typeSelect = document.getElementById("type");
-  const words = {
-    Land: "പ്ലോട്ട്",
-    House: "വീട്",
-    Flat: "ഫ്ലാറ്റ്",
-    Villa: "വില്ല",
-    Commercial: "കോമേഴ്സ്യൽ"
-  };
-
-  const option = [...typeSelect.options].find(o =>
-    o.text.includes(words[item.category] || " ")
-  );
-
-  if (option) typeSelect.value = option.value;
+  // Property category values are now stable English database values.
+  if (["Land", "House", "Flat", "Villa", "Commercial"].includes(item.category)) {
+    typeSelect.value = item.category;
+  }
   window.renderPhotoPreviews();
 
 document.getElementById("sell").scrollIntoView({
@@ -3630,7 +4475,7 @@ async function loadAdminListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,seller,category,description,location,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -3740,19 +4585,19 @@ async function updateAdminProperty(id, changes, successMessage) {
 async function reportProperty(item) {
   const { data: { user }, error: authError } = await db.auth.getUser();
   if (authError || !user) {
-    alert("പരസ്യം Report ചെയ്യാൻ ആദ്യം Login ചെയ്യണം. Please log in to report a listing.");
+    alert("Please log in to report this listing.");
     return;
   }
   if (user.id === item.owner_id) {
-    alert("നിങ്ങളുടെ സ്വന്തം പരസ്യം Report ചെയ്യാൻ കഴിയില്ല.");
+    alert("You cannot report your own listing.");
     return;
   }
 
-  const reason = prompt("ഈ പരസ്യം Report ചെയ്യാനുള്ള കാരണം എഴുതുക (ഉദാ: തെറ്റായ വിവരം / വ്യാജ പരസ്യം / തെറ്റായ ഫോൺ നമ്പർ):");
+  const reason = prompt("Please tell us why you are reporting this listing (for example: incorrect information, fake listing, or wrong phone number):");
   if (reason === null) return;
   const cleanReason = reason.trim();
   if (cleanReason.length < 4) {
-    alert("ദയവായി Report ചെയ്യാനുള്ള കാരണം കുറച്ചുകൂടി വിശദമായി എഴുതുക.");
+    alert("Please enter a little more detail about the reason.");
     return;
   }
 
@@ -3764,13 +4609,13 @@ async function reportProperty(item) {
 
   if (error) {
     if (error.code === "23505") {
-      alert("ഈ പരസ്യം നിങ്ങൾ ഇതിനകം Report ചെയ്തിട്ടുണ്ട്.");
+      alert("You have already reported this listing.");
     } else {
-      alert("Report അയക്കാനായില്ല: " + error.message);
+      alert("Could not submit your report: " + error.message);
     }
     return;
   }
-  alert("Report ലഭിച്ചു. Easy Deals ടീം പരിശോധിക്കും. നന്ദി.");
+  alert("Your report has been submitted. The Easy Deals team will review it. Thank you.");
 }
 
 async function loadAdminReports() {
@@ -4004,7 +4849,308 @@ if (myListingsLink) {
     font-size: 12.5px !important;
   }
 }
+
+
+/* Mobile viewport fit: prevent the document from becoming wider than the device. */
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow-x: hidden !important;
+}
+body { position: relative; }
+header, main, footer, section, .wrap, .nav, .hero,
+.homepage-available-properties, .property-listings, #propertySearchSection {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.wrap { width: min(1120px, 92%) !important; }
+img, video, canvas, iframe { max-width: 100%; }
+input, select, textarea, button { max-width: 100%; }
+/* Let grid/flex children shrink to the available phone width. */
+.forms > *, .nav > *, nav > *, .listings > *, .features > *,
+.top-search-row > *, .stage15-search-grid > *, .filter-grid > * { min-width: 0 !important; }
+
+
+/* Easy Deals approved two-column Sell/Buy forms on desktop and mobile. */
+@media (max-width:800px) {
+  #sell .forms, #buy .forms {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+@media (max-width:380px) {
+  #sell .forms, #buy .forms { gap: 7px !important; }
+  #sell .forms input, #sell .forms select,
+  #buy .forms input, #buy .forms select {
+    font-size: 12px !important;
+    padding: 8px 6px !important;
+  }
+}
 </style>
+
+
+<style id="easy-deals-responsive-balanced-layout">
+/* Balanced field layout: distribute individual fields across two equal columns. */
+#sell .forms, #buy .forms {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 16px !important;
+  row-gap: 10px !important;
+  align-items: start;
+}
+#sell .forms > div, #buy .forms > div { display: contents !important; }
+#sell .form-field, #buy .form-field { min-width: 0; margin: 0; }
+#sell .form-field label, #buy .form-field label { display:block; margin:6px 0 4px; }
+#sell .form-field input, #sell .form-field select,
+#buy .form-field input, #buy .form-field select,
+#sell .form-field textarea, #buy .form-field textarea {
+  width:100%; min-width:0; max-width:100%;
+}
+#sell .form-field-full, #buy .form-field-full { width:100%; }
+#sell #photoPreview { grid-column:1 / -1; }
+#sell #sellFormStatus, #sell #sellForm > p, #buy #buyForm > p { width:100%; }
+#sell .forms .form-field input, #sell .forms .form-field select,
+#buy .forms .form-field input, #buy .forms .form-field select { min-height:42px; }
+#sell .forms input[type="file"] { padding:7px; font-size:13px; }
+
+/* Compact search card and keep all six quick filters on one horizontal row. */
+#propertySearchSection .top-search-panel {
+  max-width:960px !important;
+  padding:11px 16px 10px !important;
+}
+#propertySearchSection .home-search-toggle { padding:10px 13px !important; }
+#propertySearchSection .stage15-quick-filter {
+  display:flex !important; flex-wrap:nowrap !important; align-items:center;
+  gap:6px !important; overflow-x:auto; overflow-y:hidden; white-space:nowrap;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch; padding-bottom:5px;
+}
+#propertySearchSection .stage15-quick-filter strong {
+  flex:0 0 auto; width:auto !important; margin-right:2px;
+}
+#propertySearchSection .stage15-quick-filter button {
+  flex:0 0 auto; white-space:nowrap; padding:6px 10px !important;
+  min-height:32px; font-size:12px;
+}
+@media (max-width:800px) {
+  #sell .forms, #buy .forms { column-gap:10px !important; row-gap:8px !important; }
+  #sell .forms .form-field label, #buy .forms .form-field label { font-size:12px; line-height:1.3; }
+  #sell .forms .form-field input, #sell .forms .form-field select,
+  #buy .forms .form-field input, #buy .forms .form-field select {
+    font-size:13px; padding:8px 7px;
+  }
+  #propertySearchSection .top-search-panel { width:100%; }
+}
+@media (max-width:380px) {
+  #sell .forms, #buy .forms { column-gap:7px !important; }
+  #sell .forms .form-field input, #sell .forms .form-field select,
+  #buy .forms .form-field input, #buy .forms .form-field select {
+    font-size:12px; padding:7px 5px;
+  }
+}
+</style>
+
+<script>
+
+/* Custom compact mobile pickers for Sale: Property Type, State and District. */
+(function () {
+  "use strict";
+  const pickerIds = ["type", "sellState", "sellDistrict"];
+  let activeSelect = null;
+  let activeTrigger = null;
+
+  function ensurePickerLayer() {
+    let backdrop = document.getElementById("edCompactPickerBackdrop");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "edCompactPickerBackdrop";
+    backdrop.className = "ed-picker-backdrop";
+    backdrop.innerHTML =
+      '<div class="ed-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="edPickerHeading">' +
+        '<div class="ed-picker-heading"><span id="edPickerHeading">Select an option</span>' +
+          '<button type="button" class="ed-picker-close" aria-label="Close">×</button></div>' +
+        '<input class="ed-picker-search" type="search" aria-label="Search options" placeholder="Search..." autocomplete="off">' +
+        '<div class="ed-picker-options" role="listbox"></div>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+
+    backdrop.querySelector(".ed-picker-close").addEventListener("click", closePicker);
+    backdrop.addEventListener("click", function (event) {
+      if (event.target === backdrop) closePicker();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && backdrop.classList.contains("ed-picker-open")) closePicker();
+    });
+    backdrop.querySelector(".ed-picker-search").addEventListener("input", function () {
+      renderPickerOptions(this.value);
+    });
+    return backdrop;
+  }
+
+  function selectedLabel(select) {
+    const option = select.options[select.selectedIndex];
+    return option ? option.textContent.trim() : "";
+  }
+
+  function updateTrigger(select) {
+    const trigger = select._edPickerTrigger;
+    if (!trigger) return;
+    const value = selectedLabel(select);
+    const valueNode = trigger.querySelector(".ed-picker-value");
+    valueNode.textContent = value || select.getAttribute("data-picker-placeholder") || "Select an option";
+    trigger.disabled = !!select.disabled;
+    trigger.setAttribute("aria-label", (select.getAttribute("aria-label") || select.id) + ": " + value);
+  }
+
+  function renderPickerOptions(filterText) {
+    if (!activeSelect) return;
+    const backdrop = ensurePickerLayer();
+    const list = backdrop.querySelector(".ed-picker-options");
+    const needle = String(filterText || "").trim().toLocaleLowerCase();
+    list.replaceChildren();
+
+    const options = Array.from(activeSelect.options).filter(function (option) {
+      if (option.disabled && !option.value) return false;
+      return !needle || option.textContent.toLocaleLowerCase().includes(needle);
+    });
+
+    if (!options.length) {
+      const empty = document.createElement("div");
+      empty.className = "ed-picker-empty";
+      empty.textContent = "No matching options";
+      list.appendChild(empty);
+      return;
+    }
+
+    options.forEach(function (option) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "ed-picker-option" + (option.value === activeSelect.value ? " ed-picker-selected" : "");
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", option.value === activeSelect.value ? "true" : "false");
+      item.textContent = option.textContent.trim();
+      item.addEventListener("click", function () {
+        activeSelect.value = option.value;
+        activeSelect.dispatchEvent(new Event("input", { bubbles: true }));
+        activeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        updateTrigger(activeSelect);
+        closePicker();
+        if (activeTrigger) activeTrigger.focus({ preventScroll: true });
+      });
+      list.appendChild(item);
+    });
+  }
+
+  function openPicker(select) {
+    if (select.disabled) return;
+    const backdrop = ensurePickerLayer();
+    activeSelect = select;
+    activeTrigger = select._edPickerTrigger;
+    const label = document.querySelector('label[for="' + select.id + '"]');
+    backdrop.querySelector("#edPickerHeading").textContent =
+      label ? label.textContent.replace(/\s*\*+\s*$/, "").trim() : "Select an option";
+
+    const search = backdrop.querySelector(".ed-picker-search");
+    search.value = "";
+    search.style.display = select.options.length > 8 ? "block" : "none";
+    renderPickerOptions("");
+    backdrop.classList.add("ed-picker-open");
+    document.body.style.overflow = "hidden";
+
+    const selected = backdrop.querySelector(".ed-picker-selected");
+    if (selected) selected.scrollIntoView({ block: "nearest" });
+    if (search.style.display !== "none") search.focus({ preventScroll: true });
+  }
+
+  function closePicker() {
+    const backdrop = document.getElementById("edCompactPickerBackdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("ed-picker-open");
+    document.body.style.overflow = "";
+    activeSelect = null;
+  }
+
+  function enhanceSelect(select) {
+    if (!select || select._edPickerEnhanced) return;
+    select._edPickerEnhanced = true;
+    select.setAttribute("data-picker-placeholder",
+      select.options[0] ? select.options[0].textContent.trim() : "Select an option");
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "ed-picker-trigger";
+    trigger.innerHTML = '<span class="ed-picker-value"></span><span class="ed-picker-chevron" aria-hidden="true">▾</span>';
+    select.insertAdjacentElement("afterend", trigger);
+    select.classList.add("ed-picker-native");
+    select.setAttribute("aria-hidden", "true");
+    select._edPickerTrigger = trigger;
+
+    trigger.addEventListener("click", function () { openPicker(select); });
+    select.addEventListener("change", function () { updateTrigger(select); });
+
+    const observer = new MutationObserver(function () {
+      updateTrigger(select);
+      if (activeSelect === select) renderPickerOptions(
+        document.querySelector("#edCompactPickerBackdrop .ed-picker-search")?.value || ""
+      );
+    });
+    observer.observe(select, { childList: true, subtree: true, attributes: true });
+    select._edPickerObserver = observer;
+    updateTrigger(select);
+  }
+
+  function init() {
+    /* Keep desktop controls unchanged; compact picker is mobile-only. */
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    pickerIds.forEach(function (id) { enhanceSelect(document.getElementById(id)); });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+
+</script>
+
+
+<script id="easy-deals-final-nav-active-state">
+(function () {
+  const nav = document.querySelector('header .nav > nav');
+  if (!nav || nav.dataset.edActiveStateReady === 'true') return;
+  nav.dataset.edActiveStateReady = 'true';
+
+  const loginLink = nav.querySelector('a.login-nav');
+  const controls = Array.from(nav.querySelectorAll('a[href], button:not(#installAppBtn)'));
+
+  function setActive(control) {
+    controls.forEach(function (item) {
+      const active = item === control;
+      item.classList.toggle('is-active', active);
+      if (item.matches('a[href]')) {
+        if (active) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      } else if (item.id === 'edOpenChats') {
+        item.setAttribute('aria-pressed', String(active));
+      }
+    });
+  }
+
+  // First visit: Login / Register is the only teal navigation control.
+  setActive(loginLink);
+
+  nav.addEventListener('click', function (event) {
+    const control = event.target.closest('a[href], button:not(#installAppBtn)');
+    if (!control || !nav.contains(control) || control.hidden) return;
+    setActive(control);
+  });
+})();
+</script>
 
 </body>
 </html>
+
