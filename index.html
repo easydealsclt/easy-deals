@@ -249,7 +249,15 @@
     #account.account-modal-open { display:flex; }
     #account #auth { width:min(650px,100%); max-height:calc(100vh - 36px); overflow-y:auto; box-sizing:border-box; }
     #accountClose { float:right; border:0; border-radius:8px; background:#e8eef5; color:#102b46; padding:7px 11px; font-size:20px; cursor:pointer; }
-    @media(max-width:540px){ #account{padding:10px!important} #account #auth{max-height:calc(100vh - 20px)} }
+    @media(max-width:540px){
+      #account{padding:10px 10px 12px!important;align-items:flex-start!important;justify-content:center!important;}
+      #account #auth{max-height:calc(100vh - 22px);padding:12px!important;margin:0 auto!important;}
+      #auth #edSignupView,#auth #edLoginView{margin:3px 0!important;}
+      #auth #edSignupView h3,#auth #edLoginView h3{margin:0 0 8px!important;font-size:19px!important;}
+      #auth #edSignup input,#auth #edLogin input{min-height:42px!important;padding:8px 10px!important;margin:4px 0!important;font-size:15px!important;}
+      #auth #edSignup button[type="submit"],#auth #edLogin button[type="submit"]{min-height:42px!important;padding:8px 12px!important;margin-top:6px!important;}
+      #auth #edSignupView p,#auth #edLoginView p{margin:8px 0 0!important;}
+    }
 
     .language-toggle{border:1px solid #f5b942;background:#f5b942;color:#102b46;border-radius:999px;padding:7px 12px;font-weight:800;cursor:pointer;white-space:nowrap}
     .market-note{display:inline-flex;gap:7px;align-items:center;background:#e9f7ef;color:#17633d;border:1px solid #c7ead5;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;margin:0 0 12px}
@@ -1178,14 +1186,16 @@ button:not(#installAppBtn), .btn, nav a {
     #account #auth #edConfirmationView h3 { margin: 7px 0 !important; font-size: 19px; line-height: 1.3; }
     #account #auth #edConfirmationView p { margin: 6px 0 2px !important; line-height: 1.45 !important; }
     #account #auth #edPasswordReset {
-      margin: 2px 0 !important; padding: 12px !important; border: 1px solid #e2eaf2;
-      border-radius: 10px !important;
+      margin: 2px 0 !important; padding: 14px !important; border: 1px solid #e2eaf2;
+      border-radius: 10px !important; background: #f7f9fc !important;
     }
-    #account #auth #edPasswordReset h3 { margin: 0 0 6px !important; font-size: 18px; line-height: 1.3; color: #102b46; }
-    #account #auth #edPasswordReset p { margin: 4px 0 7px !important; line-height: 1.4; }
-    #account #auth #edPasswordResetForm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    #account #auth #edPasswordReset h3 { margin: 0 0 7px !important; font-size: 19px; line-height: 1.3; color: #102b46; }
+    #account #auth #edPasswordReset p { margin: 5px 0 10px !important; line-height: 1.4; color:#3e4b5b; }
+    #account #auth #edPasswordResetForm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     #account #auth #edPasswordResetForm input { flex: 1 1 100%; width: 100%; }
     #account #auth #edPasswordResetForm button { margin: 0 !important; }
+    #account #auth #edPasswordResetForm button[type="submit"] { background:#f5a623 !important; color:#102b46 !important; font-weight:700; }
+    #account #auth #edResetHint { margin: 10px 2px 0 !important; font-size:13px; line-height:1.35; color:#3e4b5b; }
     #account #auth #edAccountStatus:empty { display: none; }
     #account #auth #edAccountStatus { padding: 3px 1px !important; margin-top: 5px !important; line-height: 1.35; font-size: 13px; }
     #account #auth #edLoggedIn { margin-top: 6px; }
@@ -2125,19 +2135,71 @@ button:not(#installAppBtn), .btn, nav a {
 }
 </style>
 
+
+<style id="easy-deals-bottom-home-button-style">
+/* Compact centered floating Home shortcut; preserves the existing navigation. */
+#edBottomHomeBar { display:none; }
+@media (max-width: 640px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important; }
+  #edBottomHomeBar {
+    display:flex; position:fixed; left:50%; right:auto;
+    bottom:calc(8px + env(safe-area-inset-bottom, 0px)); z-index:9998;
+    width:96px; min-height:42px; padding:0 8px;
+    box-sizing:border-box; transform:translateX(-50%);
+    align-items:center; justify-content:center; gap:5px;
+    border:1px solid #12649a; border-radius:999px;
+    background:rgba(255,255,255,.88); color:#12649a;
+    box-shadow:0 2px 6px rgba(0,0,0,.10);
+    font-family:inherit; font-size:13px; font-weight:700; line-height:1.2;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+  }
+  #edBottomHomeBar:active {
+    background:#0FAE9B; color:#fff; border-color:#0FAE9B;
+    box-shadow:0 2px 7px rgba(15,174,155,.28);
+    transform:translateX(-50%) translateY(1px);
+  }
+  #edBottomHomeBar:focus-visible {
+    outline:2px solid #0FAE9B; outline-offset:3px;
+  }
+  #edBottomHomeBar svg { width:17px; height:17px; flex:none; }
+}
+</style>
+
+
+<style id="easy-deals-auth-modal-header-clearance">
+/* Keep the account dialog above the sticky navigation and place it below it.
+   The header height is measured at runtime so the form is never hidden behind it. */
+#account { z-index: 10060 !important; }
+@media (max-width: 640px) {
+  #account.account-modal-open {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+  #account.account-modal-open #auth {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-height: var(--ed-account-modal-max-height, calc(100dvh - 280px)) !important;
+    overflow-y: auto !important;
+    margin: 0 auto 12px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home">EASY <span>DEALS</span></a>
     <nav aria-label="Main navigation">
-     <a href="#home">Home</a>
+     <a href="#account" class="login-nav">Login / Register</a>
 <a href="#sell">Sell</a>
 <a href="#buy">Buy</a>
 <a href="#contact">Contact</a>
 
-<a href="#myListings">My Listings</a>
-      <a href="#account" class="login-nav">Login / Register</a>
+<a href="#myListings">My Ads</a>
       <button type="button" id="edOpenChats" hidden aria-expanded="false" aria-controls="edChatListPanel">My Chats <span id="edNotificationBadge" hidden>0</span></button>
       <button type="button" id="installAppBtn">Install App</button>
       <div id="edChatListPanel" class="ed-chat-nav-panel" hidden></div>
@@ -2320,7 +2382,7 @@ button:not(#installAppBtn), .btn, nav a {
     "വിൽക്കാൻ പരസ്യം നൽകാം":"Post Your Property for Sale",
     "ഇമെയിൽ വഴി അയയ്ക്കുക":"Contact Us by Email",
     "വാങ്ങാൻ പരസ്യം നൽകുക":"Post a Requirement to Buy",
-    "ഹോം":"Home", "വിൽക്കാം":"Sell", "വാങ്ങാം":"Buy", "ബന്ധപ്പെടുക":"Contact", "എന്റെ പരസ്യങ്ങൾ":"My Listings",
+    "ഹോം":"Home", "വിൽക്കാം":"Sell", "വാങ്ങാം":"Buy", "ബന്ധപ്പെടുക":"Contact", "എന്റെ പരസ്യങ്ങൾ":"My Ads",
     "WhatsApp വഴി ബന്ധപ്പെടുക":"Contact on WhatsApp", "Email അയക്കുക":"Send Email",
     "പ്രോപ്പർട്ടി വിൽക്കണം":"List a Property", "വീട്, സ്ഥലം തുടങ്ങിയവയുടെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ. പരിശോധിച്ചശേഷം നിങ്ങളെ ബന്ധപ്പെടാം.":"Add property details and photos. We will contact you after review.",
     "പേര് *":"Name *", "ഫോൺ നമ്പർ *":"Phone Number *", "പ്രോപ്പർട്ടി തരം *":"Property Type *", "സ്ഥലം / ജില്ല *":"Location / District *",
@@ -2954,13 +3016,67 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
  <div id="auth" style="max-width:650px;margin:auto;background:white;padding:18px;border-radius:14px;box-shadow:0 3px 15px #0001;">
     <button type="button" id="accountClose" aria-label="Close login panel">×</button>
 
+      <!-- Easy Deals premium sign-in choices. Existing email signup/login views remain below. -->
+      <div id="edAuthWelcome" class="ed-auth-welcome">
+        <div class="ed-auth-brand">
+          <div class="ed-auth-house" aria-hidden="true">⌂</div>
+          <div class="ed-auth-brand-name">Easy <span>Deals</span></div>
+          <div class="ed-auth-tagline">Buy · Sell · Rent · Property</div>
+        </div>
+        <h2>Welcome to Easy Deals</h2>
+        <p class="ed-auth-subtitle">Login or create your account</p>
+        <button type="button" id="edStartPhone" class="ed-auth-choice ed-auth-phone">
+          <span class="ed-auth-choice-icon" aria-hidden="true">☎</span>
+          <span><strong>Continue with Mobile Number</strong><small>Get OTP via SMS · Quick &amp; Secure</small></span>
+        </button>
+        <button type="button" id="edStartGoogle" class="ed-auth-choice ed-auth-google">
+          <span class="ed-google-g" aria-hidden="true">G</span>
+          <strong>Continue with Google</strong>
+        </button>
+        <button type="button" id="edStartEmail" class="ed-auth-choice ed-auth-email">
+          <span class="ed-auth-choice-icon" aria-hidden="true">✉</span>
+          <span><strong>Continue with Email</strong><small>Use email and password</small></span>
+        </button>
+        <p class="ed-auth-legal">By continuing, you agree to our <span>Terms &amp; Privacy Policy</span>.</p>
+      </div>
+
+      <div id="edPhoneEntryView" class="ed-auth-flow" hidden>
+        <button type="button" class="ed-auth-back" data-ed-auth-back>← Back</button>
+        <div class="ed-auth-flow-icon" aria-hidden="true">☎</div>
+        <h3>Verify Mobile Number</h3>
+        <p>Enter your mobile number to receive a one-time password.</p>
+        <label for="edPhoneNumber">Mobile Number</label>
+        <div class="ed-phone-input"><span>🇮🇳 +91</span><input id="edPhoneNumber" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number"></div>
+        <button type="button" id="edSendPhoneOtp" class="ed-auth-primary">Send OTP</button>
+        <p class="ed-auth-note">We will send a 6-digit OTP by SMS.</p>
+      </div>
+
+      <div id="edPhoneOtpView" class="ed-auth-flow" hidden>
+        <button type="button" class="ed-auth-back" data-ed-auth-back>← Back</button>
+        <div class="ed-auth-flow-icon" aria-hidden="true">✉</div>
+        <h3>Enter the 6-digit OTP</h3>
+        <p id="edOtpSentTo">Sent to your mobile number</p>
+        <label for="edPhoneOtp">One-Time Password</label>
+        <input id="edPhoneOtp" class="ed-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="• • • • • •">
+        <button type="button" id="edVerifyPhoneOtp" class="ed-auth-primary">Verify &amp; Continue</button>
+        <button type="button" id="edResendPhoneOtp" class="ed-auth-text-button">Resend OTP</button>
+      </div>
+
+      <div id="edPhoneProfileView" class="ed-auth-flow" hidden>
+        <div class="ed-auth-flow-icon" aria-hidden="true">✓</div>
+        <h3>Complete Your Profile</h3>
+        <p>Your mobile number is verified. What should we call you?</p>
+        <label for="edPhoneFullName">Full Name</label>
+        <input id="edPhoneFullName" type="text" autocomplete="name" maxlength="80" placeholder="Enter your full name">
+        <button type="button" id="edSavePhoneProfile" class="ed-auth-primary">Continue to Easy Deals</button>
+      </div>
+
+
      <div id="edSignupView" style="margin:8px 0;">
        <h3 style="text-align:center;margin:0 0 14px;">Create New Account</h3>
        <form id="edSignup">
-         <input id="edName" type="text" autocomplete="name" placeholder="Your Name" required style="width:100%;padding:11px 12px;margin:5px 0;box-sizing:border-box;">
          <input id="edSignupEmail" type="email" autocomplete="email" placeholder="Email Address" required style="width:100%;padding:11px 12px;margin:5px 0;box-sizing:border-box;">
-         <input id="edSignupPassword" type="password" autocomplete="new-password" placeholder="Create Easy Deals password" minlength="8" required style="width:100%;padding:11px 12px;margin:5px 0;box-sizing:border-box;">
-         <small style="display:block;color:#657487;font-size:12px;margin:2px 2px 8px;">Use at least 8 characters. This password is for your Easy Deals account, not your email account.</small>
+         <input id="edSignupPassword" type="password" autocomplete="new-password" placeholder="Create a password" minlength="6" required style="width:100%;padding:11px 12px;margin:5px 0;box-sizing:border-box;">
          <button type="submit" style="width:100%;background:#1769aa;color:white;padding:12px 16px;border:0;border-radius:8px;cursor:pointer;margin-top:8px;">Create Account</button>
        </form>
        <p style="text-align:center;margin:14px 0 2px;">Already have an account? <button type="button" id="edShowLogin" style="border:0;background:transparent;color:#1769aa;font-weight:700;cursor:pointer;">Login</button></p>
@@ -2989,20 +3105,21 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
      </div>
 
      <div id="edPasswordReset" hidden style="margin:12px 0;padding:14px;background:#f4f7fb;border-radius:10px;">
-      <h3>Reset Password / പാസ്‌വേഡ് വീണ്ടെടുക്കുക</h3>
-      <p style="margin:5px 0 10px;">രജിസ്റ്റർ ചെയ്ത Email വിലാസം നൽകുക. പാസ്‌വേഡ് മാറ്റാനുള്ള ലിങ്ക് ഇമെയിലിൽ അയക്കും.</p>
+      <h3>Reset Password</h3>
+      <p>Enter your registered email address. We’ll send a password reset link to your email.</p>
       <form id="edPasswordResetForm">
-        <input id="edResetEmail" type="email" placeholder="Registered email address" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
-        <button type="submit" style="background:#1769aa;color:white;padding:9px 16px;border:0;border-radius:7px;cursor:pointer;">Send Reset Link</button>
+        <input id="edResetEmail" type="email" placeholder="Email Address" autocomplete="email" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
+        <button type="submit" style="background:#f5a623;color:#102b46;padding:9px 16px;border:0;border-radius:7px;cursor:pointer;font-weight:700;">Send Reset Link</button>
         <button type="button" id="edResetBack" style="background:#e8eef5;color:#102b46;padding:9px 16px;border:0;border-radius:7px;cursor:pointer;margin-left:6px;">Back to Login</button>
       </form>
+      <p id="edResetHint">Check your Inbox or Spam for the reset link.</p>
     </div>
 
     <div id="edNewPasswordPanel" hidden style="margin:12px 0;padding:14px;background:#f4f7fb;border-radius:10px;">
       <h3>Set New Password / പുതിയ പാസ്‌വേഡ്</h3>
       <form id="edNewPasswordForm">
-        <input id="edNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="New password (at least 8 characters)" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
-        <input id="edConfirmNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Confirm new password" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
+        <input id="edNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="New password" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
+        <input id="edConfirmNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Confirm new password" required style="width:100%;padding:9px 11px;margin:4px 0;box-sizing:border-box;">
         <button type="submit" style="background:#1769aa;color:white;padding:9px 16px;border:0;border-radius:7px;cursor:pointer;">Save New Password</button>
       </form>
     </div>
@@ -3169,7 +3286,7 @@ window.showMessage = showMessage;
   document.getElementById("edPasswordResetForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     const email = document.getElementById("edResetEmail").value.trim();
-    showMessage("Reset link അയക്കുന്നു...");
+    showMessage("Sending reset link...");
     const { error } = await db.auth.resetPasswordForEmail(email, {
       redirectTo: "https://easydealsonline.in/?recovery=1"
     });
@@ -3177,22 +3294,22 @@ window.showMessage = showMessage;
       showMessage("Reset Error: " + error.message);
       return;
     }
-    showMessage("പാസ്‌വേഡ് മാറ്റാനുള്ള ലിങ്ക് നിങ്ങളുടെ ഇമെയിലിലേക്ക് അയച്ചിട്ടുണ്ട്. Inbox / Spam പരിശോധിക്കുക.");
+    showMessage("If the email is registered, a password reset link has been sent. Check your Inbox or Spam folder.");
   });
 
   document.getElementById("edNewPasswordForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     const password = document.getElementById("edNewPassword").value;
     const confirmPassword = document.getElementById("edConfirmNewPassword").value;
-    if (password.length < 8) {
-      showMessage("പുതിയ പാസ്‌വേഡ് കുറഞ്ഞത് 8 അക്ഷരങ്ങളെങ്കിലും വേണം.");
+    if (password.length < 6) {
+      showMessage("Password must be at least 6 characters long.");
       return;
     }
     if (password !== confirmPassword) {
-      showMessage("രണ്ട് പാസ്‌വേഡുകളും ഒരുപോലെയല്ല. വീണ്ടും പരിശോധിക്കുക.");
+      showMessage("The passwords do not match. Please try again.");
       return;
     }
-    showMessage("പുതിയ പാസ്‌വേഡ് സേവ് ചെയ്യുന്നു...");
+    showMessage("Saving new password...");
     const { data, error } = await db.auth.updateUser({ password });
     if (error) {
       showMessage("Password Update Error: " + error.message);
@@ -3200,7 +3317,7 @@ window.showMessage = showMessage;
     }
     updateAccount(data.user);
     showLoginView(document.getElementById("edLoginEmail").value.trim());
-    showMessage("പാസ്‌വേഡ് വിജയകരമായി മാറ്റി. ഇനി പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് Login ചെയ്യാം.");
+    showMessage("Your password has been updated. You can now log in with your new password.");
   });
 
   const accountPanel = document.getElementById("account");
@@ -3216,7 +3333,7 @@ window.showMessage = showMessage;
         updateAccount(window.easyDealsCurrentUser);
       } else {
         showSignupView();
-        document.getElementById("edName").focus();
+        document.getElementById("edSignupEmail").focus();
       }
     });
   });
@@ -3278,8 +3395,6 @@ window.showMessage = showMessage;
 
   document.getElementById("edSignup").addEventListener("submit", async function(e) {
     e.preventDefault();
-
-    const name = document.getElementById("edName").value.trim();
     const email = document.getElementById("edSignupEmail").value.trim();
     const password = document.getElementById("edSignupPassword").value;
 
@@ -3289,7 +3404,6 @@ window.showMessage = showMessage;
       email: email,
       password: password,
       options: {
-        data: { display_name: name },
         emailRedirectTo: "https://easydealsonline.in/?email_confirmed=1"
       }
     });
@@ -3481,27 +3595,54 @@ window.showMessage = showMessage;
     wrap.scrollTop=wrap.scrollHeight;
   }
   async function refreshEasyDealsNotifications(){
-    const user=await currentUser(); if(!user){byId('edNotificationBadge').hidden=true;return;}
-    const {data,error}=await db.from('notifications').select('conversation_id,unread_count,last_message_preview,updated_at').eq('recipient_id',user.id).order('updated_at',{ascending:false}).limit(50);
-    if(error){console.warn('Notifications could not be loaded:',error.message);return;}
-    const rows=data||[]; const total=rows.reduce((sum,row)=>sum+(Number(row.unread_count)||0),0);
-    const badge=byId('edNotificationBadge'); badge.textContent=total>99?'99+':String(total); badge.hidden=total===0;
+    const badge=byId('edNotificationBadge');
+    const user=await currentUser();
+    if(!user){badge.hidden=true;badge.textContent='0';return;}
+    try{
+      // Count unread messages only for conversations that still belong in this user's chat list.
+      const [{data:conversations,error:conversationError},{data:hiddenRows,error:hiddenError},{data:noticeRows,error:noticeError}]=await Promise.all([
+        db.from('conversations').select('id').or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`),
+        db.from('ed_hidden_conversations').select('conversation_id').eq('user_id',user.id),
+        db.from('notifications').select('conversation_id,unread_count').eq('recipient_id',user.id)
+      ]);
+      if(conversationError) throw conversationError;
+      if(hiddenError) throw hiddenError;
+      if(noticeError) throw noticeError;
+      const hiddenIds=new Set((hiddenRows||[]).map(row=>String(row.conversation_id)));
+      const visibleIds=new Set((conversations||[]).filter(row=>!hiddenIds.has(String(row.id))).map(row=>String(row.id)));
+      const total=(noticeRows||[]).reduce((sum,row)=>visibleIds.has(String(row.conversation_id))?sum+(Number(row.unread_count)||0):sum,0);
+      badge.textContent=total>99?'99+':String(total);
+      badge.hidden=total===0;
+    }catch(error){
+      console.warn('Notifications could not be loaded:',error.message);
+      // Do not show a misleading stale count when the chat list cannot be verified.
+      badge.hidden=true;badge.textContent='0';
+    }
   }
   function ensureChatListPanel(){
     const panel=byId('edChatListPanel');
-    if(panel && panel.parentElement!==document.body) document.body.appendChild(panel);
-    if(panel && !panel.dataset.initialized){
-      panel.dataset.initialized='true';
+    if(!panel) throw new Error('My Chats panel element #edChatListPanel is missing.');
+    if(panel.parentElement!==document.body) document.body.appendChild(panel);
+    if(panel.hidden) panel.style.display='none';
+
+    // Repair the panel if an earlier initialization left its inner content missing.
+    // Do not rely only on dataset.initialized: the child content may have been removed.
+    if(!byId('edChatListContent')){
       panel.innerHTML='<div class="ed-chat-list-head"><div><h2>My Chats</h2><p>Your private property conversations</p></div><button type="button" class="ed-chat-list-close" id="edChatListClose">Close</button></div><div class="ed-chat-list-content" id="edChatListContent"><div class="ed-chat-list-empty">Loading chats...</div></div>';
       byId('edChatListClose')?.addEventListener('click',closeEasyDealsChatList);
-      panel.addEventListener('click',event=>{if(event.target===panel)closeEasyDealsChatList();});
+      if(!panel.dataset.backdropHandler){
+        panel.dataset.backdropHandler='true';
+        panel.addEventListener('click',event=>{if(event.target===panel)closeEasyDealsChatList();});
+      }
     }
+    panel.dataset.initialized='true';
     return panel;
   }
-  function closeEasyDealsChatList(){
-    const panel=byId('edChatListPanel'); if(panel) panel.hidden=true;
+  function closeEasyDealsChatList(skipHistory=false){
+    const panel=byId('edChatListPanel'); if(panel){panel.hidden=true;panel.style.display='none';}
     byId('edOpenChats')?.setAttribute('aria-expanded','false');
     document.body.style.overflow='';
+    if(!skipHistory && history.state?.edEasyDealsChatList){history.back();}
   }
   function chatListDate(value){
     if(!value)return '';
@@ -3513,6 +3654,7 @@ window.showMessage = showMessage;
     const user=await currentUser(); if(!user) return;
     const panel=ensureChatListPanel();
     const content=byId('edChatListContent');
+    if(!panel || !content) throw new Error('My Chats content area could not be initialized.');
     content.innerHTML='<div class="ed-chat-list-empty">Loading your conversations...</div>';
     const {data,error}=await db.from('conversations').select('id,property_id,buyer_id,seller_id,last_message_at').or(`buyer_id.eq.${user.id},seller_id.eq.${user.id}`).order('last_message_at',{ascending:false,nullsFirst:false}).limit(50);
     if(error){content.textContent='Could not load chats: '+error.message;return;}
@@ -3624,13 +3766,35 @@ window.showMessage = showMessage;
     finally{button.disabled=false;input.focus();}
   }
   ensureChatListPanel();
-  byId('edOpenChats')?.addEventListener('click',async()=>{
+  async function openEasyDealsChatList(event){
+    if(event){event.preventDefault();event.stopImmediatePropagation();}
     const button=byId('edOpenChats');
     const panel=ensureChatListPanel();
+    if(!button||!panel){console.error('My Chats panel/button is missing from the page.');return;}
+    if(panel.parentElement!==document.body) document.body.appendChild(panel);
+    if(panel.hidden){
+      try{history.pushState({...(history.state||{}),edEasyDealsChatList:true},'','#my-chats');}
+      catch(historyError){console.warn('Chat-list history state unavailable:',historyError);}
+    }
     panel.hidden=false;
+    panel.style.display='block';
     button.setAttribute('aria-expanded','true');
     document.body.style.overflow='hidden';
-    await loadEasyDealsChatList();
+    const content=byId('edChatListContent');
+    if(content) content.innerHTML='<div class="ed-chat-list-empty">Loading your conversations...</div>';
+    try{
+      await loadEasyDealsChatList();
+    }catch(error){
+      console.error('My Chats could not be opened:',error);
+      if(content) content.textContent='Could not load your chats. Please check your connection and try again.';
+    }
+  }
+  // Capture the My Chats tap before other navigation handlers can redirect or hide the panel.
+  byId('edOpenChats')?.addEventListener('click',openEasyDealsChatList,true);
+  // Android/browser Back closes the chat list first instead of leaving the website.
+  window.addEventListener('popstate',()=>{
+    const panel=byId('edChatListPanel');
+    if(panel&&!panel.hidden) closeEasyDealsChatList(true);
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&byId('edChatListPanel')&&!byId('edChatListPanel').hidden)closeEasyDealsChatList();});
   async function setupNotificationRealtime(user){
@@ -4701,11 +4865,28 @@ async function updateReportStatus(reportId, status) {
 
 document.getElementById("adminRefresh")?.addEventListener("click", refreshAdminPanel);
 
+const myListingsSection = document.getElementById("myListings");
 const myListingsLink = document.querySelector('a[href="#myListings"]');
 
-if (myListingsLink) {
-  myListingsLink.addEventListener("click", loadMyListings);
+// Preserve the original behavior: My Listings is hidden until its own button is clicked.
+if (myListingsSection) myListingsSection.hidden = true;
+
+if (myListingsLink && myListingsSection) {
+  myListingsLink.addEventListener("click", async (event) => {
+    event.preventDefault();
+    myListingsSection.hidden = false;
+    await loadMyListings();
+    myListingsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", "#myListings");
+  });
 }
+
+// Any other navigation button closes My Listings again.
+document.querySelectorAll('header .nav > nav a[href^="#"]:not([href="#myListings"])').forEach(link => {
+  link.addEventListener("click", () => {
+    if (myListingsSection) myListingsSection.hidden = true;
+  });
+});
 
   // Make these functions available to page-level form handlers.
   window.loadPropertyListings = loadPropertyListings;
@@ -4950,6 +5131,44 @@ input, select, textarea, button { max-width: 100%; }
     font-size:12px; padding:7px 5px;
   }
 }
+
+
+/* Stage 24: compact sticky mobile navigation.
+   Preserve the existing 15px button corners, borders, colours and behaviour. */
+header {
+  position: sticky !important;
+  position: -webkit-sticky !important;
+  top: 0 !important;
+  z-index: 10050 !important;
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 122px !important; }
+  header .nav { gap: 5px !important; padding: 7px 0 8px !important; min-height: 0 !important; }
+  header .nav > .brand { font-size: 22px !important; line-height: 1.08 !important; margin-bottom: 0 !important; }
+  header .nav > nav { gap: 5px !important; }
+  header .nav > nav > a,
+  header .nav > nav > button {
+    min-height: 36px !important; height: 36px !important;
+    padding: 3px 3px !important; border-radius: 15px !important;
+    font-size: 11.5px !important; line-height: 1.05 !important;
+  }
+  header .nav > nav > button#installAppBtn.visible {
+    min-height: 36px !important; height: 36px !important;
+    padding: 3px 3px !important; border-radius: 15px !important;
+  }
+  #installAppBtn::before { font-size: 14px !important; margin-right: 3px !important; }
+}
+@media (max-width: 370px) {
+  header .nav > nav > a,
+  header .nav > nav > button {
+    min-height: 35px !important; height: 35px !important;
+    font-size: 10.5px !important; padding: 2px !important;
+  }
+  header .nav > nav > button#installAppBtn.visible {
+    min-height: 35px !important; height: 35px !important; padding: 2px !important;
+  }
+}
+
 </style>
 
 <script>
@@ -5148,6 +5367,242 @@ input, select, textarea, button { max-width: 100%; }
     if (!control || !nav.contains(control) || control.hidden) return;
     setActive(control);
   });
+})();
+</script>
+
+
+<button type="button" id="edBottomHomeBar" aria-label="Go to Home">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 2.5 11h2.7v9h5.1v-5.8h3.4V20h5.1v-9h2.7L12 3z"/></svg>
+  <span>Home</span>
+</button>
+<script id="easy-deals-bottom-home-button-action">
+(function () {
+  const button = document.getElementById('edBottomHomeBar');
+  if (!button || button.dataset.edBound === 'true') return;
+  button.dataset.edBound = 'true';
+  button.addEventListener('click', function () {
+    const listings = document.getElementById('myListings');
+    if (listings) listings.hidden = true;
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+
+<script id="easy-deals-auth-modal-header-clearance-action">
+(function () {
+  const panel = document.getElementById('account');
+  const header = document.querySelector('header');
+  if (!panel || !header || panel.dataset.edHeaderClearanceBound === 'true') return;
+  panel.dataset.edHeaderClearanceBound = 'true';
+  function positionAccountPanel() {
+    if (window.matchMedia('(max-width: 640px)').matches && panel.classList.contains('account-modal-open')) {
+      const headerBottom = Math.max(0, Math.ceil(header.getBoundingClientRect().bottom));
+      const topSpace = headerBottom + 10;
+      panel.style.paddingTop = topSpace + 'px';
+      panel.style.paddingRight = '10px';
+      panel.style.paddingBottom = '12px';
+      panel.style.paddingLeft = '10px';
+      panel.style.setProperty('--ed-account-modal-max-height', 'calc(100dvh - ' + (topSpace + 18) + 'px)');
+      panel.style.alignItems = 'flex-start';
+    } else {
+      panel.style.removeProperty('padding-top');
+      panel.style.removeProperty('--ed-account-modal-max-height');
+      panel.style.removeProperty('align-items');
+    }
+  }
+  const observer = new MutationObserver(positionAccountPanel);
+  observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', positionAccountPanel, { passive: true });
+  window.addEventListener('orientationchange', positionAccountPanel, { passive: true });
+  positionAccountPanel();
+})();
+</script>
+
+
+<style id="easy-deals-premium-auth-choice-styles">
+#account #auth{width:min(520px,100%);max-width:520px!important;padding:22px!important;border-radius:22px!important;background:#fff;box-shadow:0 20px 60px rgba(5,20,38,.30)}
+#accountClose{position:sticky;top:0;z-index:3;float:right}
+.ed-auth-welcome{text-align:center;clear:both;padding:4px 2px 2px}
+.ed-auth-brand{padding:8px 8px 15px;background:linear-gradient(145deg,#eef7ff,#fff 70%);border-radius:16px;margin-bottom:15px}
+.ed-auth-house{margin:auto;width:54px;height:45px;display:grid;place-items:center;color:#f5b942;font-size:48px;line-height:1;text-shadow:2px 2px 0 #1769aa}
+.ed-auth-brand-name{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-1px;color:#1769aa}
+.ed-auth-brand-name span{color:#102b46}
+.ed-auth-tagline{font-size:12px;color:#52677c;font-weight:700;letter-spacing:.3px;margin-top:5px}
+.ed-auth-welcome h2{font-size:23px;line-height:1.25;color:#102b46;margin:10px 0 4px}
+.ed-auth-subtitle{color:#657487;margin:0 0 17px;font-size:14px}
+.ed-auth-choice{width:100%;min-height:54px;display:flex;align-items:center;justify-content:flex-start;gap:14px;margin:10px 0;padding:10px 15px;border:1px solid #cbd8e6;border-radius:13px;background:#fff;color:#172536;text-align:left;cursor:pointer;box-shadow:0 3px 9px rgba(16,43,70,.05);transition:transform .18s,box-shadow .18s,border-color .18s}
+.ed-auth-choice:hover,.ed-auth-choice:focus-visible{transform:translateY(-1px);border-color:#7db5e2;box-shadow:0 7px 16px rgba(16,43,70,.10);outline:none}
+.ed-auth-choice strong{display:block;font-size:15px;line-height:1.25}
+.ed-auth-choice small{display:block;font-size:12px;color:#52677c;margin-top:3px}
+.ed-auth-phone{background:linear-gradient(135deg,#1769c8,#0753b5);border-color:#1769c8;color:#fff;box-shadow:0 5px 13px rgba(23,105,170,.20)}
+.ed-auth-phone small{color:#e6f2ff}
+.ed-auth-choice-icon{width:30px;flex:0 0 30px;text-align:center;font-size:25px}
+.ed-google-g{width:30px;flex:0 0 30px;text-align:center;font-size:27px;font-weight:900;color:#4285f4}
+.ed-auth-legal{font-size:11px;color:#718096;line-height:1.5;margin:17px 4px 4px}
+.ed-auth-legal span{display:block;color:#1769aa;font-weight:700}
+.ed-auth-flow{clear:both;padding:10px 3px 4px;text-align:center}
+.ed-auth-flow[hidden],.ed-auth-welcome[hidden]{display:none!important}
+.ed-auth-back{display:block;border:0;background:transparent;color:#1769aa;font-weight:800;padding:5px 0;cursor:pointer}
+.ed-auth-flow-icon{width:66px;height:66px;border-radius:50%;margin:12px auto;background:#e7f3ff;color:#1769aa;display:grid;place-items:center;font-size:32px}
+.ed-auth-flow h3{color:#102b46;font-size:21px;margin:8px 0}
+.ed-auth-flow>p{font-size:13px;color:#657487;margin:5px 0 14px}
+.ed-auth-flow label{display:block;text-align:left;font-size:13px;margin:12px 0 5px;color:#25384d}
+.ed-phone-input{display:flex;align-items:center;gap:8px;border:1px solid #cbd8e6;border-radius:11px;padding:3px 10px;background:#fff}
+.ed-phone-input span{white-space:nowrap;font-weight:700;color:#25384d;font-size:14px}
+.ed-phone-input input{border:0!important;outline:none!important;box-shadow:none!important;padding:10px 4px!important;margin:0!important;min-width:0}
+#account #auth .ed-auth-flow>input{width:100%;padding:11px 12px;border:1px solid #cbd8e6;border-radius:10px}
+.ed-auth-primary{width:100%;min-height:44px;margin-top:14px;border:0;border-radius:11px;background:linear-gradient(135deg,#1769c8,#0753b5);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 11px rgba(23,105,170,.18)}
+.ed-auth-primary:disabled{opacity:.6;cursor:wait}
+.ed-auth-note{background:#edf6ff;border-radius:10px;padding:10px;margin-top:14px!important}
+.ed-otp-input{text-align:center!important;font-size:23px!important;font-weight:800;letter-spacing:8px}
+.ed-auth-text-button{margin-top:12px;border:0;background:transparent;color:#1769aa;font-weight:800;cursor:pointer}
+@media(max-width:540px){
+ #account #auth{padding:15px!important;border-radius:18px!important}
+ .ed-auth-brand{padding:5px 6px 10px;margin-bottom:10px}
+ .ed-auth-brand-name{font-size:27px}
+ .ed-auth-welcome h2{font-size:21px}
+ .ed-auth-choice{min-height:49px;padding:8px 12px;margin:8px 0;border-radius:11px}
+ .ed-auth-choice strong{font-size:14px}
+ .ed-auth-choice small{font-size:11px}
+ .ed-auth-flow h3{font-size:19px}
+ .ed-auth-primary{min-height:42px}
+}
+</style>
+
+
+<script id="easy-deals-premium-auth-choice-actions">
+(function(){
+  const $ = id => document.getElementById(id);
+  const welcome = $('edAuthWelcome'), phoneEntry = $('edPhoneEntryView'),
+        otpView = $('edPhoneOtpView'), profileView = $('edPhoneProfileView');
+  const signup = $('edSignupView'), login = $('edLoginView'),
+        confirmation = $('edConfirmationView'), reset = $('edPasswordReset'),
+        newPassword = $('edNewPasswordPanel'), loggedIn = $('edLoggedIn');
+  const account = $('account'), status = $('edAccountStatus');
+  if (!welcome || !account || !window.db || !window.db.auth) return;
+  let pendingPhone = '';
+  let lastOtpSentAt = 0;
+  function message(text){ if(status) status.textContent = text || ''; }
+  function hideOriginalViews(){
+    [signup,login,confirmation,reset,newPassword].forEach(el=>{if(el)el.hidden=true;});
+  }
+  function showWelcome(){
+    hideOriginalViews();
+    [phoneEntry,otpView,profileView].forEach(el=>el.hidden=true);
+    if(loggedIn) loggedIn.hidden=true;
+    welcome.hidden=false;
+    message('');
+  }
+  function showPhoneEntry(){
+    welcome.hidden=true; otpView.hidden=true; profileView.hidden=true;
+    phoneEntry.hidden=false; message('');
+    $('edPhoneNumber').focus();
+  }
+  function showOtp(){
+    welcome.hidden=true; phoneEntry.hidden=true; profileView.hidden=true;
+    otpView.hidden=false; $('edOtpSentTo').textContent='Sent to +91 ' + pendingPhone;
+    $('edPhoneOtp').value=''; $('edPhoneOtp').focus(); message('');
+  }
+  function showEmailSignup(){
+    welcome.hidden=true; [phoneEntry,otpView,profileView].forEach(el=>el.hidden=true);
+    if(signup) signup.hidden=false;
+    if(login) login.hidden=true;
+    if(confirmation) confirmation.hidden=true;
+    if(reset) reset.hidden=true;
+    if(newPassword) newPassword.hidden=true;
+    message('');
+    $('edSignupEmail')?.focus();
+  }
+  function showEmailLogin(){
+    welcome.hidden=true; [phoneEntry,otpView,profileView].forEach(el=>el.hidden=true);
+    if(signup) signup.hidden=true;
+    if(login) login.hidden=false;
+    if(confirmation) confirmation.hidden=true;
+    if(reset) reset.hidden=true;
+    if(newPassword) newPassword.hidden=true;
+    message('');
+    $('edLoginEmail')?.focus();
+  }
+  // The existing Login/Register navigation opens this polished choice screen.
+  document.addEventListener('click', function(event){
+    const link=event.target.closest('a.login-nav');
+    if(link){ setTimeout(()=>{ if(!window.easyDealsCurrentUser) showWelcome(); },0); }
+  });
+  $('edStartPhone').addEventListener('click',showPhoneEntry);
+  $('edStartEmail').addEventListener('click',showEmailSignup);
+  $('edStartGoogle').addEventListener('click',async function(){
+    this.disabled=true; message('Opening Google sign-in...');
+    try{
+      const {error}=await window.db.auth.signInWithOAuth({
+        provider:'google',
+        options:{redirectTo:window.location.origin + window.location.pathname}
+      });
+      if(error) throw error;
+    }catch(error){message('Google sign-in is not configured yet: '+(error.message||'Please try again.'));this.disabled=false;}
+  });
+  document.querySelectorAll('[data-ed-auth-back]').forEach(button=>button.addEventListener('click',showWelcome));
+  $('edSendPhoneOtp').addEventListener('click',async function(){
+    const digits=($('edPhoneNumber').value||'').replace(/\D/g,'').slice(-10);
+    if(!/^[6-9]\d{9}$/.test(digits)){message('Please enter a valid 10-digit Indian mobile number.');return;}
+    pendingPhone='+91'+digits; this.disabled=true; message('Sending OTP by SMS...');
+    try{
+      const {error}=await window.db.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:true}});
+      if(error) throw error;
+      lastOtpSentAt=Date.now(); showOtp();
+    }catch(error){message('SMS OTP is not configured yet: '+(error.message||'Please try again.'));}
+    finally{this.disabled=false;}
+  });
+  $('edVerifyPhoneOtp').addEventListener('click',async function(){
+    const token=($('edPhoneOtp').value||'').replace(/\D/g,'');
+    if(!/^\d{6}$/.test(token)){message('Please enter the 6-digit OTP.');return;}
+    this.disabled=true; message('Verifying OTP...');
+    try{
+      const {data,error}=await window.db.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+      if(error) throw error;
+      if(!data.user) throw new Error('Verification succeeded but no user profile was returned.');
+      otpView.hidden=true; profileView.hidden=false;
+      $('edPhoneFullName').focus();
+      message('Mobile number verified. Please complete your profile.');
+    }catch(error){message('OTP verification failed: '+(error.message||'Please check the code and try again.'));}
+    finally{this.disabled=false;}
+  });
+  $('edResendPhoneOtp').addEventListener('click',async function(){
+    if(Date.now()-lastOtpSentAt<30000){message('Please wait before requesting another OTP.');return;}
+    this.disabled=true; message('Sending a new OTP...');
+    try{
+      const {error}=await window.db.auth.signInWithOtp({phone:pendingPhone,options:{shouldCreateUser:true}});
+      if(error) throw error;
+      lastOtpSentAt=Date.now(); $('edPhoneOtp').value=''; message('A new OTP has been sent.');
+    }catch(error){message('Could not resend OTP: '+(error.message||'Please try again.'));}
+    finally{this.disabled=false;}
+  });
+  $('edPhoneOtp').addEventListener('input',function(){
+    this.value=this.value.replace(/\D/g,'').slice(0,6);
+    if(this.value.length===6) $('edVerifyPhoneOtp').click();
+  });
+  $('edSavePhoneProfile').addEventListener('click',async function(){
+    const fullName=$('edPhoneFullName').value.trim();
+    if(!fullName){message('Please enter your full name.');$('edPhoneFullName').focus();return;}
+    this.disabled=true; message('Saving your profile...');
+    try{
+      const {data,error}=await window.db.auth.updateUser({data:{full_name:fullName}});
+      if(error) throw error;
+      if(data.user) window.easyDealsCurrentUser=data.user;
+      message('Welcome to Easy Deals, '+fullName+'!');
+      account.classList.remove('account-modal-open');
+    }catch(error){message('Profile could not be saved: '+(error.message||'Please try again.'));}
+    finally{this.disabled=false;}
+  });
+  // If a user chooses the old email form's Login/Create Account links, retain the original flow.
+  $('edShowLogin')?.addEventListener('click',()=>{welcome.hidden=true;});
+  $('edShowSignup')?.addEventListener('click',()=>{welcome.hidden=true;});
+  // Existing Sell protection can still open the original email login; offer the new choice screen too.
+  const sellLinks=document.querySelectorAll('a[href="#sell"]');
+  sellLinks.forEach(link=>link.addEventListener('click',function(){
+    setTimeout(()=>{if(account.classList.contains('account-modal-open') && !window.easyDealsCurrentUser) showWelcome();},0);
+  }));
 })();
 </script>
 
