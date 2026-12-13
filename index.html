@@ -2197,6 +2197,35 @@ button:not(#installAppBtn), .btn, nav a {
 }
 </style>
 
+
+<style id="easy-deals-desktop-properties-vertical-alignment">
+/* Desktop-only: bring Available Properties slightly closer to the search panel.
+   Mobile spacing is intentionally unchanged. */
+@media (min-width: 801px) {
+  .homepage-available-properties {
+    padding-top: 12px !important;
+  }
+}
+</style>
+
+<style id="easydeals-desktop-properties-vertical-spacing-fix">
+/* Desktop only: reduce the excess vertical gap between search panel and Available Properties. */
+@media (min-width: 801px) {
+  .homepage-available-properties { padding-top: 18px !important; }
+  .homepage-available-properties .property-listings { margin-top: 0 !important; }
+}
+</style>
+
+<style id="easy-deals-desktop-search-properties-header-clearance-fix">
+/* Desktop only: move the Search Properties panel down so its heading is fully
+   visible below the sticky blue header. Mobile layout remains unchanged. */
+@media (min-width: 641px) {
+  #propertySearchSection {
+    margin-top: -8px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -3034,7 +3063,8 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
         </div>
         <h2>Welcome to Easy Deals</h2>
         <p class="ed-auth-subtitle">Login or create your account</p>
-        <button type="button" id="edStartPhone" class="ed-auth-choice ed-auth-phone">
+        <!-- Mobile OTP login is temporarily hidden; its existing implementation is preserved for future reactivation. -->
+        <button type="button" id="edStartPhone" class="ed-auth-choice ed-auth-phone" style="display:none!important" hidden>
           <span class="ed-auth-choice-icon" aria-hidden="true">☎</span>
           <span><strong>Continue with Mobile Number</strong><small>Get OTP via SMS · Quick &amp; Secure</small></span>
         </button>
@@ -4915,6 +4945,8 @@ document.querySelectorAll('header .nav > nav a[href^="#"]:not([href="#myListings
     if (!link) return;
     const hash = link.getAttribute('href');
     if (!hash || hash === '#') return;
+    // Login / Logout opens a fixed modal; never scroll the underlying page to #account.
+    if (hash === '#account') return;
     const target = document.getElementById(decodeURIComponent(hash.slice(1)));
     if (!target) return;
     event.preventDefault();
@@ -4925,7 +4957,7 @@ document.querySelectorAll('header .nav > nav a[href^="#"]:not([href="#myListings
   });
   // Also correct direct links that open the installed app at a section.
   window.addEventListener('load', () => {
-    if (!location.hash) return;
+    if (!location.hash || location.hash === '#account') return;
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!target) return;
     requestAnimationFrame(() => {
