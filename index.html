@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Easy Deals Kerala | Buy &amp; Sell Properties">
   <meta name="twitter:description" content="Find and post property listings across Kerala. Explore houses, flats, villas, land and commercial properties on Easy Deals.">
-  <meta name="theme-color" content="#102b46">
-  <meta name="msapplication-navbutton-color" content="#102b46">
+  <meta name="theme-color" content="#0754b5">
+  <meta name="msapplication-navbutton-color" content="#0754b5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2194,7 +2194,7 @@ button:not(#installAppBtn), .btn, nav a {
   <div class="wrap nav">
     <a class="brand" href="#home">EASY <span>DEALS</span></a>
     <nav aria-label="Main navigation">
-     <a href="#account" class="login-nav">Login / Register</a>
+     <a href="#account" class="login-nav">Login / Logout</a>
 <a href="#sell">Sell</a>
 <a href="#buy">Buy</a>
 <a href="#contact">Contact</a>
@@ -2210,7 +2210,7 @@ button:not(#installAppBtn), .btn, nav a {
 <main>
   <section class="hero" id="home">
 <div class="wrap">
-      <p class="hero-tagline">Your One-Stop Destination to Sell Your Property and Find Your Dream Property.</p>
+      
     </div>
   </section>
 
@@ -3772,10 +3772,7 @@ window.showMessage = showMessage;
     const panel=ensureChatListPanel();
     if(!button||!panel){console.error('My Chats panel/button is missing from the page.');return;}
     if(panel.parentElement!==document.body) document.body.appendChild(panel);
-    if(panel.hidden){
-      try{history.pushState({...(history.state||{}),edEasyDealsChatList:true},'','#my-chats');}
-      catch(historyError){console.warn('Chat-list history state unavailable:',historyError);}
-    }
+    // Opening My Chats must not add a browser-history step; Android Back is reserved for app exit.
     panel.hidden=false;
     panel.style.display='block';
     button.setAttribute('aria-expanded','true');
@@ -3791,11 +3788,7 @@ window.showMessage = showMessage;
   }
   // Capture the My Chats tap before other navigation handlers can redirect or hide the panel.
   byId('edOpenChats')?.addEventListener('click',openEasyDealsChatList,true);
-  // Android/browser Back closes the chat list first instead of leaving the website.
-  window.addEventListener('popstate',()=>{
-    const panel=byId('edChatListPanel');
-    if(panel&&!panel.hidden) closeEasyDealsChatList(true);
-  });
+  // Android Back is handled by the app-wide double-back-to-exit handler near the end of the page.
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&byId('edChatListPanel')&&!byId('edChatListPanel').hidden)closeEasyDealsChatList();});
   async function setupNotificationRealtime(user){
     if(notificationChannel){db.removeChannel(notificationChannel);notificationChannel=null;}
@@ -4914,7 +4907,7 @@ document.querySelectorAll('header .nav > nav a[href^="#"]:not([href="#myListings
     event.preventDefault();
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
     const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 10;
-    history.pushState(null, '', hash);
+    history.replaceState(history.state, '', hash);
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   });
   // Also correct direct links that open the installed app at a section.
@@ -5605,6 +5598,189 @@ header {
   }));
 })();
 </script>
+
+<script>
+// Easy Deals Android/PWA: require two Back presses to leave the app.
+// In-page navigation never adds history entries, so Back is not consumed by old sections.
+(() => {
+  const EXIT_CONFIRM_WINDOW_MS = 2000;
+  let lastBackPressAt = 0;
+  let exitArmed = false;
+  let toast;
+  let toastTimer;
+
+  function showExitToast() {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'easyDealsExitToast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.textContent = 'Click again to exit';
+      Object.assign(toast.style, {
+        position: 'fixed',
+        left: '50%',
+        bottom: '28px',
+        transform: 'translateX(-50%)',
+        zIndex: '2147483647',
+        padding: '11px 18px',
+        borderRadius: '24px',
+        background: 'rgba(25, 25, 25, 0.94)',
+        color: '#ffffff',
+        font: '500 14px/1.3 Arial, sans-serif',
+        boxShadow: '0 3px 14px rgba(0,0,0,.28)',
+        whiteSpace: 'nowrap',
+        pointerEvents: 'none',
+        opacity: '0',
+        transition: 'opacity .15s ease'
+      });
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'Click again to exit';
+    toast.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (toast) toast.style.opacity = '0';
+    }, EXIT_CONFIRM_WINDOW_MS);
+  }
+
+  function restoreExitGuard() {
+    try {
+      history.pushState({ ...(history.state || {}), easyDealsExitGuard: true }, '', location.href);
+    } catch (error) {
+      console.warn('Easy Deals Back-button guard could not be restored:', error);
+    }
+  }
+
+  // Create one guard entry so the first Back press stays inside the app.
+  restoreExitGuard();
+
+  window.addEventListener('popstate', () => {
+    const now = Date.now();
+    if (exitArmed && now - lastBackPressAt <= EXIT_CONFIRM_WINDOW_MS) {
+      // Do not restore the guard: allow Android/Chrome to leave the standalone app.
+      exitArmed = false;
+      lastBackPressAt = 0;
+      clearTimeout(toastTimer);
+      if (toast) toast.style.opacity = '0';
+      return;
+    }
+
+    // First press: stay on the current screen and show the confirmation toast.
+    exitArmed = true;
+    lastBackPressAt = now;
+    showExitToast();
+    restoreExitGuard();
+  });
+})();
+</script>
+
+
+<style id="easy-deals-approved-blue-gold-home-refresh">
+/* Approved home-screen visual refinements only; marketplace behavior is unchanged. */
+:root { --ed-approved-blue: #0754b5; --ed-approved-blue-dark: #073b78; --ed-approved-gold: #ffd23f; }
+
+header {
+  background: var(--ed-approved-blue) !important;
+  color: #fff !important;
+}
+header .nav {
+  background: transparent !important;
+}
+.nav nav a.login-nav {
+  background: linear-gradient(135deg, #ffe36a 0%, #ffc928 100%) !important;
+  color: #102b45 !important;
+  border: 1px solid #fff0a8 !important;
+  box-shadow: 0 3px 10px rgba(10, 35, 75, .22) !important;
+  animation: none !important;
+}
+.nav nav a.login-nav:hover,
+.nav nav a.login-nav:focus-visible {
+  background: linear-gradient(135deg, #ffeb91, #ffd23f) !important;
+  color: #102b45 !important;
+  border-color: #fff4bd !important;
+}
+.hero {
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  background-color: var(--ed-approved-blue) !important;
+  background-image: linear-gradient(112deg, #073b78 0%, #0754b5 54%, #087bc1 100%) !important;
+}
+@media (max-width: 640px) {
+  header .nav {
+    padding-bottom: 4px !important;
+    gap: 4px !important;
+  }
+  header .nav > nav {
+    row-gap: 4px !important;
+  }
+  header .nav > nav > button#installAppBtn.visible {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 0 !important;
+  }
+  header .nav > nav > a.login-nav {
+    font-size: 10.5px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+}
+</style>
+
+
+<style id="easy-deals-mobile-gold-and-search-clearance-fix">
+/* Mobile-only corrections: keep Login/Logout gold even when active. */
+@media (max-width: 640px) {
+  header .nav > nav > a.login-nav,
+  header .nav > nav > a.login-nav.is-active,
+  header .nav > nav > a.login-nav.is-active:hover,
+  header .nav > nav > a.login-nav:hover,
+  header .nav > nav > a.login-nav:focus-visible {
+    background: linear-gradient(135deg, #ffe36a 0%, #ffc928 100%) !important;
+    color: #102b45 !important;
+    border: 1px solid #fff0a8 !important;
+    box-shadow: 0 3px 10px rgba(10, 35, 75, .22) !important;
+  }
+
+  /* Do not pull Search Properties underneath the sticky mobile header. */
+  #propertySearchSection {
+    margin-top: 0 !important;
+    padding-top: 14px !important;
+    position: relative;
+    z-index: 1;
+  }
+}
+</style>
+
+
+<style id="easy-deals-search-blue-side-frame">
+/* Blue side frame around the complete Search Properties + Quick Filter card. */
+@media (max-width: 640px) {
+  #propertySearchSection {
+    background: linear-gradient(180deg, #0878df 0%, #0794f4 58%, #dff3ff 100%) !important;
+    padding: 14px 0 24px !important;
+  }
+  #propertySearchSection > .wrap {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+  #propertySearchSection .top-search-panel {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    border-radius: 22px !important;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f8ff 100%) !important;
+    box-shadow: 0 9px 22px rgba(0, 45, 110, .18) !important;
+  }
+}
+</style>
 
 </body>
 </html>
