@@ -877,6 +877,15 @@ button:not(#installAppBtn), .btn, nav a {
 .homepage-available-properties .property-listings {
   width: min(100% - 32px, 1480px);
 }
+
+/* Desktop: keep Available Properties centered and visually aligned with the search panel. */
+@media (min-width: 801px) {
+  .homepage-available-properties .property-listings {
+    width: min(calc(100% - 40px), 1180px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
 .homepage-available-properties #propertyListings {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3347,6 +3356,10 @@ window.showMessage = showMessage;
   function updateAccount(user) {
     window.easyDealsCurrentUser = user || null;
     if (user) {
+      // An authenticated user should see the Logout action immediately,
+      // not the unauthenticated welcome/sign-in choices above it.
+      const authWelcome = document.getElementById("edAuthWelcome");
+      if (authWelcome) authWelcome.hidden = true;
       hideAllAccountForms();
       loggedIn.hidden = false;
       userEmail.textContent = "";
