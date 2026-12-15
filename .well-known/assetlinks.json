@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.easydealsonline.app",
+      "sha256_cert_fingerprints": [
+        "56:74:98:3F:D0:C1:EB:EF:54:61:F9:CB:B7:A3:56:15:92:9E:46:25:5D:8A:65:CD:0B:38:9B:AC:01:EC:19:7B"
+      ]
+    }
+  }
+]
