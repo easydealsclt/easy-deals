@@ -1013,6 +1013,20 @@ button:not(#installAppBtn), .btn, nav a {
 }
 .premium-whatsapp-button {
   background: linear-gradient(135deg, #16a34a, #087d39);
+  font-size: 12px !important;
+  padding: 8px 5px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.premium-whatsapp-button svg { width: 17px; height: 17px; flex: 0 0 17px; }
+@media (max-width: 540px) {
+  .premium-listing-actions { gap: 6px; }
+  .premium-listing-actions button { font-size: 11px; padding: 7px 4px; }
+  .premium-whatsapp-button { font-size: 11px !important; gap: 3px; }
+  .premium-whatsapp-button svg { width: 15px; height: 15px; flex-basis: 15px; }
 }
 .premium-details-button {
   background: linear-gradient(135deg, #087bd1, #0755b5);
@@ -2226,6 +2240,46 @@ button:not(#installAppBtn), .btn, nav a {
 }
 </style>
 
+<style id="easyDealsSearchableLocationStyles">
+.easydeals-searchable-wrap{width:100%;position:relative}
+.easydeals-searchable-control{display:flex;align-items:stretch;width:100%;position:relative}
+.easydeals-searchable-input{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:10px 42px 10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;font:inherit;font-weight:400!important}
+.easydeals-searchable-input:focus{outline:2px solid #60a5fa;border-color:#2563eb}
+.easydeals-searchable-arrow{position:absolute;right:0;top:0;height:100%;width:40px;border:0;background:transparent;color:#334155;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;border-left:1px solid #e2e8f0}
+.easydeals-searchable-menu{position:absolute;z-index:9999;top:calc(100% + 3px);left:0;right:0;max-height:240px;overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.14);display:none}
+.easydeals-searchable-menu.open{display:block}
+.easydeals-searchable-option{display:block;width:100%;padding:10px 12px;text-align:left;border:0;background:#fff;color:#111827;font:inherit;font-weight:400!important;font-size:14px;line-height:1.4;cursor:pointer}
+.easydeals-searchable-option:hover,.easydeals-searchable-option.active{background:#eaf2ff}
+.easydeals-searchable-empty{padding:10px 12px;color:#64748b;font-size:13px;font-weight:400!important}
+.easydeals-native-location-select{display:none!important}
+</style>
+<style id="easyDealsUniformFieldTextWeight">
+/* Keep field labels/headings bold; soften only the text inside input boxes. */
+#homeSearchPanel select,
+#homeSearchPanel input,
+#homeSearchPanel textarea,
+#propertySearchFilters select,
+#propertySearchFilters input,
+#propertySearchFilters textarea,
+#sellForm input,
+#sellForm select,
+#sellForm textarea,
+#buyForm input,
+#buyForm select,
+#buyForm textarea {
+  font-weight: 500 !important;
+}
+/* Custom searchable dropdown text and its closed value use the same medium weight. */
+.easydeals-searchable-input {
+  font-weight: 500 !important;
+}
+/* The opened dropdown options remain normal-weight. */
+.easydeals-searchable-option,
+.easydeals-searchable-empty {
+  font-weight: 400 !important;
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -2263,10 +2317,11 @@ button:not(#installAppBtn), .btn, nav a {
 <div class="stage15-search-grid">
 <label class="stage15-field">Property Type<select id="homeCategoryFilter" aria-label="Property Type">
 <option value="">All Types</option><option value="House">House</option><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="Land">Land</option><option value="Commercial">Commercial</option></select></label>
-<label class="stage15-field">State / UT<select id="homeStateFilter" aria-label="State or Union Territory"><option value="">All India</option></select></label>
-<label class="stage15-field">District<select id="homeDistrictFilter" aria-label="District"><option value="">All Districts</option></select></label>
-<label class="stage15-field">Location / Area<input id="homeLocationFilter" type="search" list="homeLocationSuggestions" placeholder="Type location (e.g. Mavoor)" autocomplete="off" aria-label="Location or Area">
-<datalist id="homeLocationSuggestions"><option value="Mavoor"></option><option value="Cheruppa"></option><option value="Perumanna"></option><option value="Pantheerankavu"></option><option value="Chathamangalam"></option><option value="Manassery"></option></datalist></label>
+<select id="homeStateFilter" hidden aria-label="State"><option value="Kerala" selected>Kerala</option></select><select id="homeDistrictFilter" hidden aria-label="District"><option value="Kozhikode" selected>Kozhikode</option></select>
+<label class="stage15-field">District<input value="Kozhikode" readonly aria-label="District"></label>
+<label class="stage15-field">Local Body Type<select id="homeLocalBodyTypeFilter"><option value="">All Types</option></select></label>
+<label class="stage15-field">Local Body<select id="homeLocalBodyFilter" aria-label="Local Body"><option value="">All Local Bodies</option></select></label>
+<label class="stage15-field">Area / Locality<input type="text" id="homeLocationFilter" placeholder="Type your area" aria-label="Area or Locality" autocomplete="off" spellcheck="false"></label>
 <label class="stage15-field">Minimum Price<select id="homeMinPriceFilter" aria-label="Minimum Price"><option value="">Any Min</option><option value="500000">₹5 lakh</option><option value="1000000">₹10 lakh</option><option value="2000000">₹20 lakh</option><option value="3000000">₹30 lakh</option><option value="5000000">₹50 lakh</option><option value="10000000">₹1 crore</option></select></label>
 <label class="stage15-field">Maximum Price<select id="homeMaxPriceFilter" aria-label="Maximum Price"><option value="">Any Max</option><option value="1000000">₹10 lakh</option><option value="2000000">₹20 lakh</option><option value="3000000">₹30 lakh</option><option value="5000000">₹50 lakh</option><option value="10000000">₹1 crore</option><option value="20000000">₹2 crore</option></select></label>
 <label class="stage15-field">Size (Area)<select id="homeSizeFilter" aria-label="Size or Area"><option value="">Any Size</option></select></label>
@@ -2288,8 +2343,11 @@ button:not(#installAppBtn), .btn, nav a {
   <select id="categoryFilter" aria-label="Property type filter">
     <option value="">എല്ലാ വിഭാഗങ്ങളും</option><option value="Land">സ്ഥലം / പ്ലോട്ട്</option><option value="House">വീട്</option><option value="Flat">ഫ്ലാറ്റ്</option><option value="Villa">വില്ല</option><option value="Commercial">കമേഴ്സ്യൽ</option>
   </select>
-  <select id="stateFilter" aria-label="State or Union Territory filter"><option value="">All India</option></select>
-  <select id="districtFilter" aria-label="District filter"><option value="">All Districts</option></select>
+  <select id="stateFilter" hidden aria-label="State filter"><option value="Kerala" selected>Kerala</option></select>
+  <select id="districtFilter" hidden aria-label="District filter"><option value="Kozhikode" selected>Kozhikode</option></select>
+  <select id="localBodyTypeFilter" aria-label="Local Body Type filter"><option value="">All Types</option></select>
+  <select id="localBodyFilter" aria-label="Local Body filter"><option value="">All Local Bodies</option></select>
+  <input type="text" id="areaFilter" placeholder="Type your area" aria-label="Area filter" autocomplete="off" spellcheck="false">
 </div>
 
   <div id="propertyListings">
@@ -2311,9 +2369,12 @@ button:not(#installAppBtn), .btn, nav a {
               <div class="form-field"><label for="phone">Phone Number *</label><input id="phone" required type="tel" placeholder="Enter phone number"></div>
               <div class="form-field"><label for="type">Property Type *</label><select id="type" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
               <div class="form-field"><label for="sellCountry">Country *</label><select id="sellCountry" required><option value="India" selected>India</option></select></div>
-              <div class="form-field"><label for="sellState">State / Union Territory *</label><select id="sellState" required><option value="">Loading states…</option></select></div>
-              <div class="form-field"><label for="sellDistrict">District *</label><select id="sellDistrict" required disabled><option value="">Select state first</option></select></div>
-              <div class="form-field"><label for="location">Place / Location *</label><input id="location" required placeholder="Enter town, area or locality"></div>
+              <input type="hidden" id="sellState" value="Kerala"><input type="hidden" id="sellDistrict" value="Kozhikode">
+              <div class="form-field"><label>District</label><input value="Kozhikode" readonly aria-label="District"></div>
+              <div class="form-field"><label for="sellLocalBodyType">Local Body Type *</label><select id="sellLocalBodyType"><option value="">Select</option></select></div>
+              <div class="form-field"><label for="sellLocalBody">Local Body *</label><select id="sellLocalBody"><option value="">Select Local Body</option></select></div>
+              <div class="form-field"><label for="sellAreaSelect">Area / Locality *</label><input id="sellAreaSelect" type="text" required placeholder="Type your area" autocomplete="off" spellcheck="false"></div>
+              <input type="hidden" id="location">
             </div>
             <div>
               <div class="form-field"><label for="area">Area / Size</label><input id="area" placeholder="e.g. 10 Cent / 1500 sq.ft"></div>
@@ -2343,9 +2404,12 @@ button:not(#installAppBtn), .btn, nav a {
             </div>
             <div>
               <div class="form-field"><label for="buyCountry">Country *</label><select id="buyCountry" required><option value="India" selected>India</option></select></div>
-              <div class="form-field"><label for="buyState">State / Union Territory *</label><select id="buyState" required><option value="">Loading states…</option></select></div>
-              <div class="form-field"><label for="buyDistrict">District *</label><select id="buyDistrict" required disabled><option value="">Select state first</option></select></div>
-              <div class="form-field"><label for="needLocation">Place / Location *</label><input id="needLocation" required placeholder="Enter town, area or locality"></div>
+              <input type="hidden" id="buyState" value="Kerala"><input type="hidden" id="buyDistrict" value="Kozhikode">
+              <div class="form-field"><label>District</label><input value="Kozhikode" readonly aria-label="District"></div>
+              <div class="form-field"><label for="buyLocalBodyType">Local Body Type *</label><select id="buyLocalBodyType"><option value="">Select</option></select></div>
+              <div class="form-field"><label for="buyLocalBody">Local Body *</label><select id="buyLocalBody"><option value="">Select Local Body</option></select></div>
+              <div class="form-field"><label for="buyAreaSelect">Area / Locality *</label><input id="buyAreaSelect" type="text" required placeholder="Type your area" autocomplete="off" spellcheck="false"></div>
+              <input type="hidden" id="needLocation">
               <div class="form-field"><label for="budget">Budget</label><input id="budget" placeholder="e.g. ₹20–30 lakh"></div>
               <div class="form-field"><label for="needArea">Required Area / Size</label><input id="needArea" placeholder="e.g. 5–10 Cent"></div>
             </div>
@@ -2380,6 +2444,16 @@ button:not(#installAppBtn), .btn, nav a {
         <button type="button" class="btn blue" id="adminRefresh">Refresh</button>
       </div>
       <p id="adminStatus" role="status" aria-live="polite"></p>
+      <div class="admin-search-box" style="margin:14px 0 18px;padding:14px;border:1px solid #c9def5;border-radius:12px;background:#eef6ff">
+        <label for="adminPropertySearch" style="display:block;font-weight:700;margin-bottom:8px">Search Property (Admin)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="adminPropertySearch" type="search" autocomplete="off" placeholder="Search by Listing ID / Seller Name / Phone Number..." style="flex:1;min-width:220px;padding:12px;border:1px solid #b9cce0;border-radius:8px;font:inherit">
+          <button type="button" class="btn blue" id="adminPropertySearchButton">Search</button>
+          <button type="button" class="btn" id="adminPropertySearchClear">Clear</button>
+        </div>
+        <small style="display:block;margin-top:7px;color:#52657a">Search using Listing ID, Seller Name, or Seller Phone Number. Phone numbers are visible only in this Admin Dashboard.</small>
+        <p id="adminSearchCount" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
       <div id="adminListings"><p>Admin വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p></div>
       <hr style="margin:22px 0;border:0;border-top:1px solid #dce5ef;">
       <h3>Reported Listings / റിപ്പോർട്ട് ചെയ്ത പരസ്യങ്ങൾ</h3>
@@ -2535,76 +2609,158 @@ button:not(#installAppBtn), .btn, nav a {
   const waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hello EASY DEALS, I would like to know more.");
   document.getElementById("contactWhatsApp").href = waLink;
 
-  // India location directory: LGD-derived public data (36 States/UTs, current districts).
-  const EASY_DEALS_LGD_API = "https://india-lgd-index-api.vercel.app/v1";
-  let easyDealsStates = [];
-  let easyDealsDistricts = [];
-  const easyDealsLocationFields = {
-    sellState: document.getElementById("sellState"), sellDistrict: document.getElementById("sellDistrict"),
-    buyState: document.getElementById("buyState"), buyDistrict: document.getElementById("buyDistrict"),
-    homeStateFilter: document.getElementById("homeStateFilter"), homeDistrictFilter: document.getElementById("homeDistrictFilter"),
-    stateFilter: document.getElementById("stateFilter"), districtFilter: document.getElementById("districtFilter")
-  };
-  function easyDealsFillSelect(select, rows, placeholder, selectedValue) {
-    if (!select) return;
-    select.innerHTML = "";
-    const first = document.createElement("option"); first.value = ""; first.textContent = placeholder; select.appendChild(first);
-    rows.forEach(row => { const option = document.createElement("option"); option.value = row.value; option.textContent = row.label; select.appendChild(option); });
-    if (selectedValue && [...select.options].some(o => o.value === selectedValue)) select.value = selectedValue;
-  }
-  function easyDealsDistrictOptions(stateCode) {
-    return easyDealsDistricts.filter(d => !stateCode || String(d.state_code) === String(stateCode))
-      .sort((a,b) => a.name.localeCompare(b.name)).map(d => ({value:d.code,label:d.name}));
-  }
-  function easyDealsSetDistricts(stateSelect, districtSelect, selectedDistrict) {
-    const stateCode = stateSelect?.value || "";
-    easyDealsFillSelect(districtSelect, easyDealsDistrictOptions(stateCode), stateCode ? "Select district" : "Select state first", selectedDistrict);
-    if (districtSelect) districtSelect.disabled = !stateCode;
-  }
-  function easyDealsSyncSearchState(source, target) {
-    if (source && target && source !== target) target.value = source.value;
-  }
-  async function easyDealsLoadIndiaLocations() {
-    const stateResponse = await fetch(EASY_DEALS_LGD_API + "/states", {headers:{Accept:"application/json"}});
-    if (!stateResponse.ok) throw new Error("State directory unavailable (" + stateResponse.status + ")");
-    const stateJson = await stateResponse.json();
-    if (!stateJson.success || !Array.isArray(stateJson.data)) throw new Error("Invalid state directory response");
-    const districtResponse = await fetch(EASY_DEALS_LGD_API + "/districts", {headers:{Accept:"application/json"}});
-    if (!districtResponse.ok) throw new Error("District directory unavailable (" + districtResponse.status + ")");
-    const districtJson = await districtResponse.json();
-    if (!districtJson.success || !Array.isArray(districtJson.data)) throw new Error("Invalid district directory response");
-    easyDealsStates = stateJson.data;
-    easyDealsDistricts = districtJson.data;
-    const stateRows = easyDealsStates.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>({value:x.code,label:x.name}));
-    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState,easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter]
-      .forEach(el=>easyDealsFillSelect(el,stateRows,el?.id.includes("Filter")?"All India":"Select state / UT"));
-    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach((el)=>{
-      if (el) { const kerala=easyDealsStates.find(x=>x.name.toLowerCase()==="kerala"); if (kerala) el.value=kerala.code; }
+  // Easy Deals location directory: Kozhikode district only. Local-body names follow
+  // Kozhikode District Administration; area suggestions are common localities and
+  // users can always enter an unlisted area manually.
+  const easyDealsKozhikodeBodies = [["Corporation", "Kozhikode Corporation"], ["Municipality", "Mukkam Municipality"], ["Municipality", "Koduvally Municipality"], ["Municipality", "Koyilandy Municipality"], ["Municipality", "Feroke Municipality"], ["Municipality", "Ramanattukara Municipality"], ["Municipality", "Payyoli Municipality"], ["Municipality", "Vadakara Municipality"], ["Panchayat", "Azhiyur Panchayat"], ["Panchayat", "Chorode Panchayat"], ["Panchayat", "Eramala Panchayat"], ["Panchayat", "Onchiyam Panchayat"], ["Panchayat", "Chekkiad Panchayat"], ["Panchayat", "Edacherry Panchayat"], ["Panchayat", "Puramery Panchayat"], ["Panchayat", "Thuneri Panchayat"], ["Panchayat", "Valayam Panchayat"], ["Panchayat", "Vanimel Panchayat"], ["Panchayat", "Kunnummal Panchayat"], ["Panchayat", "Nadapuram Panchayat"], ["Panchayat", "Kayakkodi Panchayat"], ["Panchayat", "Kavilumpara Panchayat"], ["Panchayat", "Kuttaidy Panchayat"], ["Panchayat", "Maruthomkara Panchayat"], ["Panchayat", "Velom Panchayat"], ["Panchayat", "Narippatta Panchayat"], ["Panchayat", "Ayancherry Panchayat"], ["Panchayat", "Villiappally Panchayat"], ["Panchayat", "Maniyur Panchayat"], ["Panchayat", "Thiruvallur Panchayat"], ["Panchayat", "Thurayur Panchayat"], ["Panchayat", "Keezhariyur Panchayat"], ["Panchayat", "Thikkodi Panchayat"], ["Panchayat", "Meppayur Panchayat"], ["Panchayat", "Cheruvannur Panchayat"], ["Panchayat", "Nochad Panchayat"], ["Panchayat", "Changaroth Panchayat"], ["Panchayat", "Kayanna Panchayat"], ["Panchayat", "Koothali Panchayat"], ["Panchayat", "Perambra Panchayat"], ["Panchayat", "Chakkittappara Panchayat"], ["Panchayat", "Balusseri Panchayat"], ["Panchayat", "Naduvannur Panchayat"], ["Panchayat", "Atholi Panchayat"], ["Panchayat", "Ulliyeri Panchayat"], ["Panchayat", "Kottur Panchayat"], ["Panchayat", "Unnikulam Panchayat"], ["Panchayat", "Panangad Panchayat"], ["Panchayat", "Koorachundu Panchayat"], ["Panchayat", "Chemancherry Panchayat"], ["Panchayat", "Arikkulam Panchayat"], ["Panchayat", "Moodadi Panchayat"], ["Panchayat", "Changottukavu Panchayat"], ["Panchayat", "Kakkodi Panchayat"], ["Panchayat", "Chelannur Panchayat"], ["Panchayat", "Kakkur Panchayat"], ["Panchayat", "Nanminda Panchayat"], ["Panchayat", "Narikkuni Panchayat"], ["Panchayat", "Thalakulathur Panchayat"], ["Panchayat", "Thiruvambady Panchayat"], ["Panchayat", "Koodaranji Panchayat"], ["Panchayat", "Kizhakkoth Panchayat"], ["Panchayat", "Madavoor Panchayat"], ["Panchayat", "Puthuppady Panchayat"], ["Panchayat", "Thamarassery Panchayat"], ["Panchayat", "Omassery Panchayat"], ["Panchayat", "Kattippara Panchayat"], ["Panchayat", "Kodiyathur Panchayat"], ["Panchayat", "Kuruvattur Panchayat"], ["Panchayat", "Mavoor Panchayat"], ["Panchayat", "Karasseri Panchayat"], ["Panchayat", "Kunnamangalam Panchayat"], ["Panchayat", "Chathamangalam Panchayat"], ["Panchayat", "Kodencherry Panchayat"], ["Panchayat", "Peruvayal Panchayat"], ["Panchayat", "Perumanna Panchayat"], ["Panchayat", "Kadalundy Panchayat"], ["Panchayat", "Olavanna Panchayat"]];
+  const easyDealsKozhikodeAreas = {'Kozhikode Corporation': ['Elathur', 'Chettikulam', 'Eranhikkal', 'Puthur', 'Mokavur', 'Kunduparamba', 'Karuvissery', 'Malaparamba', 'Thadambattuthazham', 'Vengeri', 'Poolakkadavu', 'Paroppadi', 'Civil Station', 'Chevarambalam', 'Vellimadukunnu', 'Moozhikkal', 'Chelavoor', 'Mayanad', 'Medical College South', 'Medical College', 'Chevayur', 'Kovoor', 'Nellikkode', 'Kudilthodu', 'Kottooli', 'Parayancheri', 'Puthiyara', 'Kuthiravattom', 'Pottammal', 'Kommeri', 'Kuttiyil Thazham', 'Pokkunnu', 'Kinassery', 'Mankavu', 'Aychavattam', 'Kallai', 'Panniyankara', 'Meenchanda', 'Thiruvannur', 'Areekad North', 'Areekad', 'Nallalam', 'Kolathara', 'Kundayithode', 'Cheruvannur East', 'Cheruvannur West', 'Beypur Port', 'Beypur', 'Maradu', 'Naduvattam', 'Punchappadam', 'Arakkinar', 'Mathottam', 'Kappakkal', 'Payyanakkal', 'Chakkumkadavu', 'Mukhadhar', 'Kuttichira', 'Chalappuram', 'Palayam', 'Valiyangadi', 'Moonnalingal', 'Thiruthiyad', 'Eranhippalam', 'Nadakkavu', 'Vellayil', 'Thoppayil', 'Chakkarothukulam', 'Karaparamba', 'East Hill', 'AthaniKkal', 'Westhill', 'Edakkad', 'Puthiyangadi', 'Puthiyappa'], 'Mukkam Municipality': ['Mukkam', 'Manassery', 'Mampatta', 'Kallur', 'Neeleswaram', 'Thazhecode', 'Kodiyathur Road'], 'Koduvally Municipality': ['Koduvally', 'Vavad', 'Kizhakkoth', 'Thamarassery Road'], 'Koyilandy Municipality': ['Koyilandy', 'Kollam', 'Viyyur', 'Moodadi Road'], 'Feroke Municipality': ['Feroke', 'Feroke Petta', 'Karuvanthuruthy', 'Chungam', 'Farook College'], 'Ramanattukara Municipality': ['Ramanattukara', 'Azhinjilam', 'Puthiyara', 'Chungam'], 'Payyoli Municipality': ['Payyoli', 'Iringal', 'Kottakkal', 'Velliyamkallu'], 'Vadakara Municipality': ['Vadakara', 'Nut Street', 'Chorode Road', 'Muttungal'], 'Azhiyur Panchayat': ['Poozhithala','Chungam North','Karuvayal','Railway Station','Kottamala','Manankara','Koroth Road','Athanikkal','Chirayil Peedika','Panada','Kallamala','Kolarad Theru','Mukkali Town','Chombal Harbour','Karappakkunnu','Avikkara','Kunhippalli','Andicompany','Chungam South','Ancham Peedika'], 'Mavoor Panchayat': ['Malapram','Valayannur','Cheruppa','Kuttikkadavu','Thengilakadavu','Mecherikkunnu','Kanniparamba','Palliyol','Aduvad','Kaniyath','Thathoor Poyil','Mavoor South','Mavoor North','Parammal East','Parammal West','Kalpalli','Ayamkulam','Urkadavu','Manakkad'], 'Chathamangalam Panchayat': ['Chathamangalam', 'Poolakkode', 'NIT Calicut', 'Kattangal', 'Pazhur'], 'Perumanna Panchayat': ['Perumanna', 'Pantheerankavu', 'Peringolam', 'Kuttikkattoor'], 'Peruvayal Panchayat': ['Peruvayal', 'Cherukulathur', 'Mundikkalthazham', 'Olavanna Road'], 'Olavanna Panchayat': ['Olavanna', 'Pantheerankavu', 'Kallai Road', 'Mankavu'], 'Kadalundi Panchayat': ['Kadalundi', 'Kadalundi Nagaram', 'Mannur'], 'Kunnamangalam Panchayat': ['Kunnamangalam', 'Karanthur', 'Choolamvayal', 'Kuttikkattoor'], 'Kuruvattur Panchayat': ['Kuruvattur', 'Pavangad', 'Kakkodi Road'], 'Chelannur Panchayat': ['Chelannur', 'Azhinjilam', 'Kakkodi Road'], 'Thalakulathur Panchayat': ['Thalakulathur', 'Kakkur', 'Kolathur'], 'Kakkodi Panchayat': ['Kakkodi', 'Makkada', 'Thadambattuthazham'], 'Kakkur Panchayat': ['Kakkur', 'Kakkur Town'], 'Narikkuni Panchayat': ['Narikkuni', 'Parannur', 'Pannikkottur'], 'Balussery Panchayat': ['Balussery', 'Koorachundu Road', 'Poonoor'], 'Naduvannur Panchayat': ['Naduvannur', 'Kottur Road', 'Viyyur'], 'Panangad Panchayat': ['Panangad', 'Balussery Road'], 'Koodaranji Panchayat': ['Koodaranji', 'Kakkadampoyil Road'], 'Thiruvambady Panchayat': ['Thiruvambady', 'Anakkampoyil', 'Pulloorampara'], 'Kodiyathur Panchayat': ['Kodiyathur', 'Cheruvadi', 'Kozhakkottur'], 'Karasseri Panchayat': ['Karasseri', 'Anayamkunnu', 'Thiruvambady Road']};
+
+
+  function easyDealsMakeSearchable(select, listId, placeholder, optionsProvider, onSelect, allowFreeText=false) {
+    if (!select || select.dataset.searchableReady === "1") return null;
+    select.dataset.searchableReady = "1";
+    const wrap=document.createElement("div"); wrap.className="easydeals-searchable-wrap";
+    const control=document.createElement("div"); control.className="easydeals-searchable-control";
+    const input=document.createElement("input"); input.type="text";
+    input.className="easydeals-searchable-input"; input.placeholder=placeholder; input.setAttribute("aria-label",placeholder);
+    input.setAttribute("autocomplete","off"); input.setAttribute("role","combobox");
+    input.setAttribute("aria-expanded","false"); input.setAttribute("aria-autocomplete","list");
+    const arrow=document.createElement("button"); arrow.type="button";
+    arrow.className="easydeals-searchable-arrow"; arrow.textContent="▾";
+    arrow.setAttribute("aria-label","Show dropdown options");
+    const menu=document.createElement("div"); menu.className="easydeals-searchable-menu";
+    menu.id=listId; menu.setAttribute("role","listbox");
+    control.append(input,arrow); wrap.append(control,menu);
+    select.parentNode.insertBefore(wrap,select);
+    select.classList.add("easydeals-native-location-select");
+    let visibleItems=[], activeIndex=-1, committedValue="";
+    const selectedOption=()=>Array.from(select.options||[]).find(o=>o.value===select.value);
+    const close=()=>{menu.classList.remove("open");input.setAttribute("aria-expanded","false");activeIndex=-1;};
+    const open=()=>{render();menu.classList.add("open");input.setAttribute("aria-expanded","true");};
+    const commit=(item)=>{
+      if(!item)return;
+      select.value=item.value;
+      committedValue=item.value;
+      input.value=item.label;
+      if(onSelect)onSelect(item.value,item.label,item.value!=="__other__");
+      select.dispatchEvent(new Event("change",{bubbles:true}));
+      close();
+    };
+    const render=()=>{
+      const q=input.value.trim().toLocaleLowerCase();
+      const all=(optionsProvider?.()||[]).filter(x=>x && x.value);
+      visibleItems=all.filter(x=>!q || x.label.toLocaleLowerCase().includes(q) || x.value.toLocaleLowerCase().includes(q));
+      menu.innerHTML="";
+      if(!visibleItems.length){
+        const empty=document.createElement("div");empty.className="easydeals-searchable-empty";
+        empty.textContent=allowFreeText && q ? "No match — press Enter to use this text" : "No matching options";
+        menu.appendChild(empty);return;
+      }
+      visibleItems.forEach((item,index)=>{
+        const b=document.createElement("button");b.type="button";b.className="easydeals-searchable-option";
+        b.setAttribute("role","option");b.textContent=item.label;
+        b.addEventListener("mousedown",e=>e.preventDefault());
+        b.addEventListener("click",()=>commit(item));
+        menu.appendChild(b);
+      });
+    };
+    const refresh=()=>{
+      const chosen=selectedOption();
+      if(chosen && chosen.value && chosen.value!=="__other__"){input.value=chosen.textContent;committedValue=chosen.value;}
+      else if(!chosen || !chosen.value){input.value="";committedValue="";}
+      if(menu.classList.contains("open"))render();
+    };
+    const chooseTyped=()=>{
+      const raw=input.value.trim();
+      const all=(optionsProvider?.()||[]);
+      const match=all.find(x=>x.label.toLocaleLowerCase()===raw.toLocaleLowerCase() || x.value.toLocaleLowerCase()===raw.toLocaleLowerCase());
+      if(match){commit(match);return true;}
+      if(allowFreeText && raw){
+        const other=Array.from(select.options||[]).find(o=>o.value==="__other__");
+        if(other){commit({value:"__other__",label:"Other — "+raw});if(onSelect)onSelect("__other__",raw,false);return true;}
+      }
+      return false;
+    };
+    input.addEventListener("focus",open);
+    input.addEventListener("click",open);
+    input.addEventListener("input",()=>{open();render();});
+    arrow.addEventListener("click",()=>{if(menu.classList.contains("open"))close();else{input.focus();open();}});
+    input.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"){e.preventDefault();open();activeIndex=Math.min(activeIndex+1,visibleItems.length-1);}
+      else if(e.key==="Escape"){close();}
+      else if(e.key==="Enter"){e.preventDefault();if(menu.classList.contains("open")&&visibleItems.length===1)commit(visibleItems[0]);else if(!chooseTyped())render();}
     });
-    easyDealsSetDistricts(easyDealsLocationFields.sellState,easyDealsLocationFields.sellDistrict);
-    easyDealsSetDistricts(easyDealsLocationFields.buyState,easyDealsLocationFields.buyDistrict);
-    // Default to Kerala in the forms; search remains All India.
-    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach(el=>el?.dispatchEvent(new Event("change")));
-    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState].forEach(el=>el?.addEventListener("change",()=>easyDealsSetDistricts(el,el.id==="sellState"?easyDealsLocationFields.sellDistrict:easyDealsLocationFields.buyDistrict)));
-    const statePairs=[[easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter],[easyDealsLocationFields.stateFilter,easyDealsLocationFields.homeStateFilter]];
-    statePairs.forEach(([source,target])=>source?.addEventListener("change",()=>{
-      easyDealsSyncSearchState(source,target);
-      const districtTarget=source.id==="homeStateFilter"?easyDealsLocationFields.homeDistrictFilter:easyDealsLocationFields.districtFilter;
-      const pairedDistrict=source.id==="homeStateFilter"?easyDealsLocationFields.districtFilter:easyDealsLocationFields.homeDistrictFilter;
-      easyDealsSetDistricts(source,districtTarget); easyDealsSetDistricts(target,pairedDistrict);
-      if (pairedDistrict) pairedDistrict.value="";
-      window.applyCombinedPropertyFilters?.();
-    }));
-    const initialState = easyDealsStates.find(x=>x.name.toLowerCase()==="kerala");
-    if (initialState) {
-      [easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter].forEach(el=>{if(el)el.value="";});
-    }
+    document.addEventListener("click",e=>{if(!wrap.contains(e.target))close();});
+    select.addEventListener("change",refresh);
+    refresh();
+    return {input,refresh,choose:chooseTyped,render};
   }
-  easyDealsLoadIndiaLocations().catch(error=>{
-    console.error("Easy Deals location directory:",error);
-    [easyDealsLocationFields.sellState,easyDealsLocationFields.buyState,easyDealsLocationFields.homeStateFilter,easyDealsLocationFields.stateFilter]
-      .forEach(el=>{if(el){el.innerHTML='<option value="">Location list unavailable — refresh to retry</option>'; }});
-  });
+
+  const easyDealsBodyTypes = ["Corporation","Municipality","Panchayat"];
+  function easyDealsTypeLabel(type) { return type === "Panchayat" ? "Grama Panchayat" : type; }
+  function easyDealsPopulateType(select, includeAll=false) {
+    if (!select) return;
+    select.innerHTML="";
+    const first=document.createElement("option"); first.value=""; first.textContent=includeAll?"All Types":"Select"; select.appendChild(first);
+    easyDealsBodyTypes.forEach(type=>{const o=document.createElement("option");o.value=type;o.textContent=easyDealsTypeLabel(type);select.appendChild(o);});
+  }
+  function easyDealsPopulateBody(select, includeAll=false, selectedType="") {
+    if (!select) return;
+    const prior=select.value;
+    select.innerHTML="";
+    const first=document.createElement("option"); first.value=""; first.textContent=includeAll?"All Local Bodies":"Select Local Body"; select.appendChild(first);
+    easyDealsKozhikodeBodies.filter(([type])=>easyDealsBodyTypes.includes(type) && (!selectedType || type===selectedType)).forEach(([type,name])=>{
+      const o=document.createElement("option");o.value=name;o.textContent=name;select.appendChild(o);
+    });
+    if (prior && Array.from(select.options).some(o=>o.value===prior)) select.value=prior;
+  }
+  function easyDealsJoinLocation(body, area) { return [body,area].map(v=>String(v||"").trim()).filter(Boolean).join(" — "); }
+  function easyDealsBindLocationForm(prefix, hiddenId) {
+    const body=document.getElementById(prefix+"LocalBody");
+    const bodyType=document.getElementById(prefix+"LocalBodyType");
+    const area=document.getElementById(prefix+"AreaSelect");
+    const hidden=document.getElementById(hiddenId);
+    if (!body || !bodyType || !area || !hidden) return;
+    easyDealsPopulateType(bodyType);
+    easyDealsPopulateBody(body,false,"");
+    const typeSearch=easyDealsMakeSearchable(bodyType,prefix+"LocalBodyTypeSuggestions","Select",()=>Array.from(bodyType.options).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+    const bodySearch=easyDealsMakeSearchable(body,prefix+"LocalBodySuggestions","Type to search",()=>Array.from(body.options).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+    const sync=()=>{ hidden.value=easyDealsJoinLocation(body.value,area.value); };
+    bodyType.addEventListener("change",()=>{
+      easyDealsPopulateBody(body,false,bodyType.value);
+      if(bodySearch)bodySearch.refresh();
+      area.value="";
+      sync();
+    });
+    body.addEventListener("change",sync);
+    area.addEventListener("input",sync);
+    area.addEventListener("change",sync);
+  }
+  easyDealsBindLocationForm("sell","location");
+  easyDealsBindLocationForm("buy","needLocation");
+
+  const homeBodyType=document.getElementById("homeLocalBodyTypeFilter"), filterBodyType=document.getElementById("localBodyTypeFilter");
+  easyDealsPopulateType(homeBodyType,true); easyDealsPopulateType(filterBodyType,true);
+  const homeBody=document.getElementById("homeLocalBodyFilter"), homeArea=document.getElementById("homeLocationFilter");
+  const bodyFilter=document.getElementById("localBodyFilter"), areaFilter=document.getElementById("areaFilter");
+  easyDealsPopulateBody(homeBody,true); easyDealsPopulateBody(bodyFilter,true);
+  const homeTypeSearch=easyDealsMakeSearchable(homeBodyType,"homeBodyTypeSuggestions","Select",()=>Array.from(homeBodyType?.options||[]).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+  const filterTypeSearch=easyDealsMakeSearchable(filterBodyType,"propertyBodyTypeSuggestions","Select",()=>Array.from(filterBodyType?.options||[]).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+  const homeBodySearch=easyDealsMakeSearchable(homeBody,"homeLocalBodySuggestions","Type to search",()=>Array.from(homeBody?.options||[]).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+  const bodyFilterSearch=easyDealsMakeSearchable(bodyFilter,"propertyLocalBodySuggestions","Type to search",()=>Array.from(bodyFilter?.options||[]).filter(o=>o.value).map(o=>({value:o.value,label:o.textContent})));
+  homeBodyType?.addEventListener("change",()=>{easyDealsPopulateBody(homeBody,true,homeBodyType.value);if(homeBodySearch)homeBodySearch.refresh();window.applyCombinedPropertyFilters?.();});
+  filterBodyType?.addEventListener("change",()=>{easyDealsPopulateBody(bodyFilter,true,filterBodyType.value);if(bodyFilterSearch)bodyFilterSearch.refresh();window.applyCombinedPropertyFilters?.();});
+  homeBody?.addEventListener("change",()=>{const t=easyDealsKozhikodeBodies.find(x=>x[1]===homeBody.value)?.[0]||"";if(homeBodyType)homeBodyType.value=t;if(filterBodyType)filterBodyType.value=t;if(bodyFilter)bodyFilter.value=homeBody.value;window.applyCombinedPropertyFilters?.();});
+  bodyFilter?.addEventListener("change",()=>{const t=easyDealsKozhikodeBodies.find(x=>x[1]===bodyFilter.value)?.[0]||"";if(filterBodyType)filterBodyType.value=t;if(homeBodyType)homeBodyType.value=t;if(homeBody)homeBody.value=bodyFilter.value;window.applyCombinedPropertyFilters?.();});
+  [homeArea,areaFilter].forEach((el,index)=>el?.addEventListener("input",()=>{
+    const other=index===0?areaFilter:homeArea;
+    if(other && other.value!==el.value) other.value=el.value;
+    window.applyCombinedPropertyFilters?.();
+  }));
+
+  // Fixed district metadata for every listing and buyer lead in this version.
+  ["sellState","buyState","homeStateFilter","stateFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="Kerala";});
+  ["sellDistrict","buyDistrict","homeDistrictFilter","districtFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="Kozhikode";});
 
   const photoInput = document.getElementById("photos");
   let selectedFiles = [];
@@ -2790,12 +2946,13 @@ statusBox.textContent = "പരസ്യം സമർപ്പിക്കുന
     const phone = document.getElementById("phone").value.trim();
     const rawType = document.getElementById("type").value.trim();
     const location = document.getElementById("location").value.trim();
+    if (!location || location.endsWith(" —")) throw new Error("ദയവായി Local Body തിരഞ്ഞെടുക്കുകയും Area / Locality നൽകുകയും ചെയ്യുക.");
     const country = document.getElementById("sellCountry").value;
     const stateSelect = document.getElementById("sellState");
     const districtSelect = document.getElementById("sellDistrict");
-    const state = stateSelect.selectedOptions[0]?.textContent || "";
-    const district = districtSelect.selectedOptions[0]?.textContent || "";
-    if (!stateSelect.value || !districtSelect.value) throw new Error("Please select State and District.");
+    const state = stateSelect.value || "Kerala";
+    const district = districtSelect.value || "Kozhikode";
+    if (district !== "Kozhikode") throw new Error("District must be Kozhikode.");
     const area = document.getElementById("area").value.trim();
     const priceText = document.getElementById("price").value.trim();
     const details = document.getElementById("details").value.trim();
@@ -2959,11 +3116,12 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
     const buyerPhone = document.getElementById("buyerPhone").value.trim();
     const needType = document.getElementById("needType").value.trim();
     const needLocation = document.getElementById("needLocation").value.trim();
+    if (!needLocation || needLocation.endsWith(" —")) throw new Error("ദയവായി Local Body തിരഞ്ഞെടുക്കുകയും Area / Locality നൽകുകയും ചെയ്യുക.");
     const country = document.getElementById("buyCountry").value;
     const buyStateSelect = document.getElementById("buyState");
     const buyDistrictSelect = document.getElementById("buyDistrict");
-    const state = buyStateSelect.selectedOptions[0]?.textContent || "";
-    const district = buyDistrictSelect.selectedOptions[0]?.textContent || "";
+    const state = buyStateSelect.value || "Kerala";
+    const district = buyDistrictSelect.value || "Kozhikode";
     const budget = document.getElementById("budget").value.trim();
     const needArea = document.getElementById("needArea").value.trim();
     const needDetails = document.getElementById("needDetails").value.trim();
@@ -4113,13 +4271,16 @@ async function loadPropertyListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,category,description,location,country,state,district,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
     container.textContent = "പരസ്യങ്ങൾ ലഭ്യമല്ല: " + error.message;
     return;
   }
+
+  // Privacy: public listing cards never fetch seller phone numbers.
+  // Seller contact details are loaded only inside the authenticated Admin dashboard.
 
   if (!data || data.length === 0) {
     container.innerHTML = "";
@@ -4218,9 +4379,28 @@ async function loadPropertyListings() {
     const contactButton = document.createElement("button");
     contactButton.type = "button";
     contactButton.className = "premium-whatsapp-button";
-    contactButton.innerHTML = '<span aria-hidden="true" style="display:inline-block;margin-right:5px;font-size:15px;vertical-align:-1px">💬</span>Chat';
-    contactButton.setAttribute("aria-label", "Chat privately with the seller about this property");
-    contactButton.addEventListener("click", () => window.openEasyDealsChatForProperty(item));
+    contactButton.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 2.7A13.1 13.1 0 0 0 4.7 22.4L3 29l6.8-1.8A13.2 13.2 0 1 0 16 2.7Zm0 23.8c-2 0-4-.5-5.7-1.6l-.4-.2-4 .0 1.1-3.8-.3-.4A10.4 10.4 0 1 1 16 26.5Zm5.7-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.3-.6c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a12.4 12.4 0 0 0 4.8 4.2c.7.3 1.2.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4Z"/></svg><span>WhatsApp</span>';
+    contactButton.setAttribute("aria-label", "Send property enquiry to Easy Deals admin on WhatsApp");
+    contactButton.addEventListener("click", () => {
+      const adminWhatsAppNumber = "917289985855";
+      const pageUrl = window.location.href.split("#")[0];
+      const locationText = [item.location, item.district, item.state, item.country].filter(Boolean).join(", ");
+      const message = [
+        "Hello Easy Deals Admin, I am interested in this property.",
+        "Property: " + (item.title || "Not provided"),
+        "Property Type: " + (item.category || "Not provided"),
+        "Location: " + (locationText || "Not provided"),
+        "Area / Size: " + (item.area || "Not provided"),
+        "Expected Price: " + (item.price != null && item.price !== "" ? "₹ " + item.price : "Not provided"),
+        "Seller Name: " + (item.seller || "Not provided"),
+        "Seller Phone: Not available",
+        "Additional Details: " + (item.description || "Not provided"),
+        "Listing ID: " + (item.id || "Not provided"),
+        "Easy Deals Website: " + pageUrl
+      ].join("\n");
+      const whatsappUrl = "https://wa.me/" + adminWhatsAppNumber + "?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
 
     const detailsButton = document.createElement("button");
     detailsButton.type = "button";
@@ -4272,6 +4452,9 @@ const stateFilter = document.getElementById("stateFilter");
 const homeCategoryFilter = document.getElementById("homeCategoryFilter");
 const homeDistrictFilter = document.getElementById("homeDistrictFilter");
 const homeLocationFilter = document.getElementById("homeLocationFilter");
+const homeLocalBodyFilter = document.getElementById("homeLocalBodyFilter");
+const localBodyFilter = document.getElementById("localBodyFilter");
+const areaFilter = document.getElementById("areaFilter");
 const homeMinPriceFilter = document.getElementById("homeMinPriceFilter");
 const homeMaxPriceFilter = document.getElementById("homeMaxPriceFilter");
 const homeSizeFilter = document.getElementById("homeSizeFilter");
@@ -4390,7 +4573,9 @@ function applyCombinedPropertyFilters() {
   const category = homeCategoryFilter?.value || categoryFilter?.value || "";
   const district = homeDistrictFilter?.selectedOptions[0]?.textContent && homeDistrictFilter.value ? homeDistrictFilter.selectedOptions[0].textContent : (districtFilter?.selectedOptions[0]?.textContent && districtFilter.value ? districtFilter.selectedOptions[0].textContent : "");
   const state = homeStateFilter?.selectedOptions[0]?.textContent && homeStateFilter.value ? homeStateFilter.selectedOptions[0].textContent : (stateFilter?.selectedOptions[0]?.textContent && stateFilter.value ? stateFilter.selectedOptions[0].textContent : "");
-  const location = stage15Normalize(homeLocationFilter?.value || searchBox?.value || "");
+  const selectedBody = homeLocalBodyFilter?.value || localBodyFilter?.value || "";
+  const selectedArea = (homeLocationFilter?.value && homeLocationFilter.value !== "__other__" ? homeLocationFilter.value : "") || (areaFilter?.value && areaFilter.value !== "__other__" ? areaFilter.value : "");
+  const location = stage15Normalize(selectedArea || searchBox?.value || "");
   const term = stage15Normalize(searchBox?.value || homeLocationFilter?.value || "");
   const min = homeMinPriceFilter?.value ? Number(homeMinPriceFilter.value) : null;
   const max = homeMaxPriceFilter?.value ? Number(homeMaxPriceFilter.value) : null;
@@ -4402,6 +4587,7 @@ function applyCombinedPropertyFilters() {
     const fullText = stage15Normalize(card.textContent || "");
     const locationText = stage15Normalize(card.dataset.location || "");
     const categoryOK = stage15CategoryMatches(card, category);
+    const bodyOK = !selectedBody || locationText.includes(stage15Normalize(selectedBody)) || fullText.includes(stage15Normalize(selectedBody));
     const districtOK = !district || locationText.includes(stage15Normalize(district)) || fullText.includes(stage15Normalize(district));
     const stateOK = !state || locationText.includes(stage15Normalize(state)) || fullText.includes(stage15Normalize(state));
     const locationOK = !location || locationText.includes(location) || fullText.includes(location);
@@ -4418,9 +4604,9 @@ function applyCombinedPropertyFilters() {
       const maxArea = sizeParts[3] === "inf" ? Infinity : Number(sizeParts[3]);
       sizeOK = area.value >= minArea && (maxArea === Infinity ? true : area.value <= maxArea);
     }
-    const matches = categoryOK && districtOK && stateOK && locationOK && termOK && priceOK && sizeOK;
-    card.hidden = !matches;
-    if (matches) visibleCount++;
+    const visible = categoryOK && districtOK && stateOK && bodyOK && locationOK && termOK && priceOK && sizeOK;
+    card.hidden = !visible;
+    if (visible) visibleCount++;
   });
 
   // Empty results belong immediately below the search controls, never after
@@ -4454,6 +4640,7 @@ function stage15HandleFilterChange(source, paired) {
   el.addEventListener("input", () => stage15HandleFilterChange(el, paired));
   el.addEventListener("change", () => stage15HandleFilterChange(el, paired));
 });
+[homeLocalBodyFilter, localBodyFilter, areaFilter].forEach(el => el?.addEventListener("change", applyCombinedPropertyFilters));
 [homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter].forEach(el => {
   el?.addEventListener("change", applyCombinedPropertyFilters);
 });
@@ -4462,7 +4649,7 @@ document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventLis
   const selectedCategory = btn.dataset.homeCategory || "";
   if (!selectedCategory) {
     [homeCategoryFilter, categoryFilter, homeDistrictFilter, districtFilter, homeStateFilter, stateFilter,
-     homeLocationFilter, searchBox, homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter]
+     homeLocationFilter, searchBox, homeLocalBodyFilter, localBodyFilter, areaFilter, homeMinPriceFilter, homeMaxPriceFilter, homeSizeFilter]
       .forEach(field => { if (field) field.value = ""; });
   } else {
     if (homeCategoryFilter) homeCategoryFilter.value = selectedCategory;
@@ -4706,7 +4893,20 @@ async function loadAdminListings() {
     return;
   }
 
-  rows.forEach(item => {
+  const searchInput = document.getElementById("adminPropertySearch");
+  const searchTerm = (searchInput?.value || "").trim().toLocaleLowerCase();
+  const filteredRows = !searchTerm ? rows : rows.filter(item => {
+    const haystack = [item.id, item.seller, item.phone].map(value => String(value || "").toLocaleLowerCase());
+    return haystack.some(value => value.includes(searchTerm));
+  });
+  const searchCount = document.getElementById("adminSearchCount");
+  if (searchCount) searchCount.textContent = searchTerm ? `${filteredRows.length} matching listing(s)` : `${rows.length} listing(s) available`;
+  if (searchTerm && !filteredRows.length) {
+    adminListings.textContent = "No matching property found.";
+    return;
+  }
+
+  filteredRows.forEach(item => {
     const card = document.createElement("article");
     card.className = "admin-card";
 
@@ -4718,6 +4918,11 @@ async function loadAdminListings() {
     meta.className = "admin-meta";
     meta.textContent = `സ്ഥലം: ${item.location || "—"} · വിഭാഗം: ${item.category || "—"} · വില: ${item.price ?? "നൽകിയിട്ടില്ല"} · Status: ${item.status || "—"}`;
     card.appendChild(meta);
+
+    const listingId = document.createElement("p");
+    listingId.className = "admin-meta";
+    listingId.textContent = `Listing ID: ${item.id || "—"}`;
+    card.appendChild(listingId);
 
     const contact = document.createElement("p");
     contact.className = "admin-meta";
@@ -4900,6 +5105,15 @@ async function updateReportStatus(reportId, status) {
 }
 
 document.getElementById("adminRefresh")?.addEventListener("click", refreshAdminPanel);
+document.getElementById("adminPropertySearchButton")?.addEventListener("click", loadAdminListings);
+document.getElementById("adminPropertySearch")?.addEventListener("keydown", event => {
+  if (event.key === "Enter") loadAdminListings();
+});
+document.getElementById("adminPropertySearchClear")?.addEventListener("click", () => {
+  const input = document.getElementById("adminPropertySearch");
+  if (input) input.value = "";
+  loadAdminListings();
+});
 
 const myListingsSection = document.getElementById("myListings");
 const myListingsLink = document.querySelector('a[href="#myListings"]');
@@ -5825,6 +6039,29 @@ header .nav {
     box-shadow: 0 9px 22px rgba(0, 45, 110, .18) !important;
   }
 }
+</style>
+
+
+
+<!-- Easy Deals FINAL: Local Body searchable placeholder = Type to search; Area text placeholder = Type your area. Applies to Sell, Buy, Home Search, Properties Filter on desktop and mobile. -->
+<!-- Easy Deals: explicit mobile + desktop location-field consistency -->
+<style id="easyDealsLocationConsistencyFinal">
+  /* Area is always a plain text field; never render suggestion UI for it. */
+  #sellAreaSelect, #buyAreaSelect, #homeLocationFilter, #areaFilter {
+    display:block !important; width:100% !important; min-width:0 !important;
+    box-sizing:border-box !important; background:#fff !important;
+    -webkit-appearance:none; appearance:none;
+  }
+  @media (max-width: 640px) {
+    #sellAreaSelect, #buyAreaSelect, #homeLocationFilter, #areaFilter {
+      font-size:16px !important; min-height:44px !important;
+      padding:10px 12px !important;
+    }
+    #sellLocalBodyType, #buyLocalBodyType, #sellLocalBody, #buyLocalBody,
+    #homeLocalBodyTypeFilter, #localBodyTypeFilter, #homeLocalBodyFilter, #localBodyFilter {
+      width:100% !important; min-width:0 !important; box-sizing:border-box !important;
+    }
+  }
 </style>
 
 </body>
