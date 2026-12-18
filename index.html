@@ -3541,6 +3541,11 @@ window.showMessage = showMessage;
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") accountPanel.classList.remove("account-modal-open");
   });
+  // Prevent the signed-out auth event from briefly opening the signup form
+  // while the Logout action is closing the account modal.
+  let logoutInProgress = false;
+  let logoutSuppressTimer = null;
+
   function updateAccount(user) {
     window.easyDealsCurrentUser = user || null;
     if (user) {
@@ -3560,7 +3565,11 @@ window.showMessage = showMessage;
       document.getElementById("edOpenChats").hidden = true;
       document.getElementById("edChatListPanel").hidden = true;
       document.getElementById("edOpenChats").setAttribute("aria-expanded", "false");
-      showSignupView();
+      if (logoutInProgress) {
+        hideAllAccountForms();
+      } else {
+        showSignupView();
+      }
     }
   }
 
@@ -3671,9 +3680,13 @@ window.showMessage = showMessage;
 
   document.getElementById("edLogout").addEventListener("click", async function() {
     this.disabled = true;
+    logoutInProgress = true;
+    if (logoutSuppressTimer) window.clearTimeout(logoutSuppressTimer);
+
     const { error } = await db.auth.signOut();
 
     if (error) {
+      logoutInProgress = false;
       showMessage("Logout Error: " + error.message);
       this.disabled = false;
       return;
@@ -3682,11 +3695,14 @@ window.showMessage = showMessage;
     updateAccount(null);
     showMessage("");
 
-    // Close the account modal after signing out.
-    window.setTimeout(() => {
-      closeAccountPanel();
-      this.disabled = false;
-    }, 1200);
+    // Close immediately; keep signup suppressed briefly in case the
+    // Supabase SIGNED_OUT event is delivered just after signOut resolves.
+    closeAccountPanel();
+    this.disabled = false;
+    logoutSuppressTimer = window.setTimeout(() => {
+      logoutInProgress = false;
+      logoutSuppressTimer = null;
+    }, 2000);
   });
 
   db.auth.getSession().then(async ({ data, error }) => {
@@ -3718,6 +3734,13 @@ window.showMessage = showMessage;
 
   db.auth.onAuthStateChange((event, session) => {
     if (emailConfirmedRedirect && !manualLoginStarted) return;
+    if (event === "SIGNED_OUT" && logoutInProgress && logoutSuppressTimer) {
+      window.clearTimeout(logoutSuppressTimer);
+      logoutSuppressTimer = window.setTimeout(() => {
+        logoutInProgress = false;
+        logoutSuppressTimer = null;
+      }, 2000);
+    }
     updateAccount(session?.user || null);
     if (event === "PASSWORD_RECOVERY" || (recoveryRedirect && session?.user)) {
       showPasswordRecoveryForm();
@@ -5787,12 +5810,19 @@ header {
   $('edStartGoogle').addEventListener('click',async function(){
     this.disabled=true; message('Opening Google sign-in...');
     try{
+      // Mark the upcoming OAuth round-trip so the Android/PWA Back guard
+      // can ignore a history event caused by returning from Google sign-in.
+      try { sessionStorage.setItem('easyDealsGoogleOAuthPending', '1'); } catch (_) {}
       const {error}=await window.db.auth.signInWithOAuth({
         provider:'google',
         options:{redirectTo:window.location.origin + window.location.pathname}
       });
       if(error) throw error;
-    }catch(error){message('Google sign-in is not configured yet: '+(error.message||'Please try again.'));this.disabled=false;}
+    }catch(error){
+      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
+      message('Google sign-in is not configured yet: '+(error.message||'Please try again.'));
+      this.disabled=false;
+    }
   });
   document.querySelectorAll('[data-ed-auth-back]').forEach(button=>button.addEventListener('click',showWelcome));
   $('edSendPhoneOtp').addEventListener('click',async function(){
@@ -5868,6 +5898,22 @@ header {
   let toast;
   let toastTimer;
 
+  // Google OAuth can return through browser history. Ignore one such
+  // history event shortly after the OAuth redirect, rather than treating
+  // it as the user's first physical Back press.
+  let ignoreOAuthReturnPopstate = false;
+  let oauthReturnTimer = null;
+  try {
+    ignoreOAuthReturnPopstate =
+      sessionStorage.getItem('easyDealsGoogleOAuthPending') === '1';
+  } catch (_) {}
+  if (ignoreOAuthReturnPopstate) {
+    oauthReturnTimer = setTimeout(() => {
+      ignoreOAuthReturnPopstate = false;
+      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
+    }, 8000);
+  }
+
   function showExitToast() {
     if (!toast) {
       toast = document.createElement('div');
@@ -5914,6 +5960,16 @@ header {
   restoreExitGuard();
 
   window.addEventListener('popstate', () => {
+    if (ignoreOAuthReturnPopstate) {
+      ignoreOAuthReturnPopstate = false;
+      clearTimeout(oauthReturnTimer);
+      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
+      exitArmed = false;
+      lastBackPressAt = 0;
+      restoreExitGuard();
+      return;
+    }
+
     const now = Date.now();
     if (exitArmed && now - lastBackPressAt <= EXIT_CONFIRM_WINDOW_MS) {
       // Do not restore the guard: allow Android/Chrome to leave the standalone app.
