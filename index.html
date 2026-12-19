@@ -2003,7 +2003,7 @@ button:not(#installAppBtn), .btn, nav a {
     grid-template-columns:repeat(4,minmax(0,1fr)) !important;
     grid-template-areas:
       "home sell buy contact"
-      "mine login chats install" !important;
+      "mine login install install" !important;
     gap:7px !important;
     align-items:stretch !important;
     margin:0 !important;
@@ -2090,7 +2090,7 @@ button:not(#installAppBtn), .btn, nav a {
   }
   header .nav > nav > a:active,
   header .nav > nav > button:active { transform:scale(.97) !important; }
-  header .nav > nav > button#edOpenChats[hidden] { display:none !important; }
+  header .nav > nav > button#edOpenChats { display:none !important; }
   html { scroll-padding-top:150px !important; }
   #home,#sell,#buy,#contact,#myListings,#account,#adminPanel { scroll-margin-top:150px !important; }
 
@@ -2287,12 +2287,12 @@ button:not(#installAppBtn), .btn, nav a {
     <a class="brand" href="#home">EASY <span>DEALS</span></a>
     <nav aria-label="Main navigation">
      <a href="#account" class="login-nav">Login / Logout</a>
-<a href="#sell">Sell</a>
+<a href="#sell">Sell / Rent</a>
 <a href="#buy">Buy</a>
 <a href="#contact">Contact</a>
 
 <a href="#myListings">My Ads</a>
-      <button type="button" id="edOpenChats" hidden aria-expanded="false" aria-controls="edChatListPanel">My Chats <span id="edNotificationBadge" hidden>0</span></button>
+      <button type="button" id="edOpenChats" hidden aria-expanded="false" aria-controls="edChatListPanel" aria-label="Chat unavailable">My Chats <span id="edNotificationBadge" hidden>0</span></button>
       <button type="button" id="installAppBtn">Install App</button>
       <div id="edChatListPanel" class="ed-chat-nav-panel" hidden></div>
     </nav>
@@ -2315,6 +2315,7 @@ button:not(#installAppBtn), .btn, nav a {
 </button>
 <div id="homeSearchFilterContent" class="home-search-filter-content" hidden>
 <div class="stage15-search-grid">
+<label class="stage15-field">Listing Type<select id="homeListingTypeFilter" aria-label="Listing Type"><option value="">Sale &amp; Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></label>
 <label class="stage15-field">Property Type<select id="homeCategoryFilter" aria-label="Property Type">
 <option value="">All Types</option><option value="House">House</option><option value="Flat">Flat</option><option value="Villa">Villa</option><option value="Land">Land</option><option value="Commercial">Commercial</option></select></label>
 <select id="homeStateFilter" hidden aria-label="State"><option value="Kerala" selected>Kerala</option></select><select id="homeDistrictFilter" hidden aria-label="District"><option value="Kozhikode" selected>Kozhikode</option></select>
@@ -2329,6 +2330,7 @@ button:not(#installAppBtn), .btn, nav a {
 </div>
 </div>
 <div class="stage15-quick-filter"><strong>Quick Filter:</strong>
+<button type="button" data-home-listing-type="">Sale &amp; Rent</button><button type="button" data-home-listing-type="sale">For Sale</button><button type="button" data-home-listing-type="rent">For Rent</button>
 <button type="button" data-home-category="">All</button><button type="button" data-home-category="House">⌂ House</button><button type="button" data-home-category="Flat">▦ Flat</button><button type="button" data-home-category="Villa">⌂ Villa</button><button type="button" data-home-category="Land">▰ Land</button><button type="button" data-home-category="Commercial">▥ Commercial</button>
 </div>
 <p id="homeSearchStatus" class="stage15-no-results" role="status" aria-live="polite" hidden></p>
@@ -2360,13 +2362,14 @@ button:not(#installAppBtn), .btn, nav a {
   <section id="sell">
     <div class="wrap">
       <h2 class="section-title">പ്രോപ്പർട്ടി വിൽക്കണം</h2>
-      <p class="sub">വീട്, സ്ഥലം തുടങ്ങിയവയുടെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ. പരിശോധിച്ചശേഷം നിങ്ങളെ ബന്ധപ്പെടാം.</p>
+      <p class="sub">നിങ്ങളുടെ വസ്തുവിന്റെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ.</p>
       <div class="panel">
         <form id="sellForm">
           <div class="forms">
             <div>
               <div class="form-field"><label for="seller">Seller Name *</label><input id="seller" required placeholder="Enter seller name"></div>
               <div class="form-field"><label for="phone">Phone Number *</label><input id="phone" required type="tel" placeholder="Enter phone number"></div>
+              <div class="form-field"><label for="listingType">Listing Type *</label><select id="listingType" required><option value="" selected disabled>Select Sale or Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
               <div class="form-field"><label for="type">Property Type *</label><select id="type" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
               <div class="form-field"><label for="sellCountry">Country *</label><select id="sellCountry" required><option value="India" selected>India</option></select></div>
               <input type="hidden" id="sellState" value="Kerala"><input type="hidden" id="sellDistrict" value="Kozhikode">
@@ -2393,13 +2396,14 @@ button:not(#installAppBtn), .btn, nav a {
   <section id="buy" style="background:#eaf0f7">
     <div class="wrap">
       <h2 class="section-title">പ്രോപ്പർട്ടി വാങ്ങണം</h2>
-      <p class="sub">വീട്, സ്ഥലം തുടങ്ങിയവയിൽ എന്താണ് വേണ്ടതെന്ന് അറിയിക്കൂ. അനുയോജ്യമായ പ്രോപ്പർട്ടി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.</p>
+      <p class="sub">നിങ്ങൾക്ക് ആവശ്യമായ വീടോ സ്ഥലമോ കണ്ടെത്താൻ സഹായിക്കുന്ന വിവരങ്ങൾ നൽകൂ. ഞാൻ നിങ്ങളെ സഹായിക്കാം.</p>
       <div class="panel">
         <form id="buyForm">
           <div class="forms">
             <div>
               <div class="form-field"><label for="buyer">Buyer Name *</label><input id="buyer" required placeholder="Enter your name"></div>
               <div class="form-field"><label for="buyerPhone">Phone Number *</label><input id="buyerPhone" required type="tel" placeholder="Enter phone number"></div>
+              <div class="form-field"><label for="needListingType">Listing Type *</label><select id="needListingType" required><option value="">Select Sale or Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
               <div class="form-field"><label for="needType">Property Type Needed *</label><select id="needType" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
             </div>
             <div>
@@ -2496,11 +2500,11 @@ button:not(#installAppBtn), .btn, nav a {
     "വാങ്ങാൻ പരസ്യം നൽകുക":"Post a Requirement to Buy",
     "ഹോം":"Home", "വിൽക്കാം":"Sell", "വാങ്ങാം":"Buy", "ബന്ധപ്പെടുക":"Contact", "എന്റെ പരസ്യങ്ങൾ":"My Ads",
     "WhatsApp വഴി ബന്ധപ്പെടുക":"Contact on WhatsApp", "Email അയക്കുക":"Send Email",
-    "പ്രോപ്പർട്ടി വിൽക്കണം":"List a Property", "വീട്, സ്ഥലം തുടങ്ങിയവയുടെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ. പരിശോധിച്ചശേഷം നിങ്ങളെ ബന്ധപ്പെടാം.":"Add property details and photos. We will contact you after review.",
+    "പ്രോപ്പർട്ടി വിൽക്കണം":"List a Property", "വീട്, സ്ഥലം തുടങ്ങിയവയുടെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ. പരിശോധിച്ചശേഷം നിങ്ങളെ ബന്ധപ്പെടാം.":"നിങ്ങളുടെ വസ്തുവിന്റെ വിവരങ്ങളും ഫോട്ടോകളും ചേർക്കൂ.",
     "പേര് *":"Name *", "ഫോൺ നമ്പർ *":"Phone Number *", "പ്രോപ്പർട്ടി തരം *":"Property Type *", "സ്ഥലം / ജില്ല *":"Location / District *",
     "വിസ്തീർണം":"Area", "പ്രതീക്ഷിക്കുന്ന വില":"Expected Price", "ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക":"Choose Photos", "കൂടുതൽ വിവരങ്ങൾ":"More Details",
     "വിൽപ്പന വിവരങ്ങൾ അയക്കുക":"Submit Property", "പ്രോപ്പർട്ടി വാങ്ങണം":"Find a Property",
-    "വീട്, സ്ഥലം തുടങ്ങിയവയിൽ എന്താണ് വേണ്ടതെന്ന് അറിയിക്കൂ. അനുയോജ്യമായ പ്രോപ്പർട്ടി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.":"Tell us what kind of property you need. We will help find a suitable property.",
+    "വീട്, സ്ഥലം തുടങ്ങിയവയിൽ എന്താണ് വേണ്ടതെന്ന് അറിയിക്കൂ. അനുയോജ്യമായ പ്രോപ്പർട്ടി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.":"നിങ്ങൾക്ക് ആവശ്യമായ വീടോ സ്ഥലമോ കണ്ടെത്താൻ സഹായിക്കുന്ന വിവരങ്ങൾ നൽകൂ. ഞാൻ നിങ്ങളെ സഹായിക്കാം.",
     "എന്താണ് വാങ്ങേണ്ടത്? *":"What do you need? *", "വാങ്ങാൻ ഉദ്ദേശിക്കുന്ന ഏരിയ *":"Preferred Location *", "ബജറ്റ്":"Budget", "ആവശ്യമായ വിസ്തീർണം":"Required Area", "മറ്റ് ആവശ്യങ്ങൾ":"Other Requirements", "വാങ്ങൽ ആവശ്യം അയക്കുക":"Send Requirement",
     "ലഭ്യമായ പ്രോപ്പർട്ടികൾ":"Available Properties", "എല്ലാ വിഭാഗങ്ങളും":"All Categories", "കേരളം മുഴുവൻ":"All Kerala",
     "Login / Register":"Login / Register", "EASY DEALS - My Account":"EASY DEALS - My Account", "EASY DEALS - എന്റെ അക്കൗണ്ട്":"EASY DEALS - My Account",
@@ -2915,6 +2919,17 @@ function easyDealsWithTimeout(promise, label, milliseconds = 25000) {
   ]).finally(() => clearTimeout(timer));
 }
 
+const listingTypeSelect = document.getElementById("listingType");
+const priceLabel = document.querySelector('label[for="price"]');
+const priceInput = document.getElementById("price");
+function updateListingPriceHint() {
+  const isRent = listingTypeSelect?.value === "rent";
+  if (priceLabel) priceLabel.textContent = isRent ? "Monthly Rent" : "Expected Price";
+  if (priceInput) priceInput.placeholder = isRent ? "e.g. ₹12,000 per month" : "e.g. ₹25 lakh";
+}
+listingTypeSelect?.addEventListener("change", updateListingPriceHint);
+updateListingPriceHint();
+
 document.getElementById("sellForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
@@ -3028,9 +3043,11 @@ statusBox.textContent = "പരസ്യം സമർപ്പിക്കുന
     }
 
    
+const listingType = document.getElementById("listingType").value === "rent" ? "rent" : "sale";
 const propertyData = {
   title: category + " - " + location,
   seller: seller,
+  listing_type: listingType,
   category: category,
   description: details,
   location: location,
@@ -3115,6 +3132,7 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
     const buyerName = document.getElementById("buyer").value.trim();
     const buyerPhone = document.getElementById("buyerPhone").value.trim();
     const needType = document.getElementById("needType").value.trim();
+    const needListingType = document.getElementById("needListingType").value;
     const needLocation = document.getElementById("needLocation").value.trim();
     if (!needLocation || needLocation.endsWith(" —")) throw new Error("ദയവായി Local Body തിരഞ്ഞെടുക്കുകയും Area / Locality നൽകുകയും ചെയ്യുക.");
     const country = document.getElementById("buyCountry").value;
@@ -3159,6 +3177,7 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
           buyer_name: buyerName,
           buyer_phone: buyerPhone,
           need_type: needType,
+          listing_type: needListingType,
           need_location: needLocation,
           country: country,
           state: state,
@@ -3177,6 +3196,7 @@ Lead ID: ${leadId}
 പേര്: ${buyerName}
 ഫോൺ: ${buyerPhone}
 വേണ്ടത്: ${needType}
+ആവശ്യം: ${needListingType === "rent" ? "For Rent" : "For Sale"}
 Country: ${country}
 State: ${state}
 District: ${district}
@@ -3331,6 +3351,8 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
 </section>
 
 <style id="easy-deals-chat-styles">
+/* Chat has been retired from the customer-facing Easy Deals interface. */
+#edOpenChats, #edChatListPanel, #easyDealsChatModal { display:none !important; }
 .nav{position:relative}
 .nav nav #edOpenChats{display:inline-flex;align-items:center;justify-content:center;position:relative;padding:7px 13px;border:1px solid #ffffff55;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .nav nav #edOpenChats:hover,.nav nav #edOpenChats:focus-visible{background:#ffffff1c;border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
@@ -4211,6 +4233,7 @@ function openPropertyDetails(property) {
     fact.textContent = label + " " + String(value);
     facts.appendChild(fact);
   };
+  addFact("Listing:", property.listing_type === "rent" ? "For Rent" : "For Sale");
   addFact("വിഭാഗം:", property.category);
   addFact("വിസ്തീർണം:", property.area);
   if (facts.childElementCount) content.appendChild(facts);
@@ -4224,16 +4247,6 @@ function openPropertyDetails(property) {
     description.textContent = property.description;
     content.appendChild(description);
   }
-
-  const enquiry = document.createElement("button");
-  enquiry.type = "button";
-  enquiry.className = "property-details-whatsapp";
-  enquiry.textContent = "Chat with Seller";
-  enquiry.addEventListener("click", () => {
-    closePropertyDetails();
-    window.openEasyDealsChatForProperty(property);
-  });
-  content.appendChild(enquiry);
 
   modal.style.display = "flex";
   document.body.style.overflow = "hidden";
@@ -4294,7 +4307,7 @@ async function loadPropertyListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,listing_type,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -4319,6 +4332,7 @@ async function loadPropertyListings() {
     const card = document.createElement("article");
     card.className = "listing premium-listing-card";
     card.dataset.category = String(item.category || "").toLowerCase();
+    card.dataset.listingType = item.listing_type === "rent" ? "rent" : "sale";
     card.dataset.area = String(item.area || "");
     card.dataset.location = String([item.country,item.state,item.district,item.location].filter(Boolean).join(" ")).toLowerCase();
 
@@ -4368,6 +4382,11 @@ async function loadPropertyListings() {
     title.className = "premium-listing-title";
     title.textContent = item.title || "പ്രോപ്പർട്ടി";
     info.appendChild(title);
+    const listingBadge = document.createElement("span");
+    listingBadge.className = "tag";
+    listingBadge.textContent = item.listing_type === "rent" ? "FOR RENT" : "FOR SALE";
+    listingBadge.style.margin = "0 0 8px";
+    info.appendChild(listingBadge);
 
     const location = document.createElement("p");
     location.className = "premium-listing-location";
@@ -4377,8 +4396,8 @@ async function loadPropertyListings() {
     const price = document.createElement("p");
     price.className = "premium-listing-price";
     price.textContent = item.price != null && item.price !== ""
-      ? "₹ " + String(item.price)
-      : "വില ചോദിക്കുക";
+      ? "₹ " + String(item.price) + (item.listing_type === "rent" ? " / month" : "")
+      : (item.listing_type === "rent" ? "Rent ചോദിക്കുക" : "വില ചോദിക്കുക");
     info.appendChild(price);
 
     const facts = document.createElement("div");
@@ -4412,6 +4431,7 @@ async function loadPropertyListings() {
         "Hello Easy Deals Admin, I am interested in this property.",
         "Property: " + (item.title || "Not provided"),
         "Property Type: " + (item.category || "Not provided"),
+        "Listing Type: " + (item.listing_type === "rent" ? "For Rent" : "For Sale"),
         "Location: " + (locationText || "Not provided"),
         "Area / Size: " + (item.area || "Not provided"),
         "Expected Price: " + (item.price != null && item.price !== "" ? "₹ " + item.price : "Not provided"),
@@ -4473,6 +4493,7 @@ const districtFilter = document.getElementById("districtFilter");
 const homeStateFilter = document.getElementById("homeStateFilter");
 const stateFilter = document.getElementById("stateFilter");
 const homeCategoryFilter = document.getElementById("homeCategoryFilter");
+const homeListingTypeFilter = document.getElementById("homeListingTypeFilter");
 const homeDistrictFilter = document.getElementById("homeDistrictFilter");
 const homeLocationFilter = document.getElementById("homeLocationFilter");
 const homeLocalBodyFilter = document.getElementById("homeLocalBodyFilter");
@@ -4594,6 +4615,7 @@ function stage15SyncPair(source, target) {
 }
 function applyCombinedPropertyFilters() {
   const category = homeCategoryFilter?.value || categoryFilter?.value || "";
+  const listingType = homeListingTypeFilter?.value || "";
   const district = homeDistrictFilter?.selectedOptions[0]?.textContent && homeDistrictFilter.value ? homeDistrictFilter.selectedOptions[0].textContent : (districtFilter?.selectedOptions[0]?.textContent && districtFilter.value ? districtFilter.selectedOptions[0].textContent : "");
   const state = homeStateFilter?.selectedOptions[0]?.textContent && homeStateFilter.value ? homeStateFilter.selectedOptions[0].textContent : (stateFilter?.selectedOptions[0]?.textContent && stateFilter.value ? stateFilter.selectedOptions[0].textContent : "");
   const selectedBody = homeLocalBodyFilter?.value || localBodyFilter?.value || "";
@@ -4610,6 +4632,7 @@ function applyCombinedPropertyFilters() {
     const fullText = stage15Normalize(card.textContent || "");
     const locationText = stage15Normalize(card.dataset.location || "");
     const categoryOK = stage15CategoryMatches(card, category);
+    const listingTypeOK = !listingType || (card.dataset.listingType || "sale") === listingType;
     const bodyOK = !selectedBody || locationText.includes(stage15Normalize(selectedBody)) || fullText.includes(stage15Normalize(selectedBody));
     const districtOK = !district || locationText.includes(stage15Normalize(district)) || fullText.includes(stage15Normalize(district));
     const stateOK = !state || locationText.includes(stage15Normalize(state)) || fullText.includes(stage15Normalize(state));
@@ -4627,7 +4650,7 @@ function applyCombinedPropertyFilters() {
       const maxArea = sizeParts[3] === "inf" ? Infinity : Number(sizeParts[3]);
       sizeOK = area.value >= minArea && (maxArea === Infinity ? true : area.value <= maxArea);
     }
-    const visible = categoryOK && districtOK && stateOK && bodyOK && locationOK && termOK && priceOK && sizeOK;
+    const visible = listingTypeOK && categoryOK && districtOK && stateOK && bodyOK && locationOK && termOK && priceOK && sizeOK;
     card.hidden = !visible;
     if (visible) visibleCount++;
   });
@@ -4681,6 +4704,14 @@ document.querySelectorAll("[data-home-category]").forEach(btn => btn.addEventLis
   applyCombinedPropertyFilters();
 }));
 
+homeListingTypeFilter?.addEventListener("change", applyCombinedPropertyFilters);
+document.querySelectorAll("[data-home-listing-type]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (homeListingTypeFilter) homeListingTypeFilter.value = button.dataset.homeListingType || "";
+    applyCombinedPropertyFilters();
+  });
+});
+
 homeSearchButton?.addEventListener("click", () => {
   applyCombinedPropertyFilters();
   // Collapse the filter panel after applying the selected search criteria.
@@ -4703,7 +4734,7 @@ async function loadMyListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,listing_type,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -4734,6 +4765,14 @@ async function loadMyListings() {
     const card = document.createElement("div");
     card.style.cssText =
       "background:white;padding:15px;margin:15px 0;border-radius:12px;";
+
+    const listingBadge = document.createElement("span");
+    const isRentListing = item.listing_type === "rent";
+    listingBadge.textContent = isRentListing ? "FOR RENT" : "FOR SALE";
+    listingBadge.style.cssText = isRentListing
+      ? "display:inline-block;background:#168b24;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:20px;margin:0 0 8px;"
+      : "display:inline-block;background:#c91524;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:20px;margin:0 0 8px;";
+    card.appendChild(listingBadge);
 
     const title = document.createElement("h3");
     title.textContent = item.title || "Property";
@@ -4768,7 +4807,8 @@ if (imageUrls.length > 0) {
     const details = document.createElement("p");
     details.textContent =
       "സ്ഥലം: " + (item.location || "") +
-      " | വില: " + (item.price || "");
+      " | " + (isRentListing ? "മാസ വാടക: " : "വില: ") +
+      (item.price ? ("₹ " + item.price + (isRentListing ? " / month" : "")) : "വില ചോദിക്കുക");
     card.appendChild(details);
 const actions = document.createElement("div");
 
@@ -4824,6 +4864,11 @@ editBtn.onclick = () => {
   }
   document.getElementById("area").value = item.area || "";
   document.getElementById("price").value = item.price || "";
+  const listingTypeSelect = document.getElementById("listingType");
+  if (listingTypeSelect) {
+    listingTypeSelect.value = item.listing_type === "rent" ? "rent" : "sale";
+    listingTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  }
   document.getElementById("details").value = item.description || "";
 
   const typeSelect = document.getElementById("type");
@@ -4885,7 +4930,7 @@ async function loadAdminListings() {
 
   const { data, error } = await db
     .from("properties")
-    .select("id,owner_id,title,seller,category,description,location,country,state,district,price,area,image_urls,status,created_at")
+    .select("id,owner_id,title,seller,listing_type,category,description,location,country,state,district,price,area,image_urls,status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -4939,7 +4984,7 @@ async function loadAdminListings() {
 
     const meta = document.createElement("p");
     meta.className = "admin-meta";
-    meta.textContent = `സ്ഥലം: ${item.location || "—"} · വിഭാഗം: ${item.category || "—"} · വില: ${item.price ?? "നൽകിയിട്ടില്ല"} · Status: ${item.status || "—"}`;
+    meta.textContent = `Listing: ${item.listing_type === "rent" ? "For Rent" : "For Sale"} · സ്ഥലം: ${item.location || "—"} · വിഭാഗം: ${item.category || "—"} · വില: ${item.price ?? "നൽകിയിട്ടില്ല"} · Status: ${item.status || "—"}`;
     card.appendChild(meta);
 
     const listingId = document.createElement("p");
