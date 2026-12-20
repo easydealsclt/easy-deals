@@ -2372,8 +2372,8 @@ button:not(#installAppBtn), .btn, nav a {
               <div class="form-field"><label for="listingType">Listing Type *</label><select id="listingType" required><option value="" selected disabled>Select Sale or Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
               <div class="form-field"><label for="type">Property Type *</label><select id="type" required><option value="">Select property type</option><option value="Land">Land / Plot</option><option value="House">House</option><option value="Flat">Flat / Apartment</option><option value="Villa">Villa</option><option value="Commercial">Commercial Property</option></select></div>
               <div class="form-field"><label for="sellCountry">Country *</label><select id="sellCountry" required><option value="India" selected>India</option></select></div>
-              <input type="hidden" id="sellState" value="Kerala"><input type="hidden" id="sellDistrict" value="Kozhikode">
-              <div class="form-field"><label>District</label><input value="Kozhikode" readonly aria-label="District"></div>
+              <div class="form-field"><label for="sellState">State *</label><select id="sellState" required><option value="Kerala" selected>Kerala</option></select></div>
+              <div class="form-field"><label for="sellDistrict">District *</label><select id="sellDistrict" required><option value="Kozhikode" selected>Kozhikode (Only)</option></select></div>
               <div class="form-field"><label for="sellLocalBodyType">Local Body Type *</label><select id="sellLocalBodyType"><option value="">Select</option></select></div>
               <div class="form-field"><label for="sellLocalBody">Local Body *</label><select id="sellLocalBody"><option value="">Select Local Body</option></select></div>
               <div class="form-field"><label for="sellAreaSelect">Area / Locality *</label><input id="sellAreaSelect" type="text" required placeholder="Type your area" autocomplete="off" spellcheck="false"></div>
@@ -2408,8 +2408,8 @@ button:not(#installAppBtn), .btn, nav a {
             </div>
             <div>
               <div class="form-field"><label for="buyCountry">Country *</label><select id="buyCountry" required><option value="India" selected>India</option></select></div>
-              <input type="hidden" id="buyState" value="Kerala"><input type="hidden" id="buyDistrict" value="Kozhikode">
-              <div class="form-field"><label>District</label><input value="Kozhikode" readonly aria-label="District"></div>
+              <div class="form-field"><label for="buyState">State *</label><select id="buyState" required><option value="Kerala" selected>Kerala</option></select></div>
+              <div class="form-field"><label for="buyDistrict">District *</label><select id="buyDistrict" required><option value="Kozhikode" selected>Kozhikode (Only)</option></select></div>
               <div class="form-field"><label for="buyLocalBodyType">Local Body Type *</label><select id="buyLocalBodyType"><option value="">Select</option></select></div>
               <div class="form-field"><label for="buyLocalBody">Local Body *</label><select id="buyLocalBody"><option value="">Select Local Body</option></select></div>
               <div class="form-field"><label for="buyAreaSelect">Area / Locality *</label><input id="buyAreaSelect" type="text" required placeholder="Type your area" autocomplete="off" spellcheck="false"></div>
