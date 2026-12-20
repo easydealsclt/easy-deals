@@ -3104,11 +3104,9 @@ if (contactSaveError) throw new Error("പരസ്യം സേവ് ചെയ
 
     this.reset();
     document.getElementById("sellCountry").value = "India";
-    const defaultKerala = easyDealsStates.find(x => x.name.toLowerCase() === "kerala");
-    if (defaultKerala) {
-      document.getElementById("sellState").value = defaultKerala.code;
-      easyDealsSetDistricts(document.getElementById("sellState"), document.getElementById("sellDistrict"));
-    }
+    // This version uses fixed Kozhikode location fields; no external state directory is required.
+    document.getElementById("sellState").value = "Kerala";
+    document.getElementById("sellDistrict").value = "Kozhikode";
     editingPropertyId = null;
     existingImageUrls = [];
     selectedFiles = [];
@@ -4854,14 +4852,10 @@ editBtn.onclick = () => {
   document.getElementById("phone").value = item.phone || "";
   document.getElementById("location").value = item.location || "";
   document.getElementById("sellCountry").value = item.country || "India";
-  const editState = easyDealsStates.find(x => x.name === item.state);
-  const selectedEditState = editState || easyDealsStates.find(x => x.name.toLowerCase() === "kerala");
-  if (selectedEditState) {
-    document.getElementById("sellState").value = selectedEditState.code;
-    easyDealsSetDistricts(document.getElementById("sellState"), document.getElementById("sellDistrict"));
-    const editDistrict = easyDealsDistricts.find(x => String(x.state_code) === String(selectedEditState.code) && x.name.toLowerCase() === String(item.district || "").toLowerCase());
-    if (editDistrict) document.getElementById("sellDistrict").value = editDistrict.code;
-  }
+  // Restore the stored location directly; this form is fixed to Kozhikode and
+  // intentionally does not depend on the removed India state/district directory.
+  document.getElementById("sellState").value = item.state || "Kerala";
+  document.getElementById("sellDistrict").value = item.district || "Kozhikode";
   document.getElementById("area").value = item.area || "";
   document.getElementById("price").value = item.price || "";
   const listingTypeSelect = document.getElementById("listingType");
