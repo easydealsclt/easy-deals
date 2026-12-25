@@ -3618,7 +3618,7 @@ window.showMessage = showMessage;
       }
 
       updateAccount(user);
-      window.location.hash = "sell";
+      history.replaceState(history.state, '', '#sell');
       document.getElementById("sell")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
@@ -5189,7 +5189,7 @@ if (myListingsLink && myListingsSection) {
     myListingsSection.hidden = false;
     await loadMyListings();
     myListingsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    history.replaceState(null, "", "#myListings");
+    history.replaceState(history.state, "", "#myListings");
   });
 }
 
@@ -5697,7 +5697,7 @@ header {
   button.addEventListener('click', function () {
     const listings = document.getElementById('myListings');
     if (listings) listings.hidden = true;
-    history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(history.state, '', location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
@@ -6058,6 +6058,101 @@ header .nav {
     }
   }
 </style>
+
+
+<script id="easy-deals-android-double-back-guard">
+/* Android/PWA: show the exit prompt only for a real browser Back traversal.
+   In-app navigation uses replaceState above, so taps on Login and Sell/Rent
+   do not create Back events or trigger this prompt. */
+(() => {
+  const EXIT_CONFIRM_WINDOW_MS = 2000;
+  let exitArmed = false;
+  let lastBackPressAt = 0;
+  let toast = null;
+  let toastTimer = null;
+
+  let ignoreOAuthReturnPopstate = false;
+  let oauthReturnTimer = null;
+  try {
+    ignoreOAuthReturnPopstate =
+      sessionStorage.getItem('easyDealsGoogleOAuthPending') === '1';
+  } catch (_) {}
+
+  function showExitToast() {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'easyDealsExitToast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      Object.assign(toast.style, {
+        position: 'fixed',
+        left: '50%',
+        bottom: '28px',
+        transform: 'translateX(-50%)',
+        zIndex: '2147483647',
+        padding: '11px 18px',
+        borderRadius: '24px',
+        background: 'rgba(25,25,25,.94)',
+        color: '#fff',
+        font: '500 14px/1.3 Arial,sans-serif',
+        boxShadow: '0 3px 14px rgba(0,0,0,.28)',
+        whiteSpace: 'nowrap',
+        pointerEvents: 'none',
+        opacity: '0',
+        transition: 'opacity .15s ease'
+      });
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'Click again to exit';
+    toast.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (toast) toast.style.opacity = '0';
+    }, EXIT_CONFIRM_WINDOW_MS);
+  }
+
+  function restoreExitGuard() {
+    try {
+      history.pushState(
+        { ...(history.state || {}), easyDealsExitGuard: true },
+        '',
+        location.href
+      );
+    } catch (error) {
+      console.warn('Easy Deals Back guard could not be restored:', error);
+    }
+  }
+
+  // One guard entry at startup; internal section changes preserve this state.
+  restoreExitGuard();
+
+  window.addEventListener('popstate', () => {
+    if (ignoreOAuthReturnPopstate) {
+      ignoreOAuthReturnPopstate = false;
+      clearTimeout(oauthReturnTimer);
+      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
+      exitArmed = false;
+      lastBackPressAt = 0;
+      restoreExitGuard();
+      return;
+    }
+
+    const now = Date.now();
+    if (exitArmed && now - lastBackPressAt <= EXIT_CONFIRM_WINDOW_MS) {
+      exitArmed = false;
+      lastBackPressAt = 0;
+      clearTimeout(toastTimer);
+      if (toast) toast.style.opacity = '0';
+      return; // Let the second physical Back leave the app.
+    }
+
+    exitArmed = true;
+    lastBackPressAt = now;
+    showExitToast();
+    restoreExitGuard();
+  });
+})();
+</script>
 
 </body>
 </html>
