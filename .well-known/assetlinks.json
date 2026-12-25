@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "in.easydealsonline.app",
       "sha256_cert_fingerprints": [
-        "56:74:98:3F:D0:C1:EB:EF:54:61:F9:CB:B7:A3:56:15:92:9E:46:25:5D:8A:65:CD:0B:38:9B:AC:01:EC:19:7B"
+        "56:74:98:3F:D0:C1:EB:EF:54:61:F9:CB:B7:A3:56:15:92:9E:46:25:5D:8A:65:CD:0B:38:9B:AC:01:EC:19:7B",
+        "D0:1F:31:92:82:76:A2:68:8C:9C:1E:4A:CF:56:23:B4:F3:90:47:0A:CE:D5:53:24:11:E6:1C:B1:7E:78:1E:95"
       ]
     }
   }
