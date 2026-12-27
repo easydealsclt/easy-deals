@@ -3421,6 +3421,31 @@ Property ID: ${propertyContext?.id || "നൽകിയിട്ടില്ല"}
     SUPABASE_PUBLISHABLE_KEY
   );
 window.db = db;
+
+  // OAuth callback opened in a separate window: let Supabase finish storing
+  // the session, then close only that callback window. The original TWA page
+  // remains in place and receives the cross-tab auth event.
+  (() => {
+    let callbackHasOAuthResult = false;
+    try {
+      const callbackHash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      const callbackQuery = new URLSearchParams(window.location.search || '');
+      callbackHasOAuthResult = callbackHash.has('access_token') ||
+        callbackHash.has('error') || callbackQuery.has('code') || callbackQuery.has('error');
+    } catch (_) {}
+    if (!window.opener || !callbackHasOAuthResult) return;
+
+    let popupAuthSubscription = null;
+    const popupListener = db.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session?.user) {
+        try { popupAuthSubscription?.unsubscribe(); } catch (_) {}
+        window.setTimeout(() => {
+          try { window.close(); } catch (_) {}
+        }, 400);
+      }
+    });
+    popupAuthSubscription = popupListener?.data?.subscription || null;
+  })();
   const status = document.getElementById("edAccountStatus");
   const loggedIn = document.getElementById("edLoggedIn");
   const userEmail = document.getElementById("edUserEmail");
@@ -5848,10 +5873,17 @@ header {
   $('edStartEmail').addEventListener('click',showEmailSignup);
   $('edStartGoogle').addEventListener('click',async function(){
     this.disabled=true; message('Opening Google sign-in...');
+    let authWindow = null;
     try{
-      // Replace the current app history entry with the Google authorization URL.
-      // This prevents the OAuth provider page from remaining behind the app
-      // when the user returns and presses Android Back.
+      // Open the OAuth flow in a separate browser window synchronously from
+      // the user's tap. This keeps Google navigation out of the TWA's own
+      // history stack. The callback window closes after Supabase stores the
+      // session; the original page receives the auth event across tabs.
+      authWindow = window.open('about:blank', 'easyDealsGoogleOAuth', 'popup,width=520,height=700');
+      if (!authWindow) {
+        throw new Error('Google sign-in window was blocked. Please allow pop-ups and try again.');
+      }
+
       const {data,error}=await window.db.auth.signInWithOAuth({
         provider:'google',
         options:{
@@ -5861,11 +5893,12 @@ header {
       });
       if(error) throw error;
       if(!data?.url) throw new Error('Google sign-in did not return an authorization URL.');
-      window.location.replace(data.url);
-      return;
+      authWindow.location.replace(data.url);
+      try { authWindow.focus(); } catch (_) {}
+      message('Complete Google sign-in in the opened window.');
     }catch(error){
-      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
-      message('Google sign-in is not configured yet: '+(error.message||'Please try again.'));
+      try { if (authWindow && !authWindow.closed) authWindow.close(); } catch (_) {}
+      message('Google sign-in could not be opened: '+(error.message||'Please try again.'));
       this.disabled=false;
     }
   });
