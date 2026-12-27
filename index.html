@@ -3792,6 +3792,14 @@ window.showMessage = showMessage;
       }, 2000);
     }
     updateAccount(session?.user || null);
+    // Google OAuth completes in the separate sign-in window. Once Supabase
+    // broadcasts SIGNED_IN to this page, dismiss the temporary sign-in notice
+    // and close the account panel instead of leaving the "opened window" prompt.
+    if (event === "SIGNED_IN" && session?.user && session.user.app_metadata?.provider === "google") {
+      window.easyDealsGoogleOAuthPending = false;
+      showMessage("");
+      closeAccountPanel();
+    }
     if (event === "PASSWORD_RECOVERY" || (recoveryRedirect && session?.user)) {
       showPasswordRecoveryForm();
     }
@@ -5878,6 +5886,7 @@ header {
   $('edStartEmail').addEventListener('click',showEmailSignup);
   $('edStartGoogle').addEventListener('click',async function(){
     this.disabled=true; message('Opening Google sign-in...');
+    window.easyDealsGoogleOAuthPending = true;
     let authWindow = null;
     try{
       // Open the OAuth flow in a separate browser window synchronously from
@@ -5900,8 +5909,9 @@ header {
       if(!data?.url) throw new Error('Google sign-in did not return an authorization URL.');
       authWindow.location.replace(data.url);
       try { authWindow.focus(); } catch (_) {}
-      message('Complete Google sign-in in the opened window.');
+      // Wait silently for the SIGNED_IN event from the OAuth callback window.
     }catch(error){
+      window.easyDealsGoogleOAuthPending = false;
       try { if (authWindow && !authWindow.closed) authWindow.close(); } catch (_) {}
       message('Google sign-in could not be opened: '+(error.message||'Please try again.'));
       this.disabled=false;
@@ -6164,6 +6174,14 @@ header .nav {
   restoreExitGuard();
 
   window.addEventListener('popstate', () => {
+    // OAuth's separate-window hand-off must not be mistaken for the user's
+    // first Back press. Keep the existing exit guard ready for real Back taps.
+    if (window.easyDealsGoogleOAuthPending) {
+      exitArmed = false;
+      lastBackPressAt = 0;
+      restoreExitGuard();
+      return;
+    }
     const now = Date.now();
     if (exitArmed && now - lastBackPressAt <= EXIT_CONFIRM_WINDOW_MS) {
       exitArmed = false;
