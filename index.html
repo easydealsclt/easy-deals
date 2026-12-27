@@ -3604,6 +3604,11 @@ window.showMessage = showMessage;
       userEmail.hidden = true;
       document.getElementById("edOpenChats").hidden = false;
     } else {
+      // Re-enable Google sign-in whenever the account is signed out.
+      // The button is disabled while OAuth is opening; without this reset,
+      // a second login attempt stays disabled until the app is restarted.
+      const googleStartButton = document.getElementById("edStartGoogle");
+      if (googleStartButton) googleStartButton.disabled = false;
       loggedIn.hidden = true;
       userEmail.textContent = "";
       userEmail.hidden = true;
