@@ -3795,10 +3795,17 @@ window.showMessage = showMessage;
     // Google OAuth completes in the separate sign-in window. Once Supabase
     // broadcasts SIGNED_IN to this page, dismiss the temporary sign-in notice
     // and close the account panel instead of leaving the "opened window" prompt.
-    if (event === "SIGNED_IN" && session?.user && session.user.app_metadata?.provider === "google") {
-      window.easyDealsGoogleOAuthPending = false;
-      showMessage("");
-      closeAccountPanel();
+    if (event === "SIGNED_IN" && session?.user) {
+      // Clear the shared auth-status line for every successful sign-in event.
+      // The Google provider metadata can vary by Supabase session shape.
+      const authStatus = document.getElementById("edAccountStatus");
+      if (authStatus) authStatus.textContent = "";
+      if (session.user.app_metadata?.provider === "google" ||
+          session.user.identities?.some(identity => identity.provider === "google")) {
+        window.easyDealsGoogleOAuthPending = false;
+        window.easyDealsSuppressExitUntil = Date.now() + 5000;
+        closeAccountPanel();
+      }
     }
     if (event === "PASSWORD_RECOVERY" || (recoveryRedirect && session?.user)) {
       showPasswordRecoveryForm();
@@ -5887,6 +5894,7 @@ header {
   $('edStartGoogle').addEventListener('click',async function(){
     this.disabled=true; message('Opening Google sign-in...');
     window.easyDealsGoogleOAuthPending = true;
+    window.easyDealsSuppressExitUntil = Date.now() + 20000;
     let authWindow = null;
     try{
       // Open the OAuth flow in a separate browser window synchronously from
@@ -6176,7 +6184,8 @@ header .nav {
   window.addEventListener('popstate', () => {
     // OAuth's separate-window hand-off must not be mistaken for the user's
     // first Back press. Keep the existing exit guard ready for real Back taps.
-    if (window.easyDealsGoogleOAuthPending) {
+    if (window.easyDealsGoogleOAuthPending ||
+        Date.now() < (window.easyDealsSuppressExitUntil || 0)) {
       exitArmed = false;
       lastBackPressAt = 0;
       restoreExitGuard();
