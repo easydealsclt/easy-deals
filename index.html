@@ -5849,14 +5849,20 @@ header {
   $('edStartGoogle').addEventListener('click',async function(){
     this.disabled=true; message('Opening Google sign-in...');
     try{
-      // Mark the upcoming OAuth round-trip so the Android/PWA Back guard
-      // can ignore a history event caused by returning from Google sign-in.
-      try { sessionStorage.setItem('easyDealsGoogleOAuthPending', '1'); } catch (_) {}
-      const {error}=await window.db.auth.signInWithOAuth({
+      // Replace the current app history entry with the Google authorization URL.
+      // This prevents the OAuth provider page from remaining behind the app
+      // when the user returns and presses Android Back.
+      const {data,error}=await window.db.auth.signInWithOAuth({
         provider:'google',
-        options:{redirectTo:window.location.origin + window.location.pathname}
+        options:{
+          redirectTo:window.location.origin + window.location.pathname,
+          skipBrowserRedirect:true
+        }
       });
       if(error) throw error;
+      if(!data?.url) throw new Error('Google sign-in did not return an authorization URL.');
+      window.location.replace(data.url);
+      return;
     }catch(error){
       try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
       message('Google sign-in is not configured yet: '+(error.message||'Please try again.'));
@@ -6071,13 +6077,6 @@ header .nav {
   let toast = null;
   let toastTimer = null;
 
-  let ignoreOAuthReturnPopstate = false;
-  let oauthReturnTimer = null;
-  try {
-    ignoreOAuthReturnPopstate =
-      sessionStorage.getItem('easyDealsGoogleOAuthPending') === '1';
-  } catch (_) {}
-
   function showExitToast() {
     if (!toast) {
       toast = document.createElement('div');
@@ -6127,16 +6126,6 @@ header .nav {
   restoreExitGuard();
 
   window.addEventListener('popstate', () => {
-    if (ignoreOAuthReturnPopstate) {
-      ignoreOAuthReturnPopstate = false;
-      clearTimeout(oauthReturnTimer);
-      try { sessionStorage.removeItem('easyDealsGoogleOAuthPending'); } catch (_) {}
-      exitArmed = false;
-      lastBackPressAt = 0;
-      restoreExitGuard();
-      return;
-    }
-
     const now = Date.now();
     if (exitArmed && now - lastBackPressAt <= EXIT_CONFIRM_WINDOW_MS) {
       exitArmed = false;
