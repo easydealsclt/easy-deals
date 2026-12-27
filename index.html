@@ -3803,7 +3803,7 @@ window.showMessage = showMessage;
       if (session.user.app_metadata?.provider === "google" ||
           session.user.identities?.some(identity => identity.provider === "google")) {
         window.easyDealsGoogleOAuthPending = false;
-        window.easyDealsSuppressExitUntil = Date.now() + 5000;
+        window.easyDealsSuppressExitUntil = Date.now() + 20000;
         closeAccountPanel();
       }
     }
