@@ -6178,6 +6178,22 @@ header .nav {
     }
   }
 
+  // The OAuth callback is rendered in the separate Google sign-in popup.
+  // It is not the user's main app window, so it must not install the Android
+  // double-Back exit prompt or show its toast during the sign-in hand-off.
+  const isOAuthCallbackPopup = (() => {
+    if (!window.opener) return false;
+    try {
+      const query = new URLSearchParams(window.location.search || '');
+      const hash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      return query.has('code') || query.has('error') ||
+        hash.has('access_token') || hash.has('error');
+    } catch (_) {
+      return false;
+    }
+  })();
+  if (isOAuthCallbackPopup) return;
+
   // One guard entry at startup; internal section changes preserve this state.
   restoreExitGuard();
 
