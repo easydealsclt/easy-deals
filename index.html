@@ -2306,6 +2306,34 @@ button:not(#installAppBtn), .btn, nav a {
     </div>
   </section>
 
+<section id="adminPanel" hidden>
+  <div class="wrap">
+    <h2 class="section-title">Easy Deals Admin Dashboard</h2>
+    <p class="sub">Admin അക്കൗണ്ടിന് മാത്രം ലഭ്യമായ പരസ്യ നിയന്ത്രണം</p>
+    <div class="panel">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <strong id="adminSummary">പരസ്യങ്ങൾ പരിശോധിക്കുന്നു...</strong>
+        <button type="button" class="btn blue" id="adminRefresh">Refresh</button>
+      </div>
+      <p id="adminStatus" role="status" aria-live="polite"></p>
+      <div class="admin-search-box" style="margin:14px 0 18px;padding:14px;border:1px solid #c9def5;border-radius:12px;background:#eef6ff">
+        <label for="adminPropertySearch" style="display:block;font-weight:700;margin-bottom:8px">Search Property (Admin)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="adminPropertySearch" type="search" autocomplete="off" placeholder="Search by Listing ID / User ID / Seller Name / Phone Number..." style="flex:1;min-width:220px;padding:12px;border:1px solid #b9cce0;border-radius:8px;font:inherit">
+          <button type="button" class="btn blue" id="adminPropertySearchButton">Search</button>
+          <button type="button" class="btn" id="adminPropertySearchClear">Clear</button>
+        </div>
+        <small style="display:block;margin-top:7px;color:#52657a">Search using Listing ID, User ID, Seller Name, or Seller Phone Number. Phone numbers are visible only in this Admin Dashboard.</small>
+        <p id="adminSearchCount" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
+      <div id="adminListings"><p>Admin വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p></div>
+      <hr style="margin:22px 0;border:0;border-top:1px solid #dce5ef;">
+      <h3>Reported Listings / റിപ്പോർട്ട് ചെയ്ത പരസ്യങ്ങൾ</h3>
+      <div id="adminReports"><p>Reports ലോഡ് ചെയ്യുന്നു...</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="top-search-section stage15-search" id="propertySearchSection" data-no-translate="true" aria-label="Search Properties">
 <div class="wrap"><div class="top-search-panel">
 <button type="button" id="toggleHomeSearch" class="home-search-toggle" aria-expanded="false" aria-controls="homeSearchFilterContent">
@@ -2438,33 +2466,7 @@ button:not(#installAppBtn), .btn, nav a {
   </div>
 </section>
 
-<section id="adminPanel" hidden>
-  <div class="wrap">
-    <h2 class="section-title">Easy Deals Admin Dashboard</h2>
-    <p class="sub">Admin അക്കൗണ്ടിന് മാത്രം ലഭ്യമായ പരസ്യ നിയന്ത്രണം</p>
-    <div class="panel">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <strong id="adminSummary">പരസ്യങ്ങൾ പരിശോധിക്കുന്നു...</strong>
-        <button type="button" class="btn blue" id="adminRefresh">Refresh</button>
-      </div>
-      <p id="adminStatus" role="status" aria-live="polite"></p>
-      <div class="admin-search-box" style="margin:14px 0 18px;padding:14px;border:1px solid #c9def5;border-radius:12px;background:#eef6ff">
-        <label for="adminPropertySearch" style="display:block;font-weight:700;margin-bottom:8px">Search Property (Admin)</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="adminPropertySearch" type="search" autocomplete="off" placeholder="Search by Listing ID / Seller Name / Phone Number..." style="flex:1;min-width:220px;padding:12px;border:1px solid #b9cce0;border-radius:8px;font:inherit">
-          <button type="button" class="btn blue" id="adminPropertySearchButton">Search</button>
-          <button type="button" class="btn" id="adminPropertySearchClear">Clear</button>
-        </div>
-        <small style="display:block;margin-top:7px;color:#52657a">Search using Listing ID, Seller Name, or Seller Phone Number. Phone numbers are visible only in this Admin Dashboard.</small>
-        <p id="adminSearchCount" role="status" aria-live="polite" style="margin:8px 0 0"></p>
-      </div>
-      <div id="adminListings"><p>Admin വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p></div>
-      <hr style="margin:22px 0;border:0;border-top:1px solid #dce5ef;">
-      <h3>Reported Listings / റിപ്പോർട്ട് ചെയ്ത പരസ്യങ്ങൾ</h3>
-      <div id="adminReports"><p>Reports ലോഡ് ചെയ്യുന്നു...</p></div>
-    </div>
-  </div>
-</section>
+
 
   <section class="contact" id="contact">
     <div class="wrap">
@@ -2833,9 +2835,10 @@ button:not(#installAppBtn), .btn, nav a {
   });
 
   // Compress every selected property photo on the device before upload.
-  // The bucket limit is 10 MB per object; keep a safety margin below that.
+  // Aim for about 1 MB per photo, while keeping a 2 MB hard ceiling.
   async function preparePropertyImage(file) {
-    const maxUploadBytes = 9 * 1024 * 1024;
+    const targetUploadBytes = 1 * 1024 * 1024;
+    const maxUploadBytes = 2 * 1024 * 1024;
     let bitmap;
     try {
       if (typeof createImageBitmap !== "function") {
@@ -2846,9 +2849,9 @@ button:not(#installAppBtn), .btn, nav a {
       let quality = 0.82;
       let blob = null;
 
-      // Try progressively smaller dimensions/quality until the result is safely
-      // below the Supabase bucket's 10 MB per-photo limit.
-      for (let attempt = 0; attempt < 7; attempt++) {
+      // Gradually reduce JPEG quality and dimensions to target about 1 MB.
+      // Keep the image within 2 MB even when a photo is unusually detailed.
+      for (let attempt = 0; attempt < 12; attempt++) {
         const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -2860,13 +2863,13 @@ button:not(#installAppBtn), .btn, nav a {
         context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
         blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
         if (!blob) throw new Error("ഫോട്ടോ JPEG ആക്കാൻ കഴിഞ്ഞില്ല.");
-        if (blob.size <= maxUploadBytes) break;
-        maxEdge = Math.round(maxEdge * 0.78);
-        quality = Math.max(0.48, quality - 0.07);
+        if (blob.size <= targetUploadBytes) break;
+        maxEdge = Math.max(640, Math.round(maxEdge * 0.90));
+        quality = Math.max(0.50, quality - 0.04);
       }
 
       if (!blob || blob.size > maxUploadBytes) {
-        throw new Error("ഈ ഫോട്ടോ 9 MB-ൽ താഴെയാക്കാൻ കഴിഞ്ഞില്ല. മറ്റൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.");
+        throw new Error("ഈ ഫോട്ടോ 2 MB-ൽ താഴെയാക്കാൻ കഴിഞ്ഞില്ല. കുറച്ച് വലുപ്പമുള്ള മറ്റൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക.");
       }
       const baseName = (file.name || "property-photo").replace(/\.[^.]+$/, "");
       return new File([blob], baseName + ".jpg", { type: "image/jpeg", lastModified: Date.now() });
@@ -3001,9 +3004,9 @@ statusBox.textContent = "പരസ്യം സമർപ്പിക്കുന
       const preparedFiles = await easyDealsWithTimeout(
         Promise.all(imageFiles.map(preparePropertyImage)), "ഫോട്ടോ തയ്യാറാക്കൽ", 30000
       );
-      const oversizedPrepared = preparedFiles.findIndex(file => file.size > 9 * 1024 * 1024);
+      const oversizedPrepared = preparedFiles.findIndex(file => file.size > 2 * 1024 * 1024);
       if (oversizedPrepared !== -1) {
-        throw new Error(`ഫോട്ടോ ${oversizedPrepared + 1} ഇപ്പോഴും വലുതാണ്. വീണ്ടും ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.`);
+        throw new Error(`ഫോട്ടോ ${oversizedPrepared + 1} ഇപ്പോഴും 2 MB-ൽ കൂടുതലാണ്. വീണ്ടും ചെറിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക.`);
       }
       let nextIndex = 0;
       let completed = 0;
@@ -5003,7 +5006,7 @@ async function loadAdminListings() {
   const searchInput = document.getElementById("adminPropertySearch");
   const searchTerm = (searchInput?.value || "").trim().toLocaleLowerCase();
   const filteredRows = !searchTerm ? rows : rows.filter(item => {
-    const haystack = [item.id, item.seller, item.phone].map(value => String(value || "").toLocaleLowerCase());
+    const haystack = [item.id, item.owner_id, item.seller, item.phone].map(value => String(value || "").toLocaleLowerCase());
     return haystack.some(value => value.includes(searchTerm));
   });
   const searchCount = document.getElementById("adminSearchCount");
